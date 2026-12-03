@@ -1,34 +1,39 @@
-import Image from "next/image";
-import Link from "next/link";
-import { readContent } from "@/lib/firebase/data";
-import Reveal from "@/components/site/Reveal";
-import SectionHeading from "@/components/site/SectionHeading";
-import ServiceCard from "@/components/site/ServiceCard";
-import ProductCard from "@/components/site/ProductCard";
-import BlogCard from "@/components/site/BlogCard";
-import StoryCarousel from "@/components/site/StoryCarousel";
-import StarRating from "@/components/site/StarRating";
-import { ArrowRightIcon } from "@/components/icons";
+import Image from 'next/image';
+import Link from 'next/link';
+import { readContent } from '@/lib/firebase/data';
+import Reveal from '@/components/site/Reveal';
+import SectionHeading from '@/components/site/SectionHeading';
+import ServiceCard from '@/components/site/ServiceCard';
+import ProductCard from '@/components/site/ProductCard';
+import BlogCard from '@/components/site/BlogCard';
+import StoryCarousel from '@/components/site/StoryCarousel';
+import StarRating from '@/components/site/StarRating';
+import { ArrowRightIcon } from '@/components/icons';
+import { ImLocation } from 'react-icons/im';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 const values = [
-  "+12 Years of Expertise",
-  "Unhurried appointments",
-  "One therapist, every visit",
-  "Reliable wellness products",
+  '+12 Years of Expertise',
+  'Unhurried appointments',
+  'One therapist, every visit',
+  'Reliable wellness products',
 ];
 
 export default async function HomePage() {
   const db = await readContent();
-  const services = db.services.filter((service) => service.featured).slice(0, 3);
+  const services = db.services
+    .filter((service) => service.featured)
+    .slice(0, 3);
   const products = db.products
-    .filter((product) => product.status === "active" && product.featured)
+    .filter((product) => product.status === 'active' && product.featured)
     .slice(0, 4);
-  const posts = db.blogs.filter((post) => post.status === "published").slice(0, 2);
+  const posts = db.blogs
+    .filter((post) => post.status === 'published')
+    .slice(0, 2);
   const stories = db.stories.filter((story) => story.featured);
   const nextEvent = db.events
-    .filter((event) => event.status === "upcoming")
+    .filter((event) => event.status === 'upcoming')
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())[0];
 
   return (
@@ -45,7 +50,7 @@ export default async function HomePage() {
             </p> */}
             <h1
               className="animate-fade-up font-display text-[3rem] leading-[0.88] text-ink sm:text-5xl lg:text-[5rem]"
-              style={{ animationDelay: "80ms" }}
+              style={{ animationDelay: '80ms' }}
             >
               Care that moves
               <br />
@@ -53,14 +58,15 @@ export default async function HomePage() {
             </h1>
             <p
               className="animate-fade-up mt-7 max-w-md text-[13px] lg:text-[15px] leading-relaxed text-ink-soft"
-              style={{ animationDelay: "160ms" }}
+              style={{ animationDelay: '160ms' }}
             >
-              Holistic massage, bespoke facials and advanced skin therapy — in a small studio where
-              nothing is rushed and no one is sold something they don&apos;t need.
+              Holistic massage, bespoke facials and advanced skin therapy — in a
+              small studio where nothing is rushed and no one is sold something
+              they don&apos;t need.
             </p>
             <div
               className="animate-fade-up mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
-              style={{ animationDelay: "240ms" }}
+              style={{ animationDelay: '240ms' }}
             >
               <Link
                 href="/treatments"
@@ -79,24 +85,32 @@ export default async function HomePage() {
 
             <div
               className="animate-fade-up mt-12 flex flex-wrap items-center gap-4 xl:gap-8"
-              style={{ animationDelay: "320ms" }}
+              style={{ animationDelay: '320ms' }}
             >
               <div>
-                <p className="font-display text-3xl text-ink">12<span className="text-teal">+</span></p>
-                <p className="mt-1 text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">Years of experience</p>
+                <p className="font-display text-3xl text-ink">
+                  12<span className="text-teal">+</span>
+                </p>
+                <p className="mt-1 text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">
+                  Years of experience
+                </p>
               </div>
               <span className="h-10 w-px bg-sand" />
               <div>
                 <p className="font-display text-3xl text-ink">4.9</p>
                 <div className="mt-1 flex items-center gap-2">
                   <StarRating rating={5} />
-                  <span className="text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">210 reviews</span>
+                  <span className="text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">
+                    210 reviews
+                  </span>
                 </div>
               </div>
               <span className="h-10 w-px bg-sand" />
               <div>
                 <p className="font-display text-3xl text-ink">2.4k</p>
-                <p className="mt-1 text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">Treatments given</p>
+                <p className="mt-1 text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">
+                  Treatments given
+                </p>
               </div>
             </div>
           </div>
@@ -129,8 +143,9 @@ export default async function HomePage() {
                 <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />
               </Link>
             </div> */}
-            <div className="absolute -right-2 top-8 hidden rounded-full border border-gold/40 bg-cream/80 px-4 py-2 text-[9px] uppercase tracking-[0.2em] text-ink backdrop-blur sm:block">
-              Tue – Sat · by appointment
+            <div className="absolute -right-2 top-8 hidden rounded-full border border-gold/40 bg-cream/80 px-4 py-2 text-[9.4px] uppercase tracking-[0.2em] text-ink backdrop-blur sm:block">
+              <ImLocation className="inline-block w-4 h-4 mr-2 text-teal" />
+              Raceview, Queensland
             </div>
           </div>
         </div>
@@ -139,7 +154,7 @@ export default async function HomePage() {
       {/* Values marquee */}
       <div className="overflow-hidden border-y border-sand/60 bg-cream-deep/60 py-4">
         <div className="flex animate-[marquee_38s_linear_infinite] gap-10 whitespace-nowrap [animation-play-state:running]">
-          {[...values, ...values,...values].map((value, index) => (
+          {[...values, ...values, ...values].map((value, index) => (
             <span
               key={`${value}-${index}`}
               className="flex items-center gap-10 text-[10px] uppercase tracking-[0.28em] text-ink-soft"
@@ -159,7 +174,7 @@ export default async function HomePage() {
             eyebrow="Treatments & services"
             title="Three ways to be looked after."
             description="Each appointment begins with a conversation and ends with a plan — never a sales pitch. Choose the pace that fits the week you've had."
-            action={{ label: "All treatments", href: "/treatments" }}
+            action={{ label: 'All treatments', href: '/treatments' }}
           />
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -187,7 +202,9 @@ export default async function HomePage() {
               </div>
               <div className="absolute -bottom-6 -right-3 rounded-2xl bg-cream p-5 text-ink shadow-xl sm:right-6">
                 <p className="font-display text-4xl leading-none">1:1</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ink-soft">Only ever you</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ink-soft">
+                  Only ever you
+                </p>
               </div>
             </div>
           </Reveal>
@@ -200,17 +217,21 @@ export default async function HomePage() {
               Fewer things, done properly.
             </h2>
             <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-cream/75">
-              We work slowly, in small batches and short lists. One therapist sees you each time, so your
-              history stays in the room — not in a file nobody reads.
+              We work slowly, in small batches and short lists. One therapist
+              sees you each time, so your history stays in the room — not in a
+              file nobody reads.
             </p>
             <ul className="mt-8 space-y-4">
               {[
-                "A real conversation before any treatment begins",
-                "Products chosen for your barrier, not the latest trend",
-                "A written plan you can actually follow at home",
-                "Room to change your mind, pause, or simply rest",
+                'A real conversation before any treatment begins',
+                'Products chosen for your barrier, not the latest trend',
+                'A written plan you can actually follow at home',
+                'Room to change your mind, pause, or simply rest',
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-cream/85">
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-sm text-cream/85"
+                >
                   <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-cream/30 text-[10px]">
                     ✓
                   </span>
@@ -235,7 +256,7 @@ export default async function HomePage() {
             eyebrow="The store"
             title="Made for the space between visits."
             description="Oils, balms and serums blended in small batches — the same ones we reach for in the treatment room."
-            action={{ label: "Shop all products", href: "/store" }}
+            action={{ label: 'Shop all products', href: '/store' }}
           />
         </Reveal>
         <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
@@ -263,7 +284,7 @@ export default async function HomePage() {
             eyebrow="The journal"
             title="Notes on skin, rest and doing less."
             description="Practical writing from the treatment room — no miracle claims, just what actually seems to help."
-            action={{ label: "Read the journal", href: "/blog" }}
+            action={{ label: 'Read the journal', href: '/blog' }}
           />
         </Reveal>
         <div className="mt-12 grid gap-10 md:grid-cols-2">
@@ -281,13 +302,15 @@ export default async function HomePage() {
           <div className="relative overflow-hidden rounded-[2.5rem] bg-sky-light/70 px-6 py-16 text-center sm:px-16">
             <div className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-cream/60 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-20 -right-10 h-72 w-72 rounded-full bg-cream/50 blur-3xl" />
-            <p className="relative text-[10px] uppercase tracking-[0.32em] text-teal/70">Start here</p>
+            <p className="relative text-[10px] uppercase tracking-[0.32em] text-teal/70">
+              Start here
+            </p>
             <h2 className="relative mx-auto mt-5 max-w-2xl font-display text-4xl leading-tight text-ink sm:text-5xl">
               Not sure where to begin? Tell us what your week feels like.
             </h2>
             <p className="relative mx-auto mt-4 max-w-xl text-[15px] text-ink-soft">
-              Shelley answers every enquiry herself, usually within a day. No call scripts, no pressure —
-              just a recommendation you can trust.
+              Shelley answers every enquiry herself, usually within a day. No
+              call scripts, no pressure — just a recommendation you can trust.
             </p>
             <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
