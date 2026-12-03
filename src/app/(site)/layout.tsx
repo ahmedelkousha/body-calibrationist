@@ -15,19 +15,19 @@ function FirebaseSetupNotice() {
         <p className="mt-6 text-[10px] uppercase tracking-[0.28em] text-gold">Shelley&apos;s · Skin &amp; Body Studio</p>
         <h1 className="mt-2 font-display text-3xl text-ink">Connecting the studio</h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-          The site is ready, but its content lives in Cloud Firestore. Add the Firebase credentials to{" "}
-          <code className="rounded bg-cream-deep px-1.5 py-0.5 text-[12px]">.env.local</code>, restart the server and
-          load the starting content:
+          The site is ready, but its content lives in Cloud Firestore. Add your Firebase credentials to{" "}
+          <code className="rounded bg-cream-deep px-1.5 py-0.5 text-[12px]">.env.local</code> and restart the server:
         </p>
 
-        <pre className="mt-5 overflow-x-auto rounded-xl bg-ink px-4 py-3 text-left text-[12px] leading-relaxed text-cream">
-          <code>npm run seed:firestore</code>
-        </pre>
+        <div className="mt-5 rounded-2xl bg-cream-deep/60 p-4 text-left font-mono text-[11px] leading-relaxed text-ink">
+          <p className="text-ink-soft"># .env.local</p>
+          <p className="mt-1 text-teal">NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key</p>
+          <p className="text-teal">NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id</p>
+          <p className="text-ink-soft/70">NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com</p>
+        </div>
 
         <p className="mt-4 text-[11px] leading-relaxed text-ink-soft">
-          You need <code className="rounded bg-cream-deep px-1 py-0.5">FIREBASE_PROJECT_ID</code>,{" "}
-          <code className="rounded bg-cream-deep px-1 py-0.5">FIREBASE_CLIENT_EMAIL</code>,{" "}
-          <code className="rounded bg-cream-deep px-1 py-0.5">FIREBASE_PRIVATE_KEY</code> and the public web API key.
+          Once connected, you can sign in to the studio dashboard to manage treatments, store products, journal posts, and workshops.
         </p>
 
         <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -35,7 +35,7 @@ function FirebaseSetupNotice() {
             href="/login"
             className="w-full rounded-full bg-teal px-6 py-3 text-[11px] uppercase tracking-[0.18em] text-cream transition hover:bg-ink sm:w-auto"
           >
-            View setup checklist
+            Dashboard sign-in
           </Link>
           <Link
             href="/"

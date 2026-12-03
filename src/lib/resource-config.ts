@@ -1,6 +1,6 @@
 import type { ResourceKey } from "./types";
 
-export type FieldType = "text" | "textarea" | "number" | "select" | "checkbox" | "date" | "tags" | "image";
+export type FieldType = "text" | "textarea" | "number" | "select" | "checkbox" | "date" | "tags" | "image" | "options";
 
 export type FieldConfig = {
   name: string;
@@ -19,7 +19,7 @@ export type FieldConfig = {
 export type MetaConfig = {
   key: string;
   label: string;
-  format?: "price" | "date" | "number";
+  format?: "price" | "date" | "number" | "service-duration" | "service-price";
 };
 
 export type ResourceConfig = {
@@ -60,7 +60,7 @@ const images = [
   { value: "/images/story-2.webp", label: "Story · two" },
   { value: "/images/story-3.webp", label: "Story · three" },
   { value: "/images/approach.webp", label: "Approach" },
-  { value: "/images/hero.webp", label: "Hero" },
+  { value: "/images/heroImg.webp", label: "Hero" },
 ];
 
 const imageField: FieldConfig = {
@@ -107,7 +107,7 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
       { name: "title", label: "Title", type: "text", required: true, full: true, placeholder: "Why your skin barrier matters" },
       { name: "excerpt", label: "Excerpt", type: "textarea", required: true, full: true, help: "One or two sentences shown on cards and in search results." },
       { name: "content", label: "Article", type: "textarea", full: true, help: "Use ## for headings, > for quotes, - for lists and **bold** for emphasis." },
-      { name: "category", label: "Category", type: "select", options: ["Skin", "Wellbeing", "Rituals", "Ingredients"], required: true },
+      { name: "category", label: "Category", type: "select", options: ["Fascia & Bodywork", "Stress Management", "Movement & Mobility", "Recovery & Wellness", "Holistic Wellness"], required: true },
       { name: "author", label: "Author", type: "text", required: true },
       { name: "readMinutes", label: "Read time (minutes)", type: "number", min: 1, max: 60 },
       { name: "publishedAt", label: "Publish date", type: "date" },
@@ -169,8 +169,8 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
     subtitleKey: "tagline",
     imageKey: "image",
     meta: [
-      { key: "duration", label: "Duration", format: "number" },
-      { key: "price", label: "Price", format: "price" },
+      { key: "duration", label: "Duration", format: "service-duration"},
+      { key: "price", label: "Price", format: "service-price" },
     ],
     searchKeys: ["name", "tagline", "description"],
     publicBase: "/treatments",
@@ -179,8 +179,8 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
       tagline: "",
       description: "",
       longDescription: "",
-      duration: 60,
-      price: 0,
+      enquiryOnly: false,
+      options: [{ id: "opt-1", label: "", duration: 60, price: 150 }],
       image: "/images/service-massage.webp",
       benefits: [],
       featured: false,
@@ -190,8 +190,19 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
       { name: "tagline", label: "Tagline", type: "text", required: true, full: true, placeholder: "Slow, intentional bodywork." },
       { name: "description", label: "Card description", type: "textarea", required: true, full: true },
       { name: "longDescription", label: "Full description", type: "textarea", full: true, help: "Markdown supported." },
-      { name: "duration", label: "Duration (minutes)", type: "number", required: true, min: 15, max: 300 },
-      { name: "price", label: "Price (AUD)", type: "number", required: true, min: 0, step: 5 },
+      {
+        name: "enquiryOnly",
+        label: "Enquiry required first (no fixed duration or price)",
+        type: "checkbox",
+        full: true,
+      },
+      {
+        name: "options",
+        label: "Duration & price options",
+        type: "options",
+        full: true,
+        help: "Add one or more duration and price options (e.g. 60 min / $155, 90 min / $210).",
+      },
       { name: "benefits", label: "Benefits", type: "tags", full: true, help: "Separate each benefit with a comma." },
       imageField,
       { name: "featured", label: "Feature on the homepage", type: "checkbox" },
@@ -222,7 +233,7 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
       longDescription: "",
       date: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
       time: "6:30pm – 8:30pm",
-      location: "The Studio, 14 Marine Parade",
+      location: "Nerang – Gold Coast, QLD",
       price: 65,
       capacity: 12,
       booked: 0,

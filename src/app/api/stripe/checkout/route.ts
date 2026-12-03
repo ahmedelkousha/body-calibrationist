@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import type Stripe from "stripe";
 import { HttpError } from "@/lib/auth/server";
 import { getProduct, getService } from "@/lib/stripe/catalog";
+import { getServiceOptions } from "@/lib/utils";
 import {
   errorResponse,
   getStripe,
@@ -19,6 +20,7 @@ type CheckoutBody = {
   kind?: unknown;
   items?: unknown;
   serviceId?: unknown;
+  optionId?: unknown;
   customer?: unknown;
   preferredDate?: unknown;
   notes?: unknown;
@@ -207,7 +209,20 @@ export async function POST(request: NextRequest) {
       throw new HttpError(404, "That treatment could not be found.");
     }
 
-    const unitAmount = cents(service.price);
+    const options = getServiceOptions(service);
+    if (service.enquiryOnly || options.length === 0) {
+      throw new HttpError(400, "This treatment requires an enquiry before booking online.");
+    }
+    const requestedOptionId = asString(body.optionId, 160);
+    const selectedOption = requestedOptionId
+      ? options.find((option) => option.id === requestedOptionId)
+      : options[0];
+
+    if (!selectedOption) {
+      throw new HttpError(400, "Choose a valid treatment option before paying.");
+    }
+
+    const unitAmount = cents(selectedOption.price);
     if (unitAmount < 50) {
       throw new HttpError(400, "This treatment is not available for online payment yet.");
     }
@@ -218,6 +233,8 @@ export async function POST(request: NextRequest) {
     const metadata: Record<string, string> = {
       kind: "service",
       service_id: service.id,
+      service_option_id: selectedOption.id,
+      service_duration: String(selectedOption.duration),
       service_name: service.name.slice(0, 200),
       customer_name: customer.name,
       customer_email: customer.email,
@@ -225,6 +242,18 @@ export async function POST(request: NextRequest) {
       preferred_date: preferredDate,
       notes,
     };
+    if (selectedOption.label) {
+      metadata.service_option_label = selectedOption.label.slice(0, 100);
+    }
+
+    const itemTitle = [
+      service.name,
+      selectedOption.label,
+      `${selectedOption.duration} min`,
+    ]
+      .filter(Boolean)
+      .join(" · ")
+      .slice(0, 250);
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -235,7 +264,7 @@ export async function POST(request: NextRequest) {
             currency: "aud",
             unit_amount: unitAmount,
             product_data: {
-              name: `${service.name} · ${service.duration} min`.slice(0, 250),
+              name: itemTitle,
             },
           },
         },
@@ -245,11 +274,13 @@ export async function POST(request: NextRequest) {
       billing_address_collection: "auto",
       phone_number_collection: { enabled: true },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/checkout/service/${service.slug}?canceled=1`,
+      cancel_url: `${origin}/checkout/service/${service.slug}?canceled=1${
+        requestedOptionId ? `&option=${encodeURIComponent(selectedOption.id)}` : ""
+      }`,
       metadata,
       payment_intent_data: {
         metadata,
-        description: `Treatment booking · ${service.name}`,
+        description: `Treatment booking · ${itemTitle}`,
       },
     });
 

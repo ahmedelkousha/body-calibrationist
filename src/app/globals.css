@@ -58,6 +58,10 @@ body {
   background: #b3a184;
 }
 
+button {
+  cursor: pointer;
+}
+
 @keyframes floaty {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-14px) rotate(1.5deg); }

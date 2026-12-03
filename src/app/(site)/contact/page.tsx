@@ -1,37 +1,52 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import ContactForm from "@/components/site/ContactForm";
-import Reveal from "@/components/site/Reveal";
-import { ArrowRightIcon } from "@/components/icons";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import ContactForm from '@/components/site/ContactForm';
+import Reveal from '@/components/site/Reveal';
+import { ArrowRightIcon } from '@/components/icons';
+import SocialIcons from '@/components/site/SocialIcons';
 
 export const metadata: Metadata = {
-  title: "Reach Us",
+  title: 'Reach Us',
   description:
     "Contact Shelley's studio by the sea — ask about treatments, products, workshops or a private event.",
 };
 
 const details = [
   {
-    label: "The studio",
-    lines: ["14 Marine Parade, Studio 2", "By appointment only"],
+    label: 'Address 1',
+    lines: ['Shop 7, 5 Lavelle Street, Nerang QLD 4211'],
   },
   {
-    label: "Hours",
-    lines: ["Tuesday – Friday, 9am – 6pm", "Saturday, 9am – 3pm"],
+    label: 'Address 2',
+    lines: ['192 Cascade Street, Raceview QLD 4305'],
   },
   {
-    label: "Email",
-    lines: ["hello@shelleys.studio"],
-    href: "mailto:hello@shelleys.studio",
+    label: 'Hours',
+    lines: [
+      'Mon: 4pm – 7pm \n Wed: 4pm - 7pm \n Thurs: 5:30pm - 7pm \n Sat: 8am - 3pm',
+    ],
   },
   {
-    label: "Phone",
-    lines: ["+61 400 218 664"],
-    href: "tel:+61400218664",
+    label: 'Email',
+    lines: ['info@bodycalibrationist.com'],
+    href: 'mailto:info@bodycalibrationist.com',
+  },
+  {
+    label: 'Phone',
+    lines: ['+61 419 332 420'],
+    href: 'tel:+61419332420',
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ treatment?: string }>;
+}) {
+  const query = await searchParams;
+  const treatment =
+    typeof query.treatment === 'string' ? query.treatment.trim() : '';
+
   return (
     <>
       <section className="relative overflow-hidden border-b border-sand/60 bg-cream-deep/40">
@@ -46,16 +61,19 @@ export default function ContactPage() {
               Tell us where you are starting from.
             </h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-soft">
-              Whether you have a specific treatment in mind or no idea where to begin, write to us. Shelley
-              reads every message herself and replies within one business day.
+              Whether you have a specific treatment in mind or no idea where to
+              begin, write to us. Shelley reads every message herself and
+              replies within one business day.
             </p>
           </div>
           <div className="lg:col-span-5 lg:pt-14">
             <div className="rounded-2xl border border-sand/70 bg-cream/80 p-6">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-gold">A note on replies</p>
+              <p className="text-[10px] uppercase tracking-[0.24em] text-gold">
+                A note on replies
+              </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                The studio is closed on Sundays and Mondays. Messages sent then are answered first thing
-                Tuesday morning.
+                The studio is closed on Sundays and Mondays. Messages sent then
+                are answered first thing Tuesday morning.
               </p>
             </div>
           </div>
@@ -65,7 +83,7 @@ export default function ContactPage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
-            <ContactForm />
+            <ContactForm initialTreatment={treatment} />
           </Reveal>
         </div>
 
@@ -74,39 +92,53 @@ export default function ContactPage() {
             <div className="grid gap-8 sm:grid-cols-2">
               {details.map((detail) => (
                 <div key={detail.label}>
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-gold">{detail.label}</p>
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-gold">
+                    {detail.label}
+                  </p>
                   <div className="mt-2 space-y-1 text-sm text-ink-soft">
                     {detail.lines.map((line) =>
                       detail.href ? (
-                        <a key={line} href={detail.href} className="block hover:text-teal">
+                        <a
+                          key={line}
+                          href={detail.href}
+                          className="block hover:text-teal"
+                        >
                           {line}
                         </a>
                       ) : (
-                        <p key={line}>{line}</p>
-                      ),
+                        <p className="whitespace-pre-line" key={line}>
+                          {line}
+                        </p>
+                      )
                     )}
                   </div>
                 </div>
               ))}
+              <div>
+                 <p className="text-[10px] uppercase tracking-[0.24em] text-gold">
+                    Social Media
+                  </p>
+              <SocialIcons className="mt-2 text-slate-500" size={18} />
+              </div>
+             
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-[2rem] border border-sand/70 bg-sky-light/50">
-              <div className="relative h-56 bg-[radial-gradient(circle_at_30%_40%,#d8e8f2,transparent_60%),radial-gradient(circle_at_75%_65%,#e6d3ac,transparent_55%)]">
-                <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(#c2a06a33_1px,transparent_1px),linear-gradient(90deg,#c2a06a33_1px,transparent_1px)] [background-size:36px_36px]" />
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-teal text-cream shadow-lg">
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.4} stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                    </svg>
-                  </span>
-                  <p className="mt-2 rounded-full bg-cream/90 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-ink">
-                    Marine Parade
-                  </p>
-                </div>
+            <div className="mt-10 overflow-hidden rounded-[2rem] border border-sand/70">
+              <div className="relative h-66">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3523.0931932906187!2d153.33396537639484!3d-27.991045039122334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b911ba77d0ad8d7%3A0x4a144ac6dc1792cc!2sBody%20Calibrationist!5e1!3m2!1sen!2seg!4v1796259703930!5m2!1sen!2seg"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
               </div>
-              <div className="flex items-center justify-between gap-4 px-5 py-4">
-                <p className="text-xs text-ink-soft">Free 2-hour parking after 5pm · 2 min from the beach</p>
+              {/* <div className="flex items-center justify-between gap-4 px-5 py-4">
+                <p className="text-xs text-ink-soft">
+                  Free 2-hour parking after 5pm · 2 min from the beach
+                </p>
                 <Link
                   href="/workshops"
                   className="group/link inline-flex shrink-0 items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-teal hover:text-ink"
@@ -114,13 +146,16 @@ export default function ContactPage() {
                   <span>Visit us</span>
                   <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />
                 </Link>
-              </div>
+              </div> */}
             </div>
 
             <div className="mt-8 rounded-[1.5rem] bg-cream-deep/60 p-6">
-              <p className="font-display text-xl text-ink">Looking to book a workshop?</p>
+              <p className="font-display text-xl text-ink">
+                Looking to book a workshop?
+              </p>
               <p className="mt-1 text-sm text-ink-soft">
-                Places are limited to twelve. You can reserve directly on the workshops page.
+                Places are limited to twelve. You can reserve directly on the
+                workshops page.
               </p>
               <Link
                 href="/workshops"

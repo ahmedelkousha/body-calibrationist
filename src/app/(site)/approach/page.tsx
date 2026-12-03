@@ -64,7 +64,7 @@ export default function ApproachPage() {
           <div className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-deep">
               <Image
-                src="/images/about.webp"
+                src="/images/heroImg.webp"
                 alt="A treatment room prepared for a session"
                 fill
                 priority

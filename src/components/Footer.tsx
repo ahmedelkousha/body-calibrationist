@@ -1,24 +1,25 @@
-import Link from "next/link";
-import Image from "next/image";
-import NewsletterForm from "@/components/site/NewsletterForm";
+import Link from 'next/link';
+import Image from 'next/image';
+import NewsletterForm from '@/components/site/NewsletterForm';
+import SocialLinks from './site/SocialIcons';
 
 const columns = [
   {
-    title: "Visit",
+    title: 'Visit',
     links: [
-      { name: "Treatments & Services", href: "/treatments" },
-      { name: "Store", href: "/store" },
-      { name: "Workshops & Events", href: "/workshops" },
-      { name: "Transformation Stories", href: "/stories" },
+      { name: 'Treatments & Services', href: '/treatments' },
+      { name: 'Store', href: '/store' },
+      { name: 'Workshops & Events', href: '/workshops' },
+      { name: 'Transformation Stories', href: '/stories' },
     ],
   },
   {
-    title: "Read",
+    title: 'Read',
     links: [
-      { name: "Journal", href: "/blogs" },
-      { name: "Our Approach", href: "/approach" },
-      { name: "Reach Us", href: "/contact" },
-      { name: "Dashboard", href: "/dashboard" },
+      { name: 'Journal', href: '/blogs' },
+      { name: 'Our Approach', href: '/approach' },
+      { name: 'Reach Us', href: '/contact' },
+      { name: 'Dashboard', href: '/dashboard' },
     ],
   },
 ];
@@ -31,33 +32,54 @@ export default function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
               <span className="relative h-12 w-12 overflow-hidden rounded-full ring-1 ring-cream/30">
-                <Image src="/logo.jpg" alt="Shelley's" fill sizes="48px" className="object-cover" />
+                <Image
+                  src="/logo.jpg"
+                  alt="Shelley's"
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
               </span>
               <div>
                 <p className="font-display text-3xl">Shelley&apos;s</p>
-                <p className="text-[9px] uppercase tracking-[0.34em] text-cream/60">Skin &amp; Body Studio</p>
+                <p className="text-[9px] uppercase tracking-[0.34em] text-cream/60">
+                  Skin &amp; Body Studio
+                </p>
               </div>
             </div>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/70">
-              A small studio for unhurried care — holistic massage, bespoke facials and advanced skin
-              therapy, with products made in small batches.
+              A small studio for unhurried care — holistic massage, bespoke
+              facials and advanced skin therapy, with products made in small
+              batches.
             </p>
             <div className="mt-6 space-y-1 text-sm text-cream/70">
-              <p>14 Marine Parade, Studio 2</p>
-              <p>Tue – Sat, 9am – 6pm</p>
-              <a href="mailto:hello@shelleys.studio" className="underline decoration-cream/30 underline-offset-4 hover:text-cream">
-                hello@shelleys.studio
+              <p>Shop 7, 5 Lavelle Street, Nerang QLD 4211</p>
+              <p>192 Cascade Street, Raceview QLD 4305</p>
+              <p>Mon: 4pm – 7pm</p>
+              <p>Wed: 4pm - 7pm</p>
+              <p>Thurs: 5:30pm - 7pm</p>
+              <p>Sat: 8am - 3pm</p>
+              <a
+                href="mailto:info@bodycalibrationist.com"
+                className="underline decoration-cream/30 underline-offset-4 hover:text-cream"
+              >
+                info@bodycalibrationist.com
               </a>
             </div>
           </div>
 
           {columns.map((column) => (
             <div key={column.title} className="md:col-span-2">
-              <h3 className="text-[10px] uppercase tracking-[0.3em] text-cream/50">{column.title}</h3>
+              <h3 className="text-[10px] uppercase tracking-[0.3em] text-cream/50">
+                {column.title}
+              </h3>
               <ul className="mt-5 space-y-3">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-cream/80 transition hover:text-cream">
+                    <Link
+                      href={link.href}
+                      className="text-sm text-cream/80 transition hover:text-cream"
+                    >
                       {link.name}
                     </Link>
                   </li>
@@ -67,20 +89,29 @@ export default function Footer() {
           ))}
 
           <div className="md:col-span-3">
-            <h3 className="text-[10px] uppercase tracking-[0.3em] text-cream/50">The quiet letter</h3>
+            <h3 className="text-[10px] uppercase tracking-[0.3em] text-cream/50">
+              The quiet letter
+            </h3>
             <p className="mt-5 text-sm text-cream/70">
-              A short note once a month: what is in season, what is new in the studio, and one thing worth
-              slowing down for.
+              A short note once a month: what is in season, what is new in the
+              studio, and one thing worth slowing down for.
             </p>
+
             <NewsletterForm />
+            <SocialLinks className="mt-5 text-cream/70" size={20} />
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-cream/15 pt-6 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Shelley&apos;s Skin &amp; Body Studio. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Shelley&apos;s Skin &amp; Body Studio.
+            All rights reserved.
+          </p>
           <div className="flex items-center gap-5">
             <span>Payments by Stripe · Apple Pay accepted</span>
-            <Link href="/dashboard" className="hover:text-cream">Studio login</Link>
+            <Link href="/dashboard" className="hover:text-cream">
+              Studio login
+            </Link>
           </div>
         </div>
       </div>

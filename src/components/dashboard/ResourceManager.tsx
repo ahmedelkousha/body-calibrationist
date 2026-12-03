@@ -4,7 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { ResourceConfig, FieldConfig } from "@/lib/resource-config";
-import { cn, formatDateShort, formatPrice, safeImage } from "@/lib/utils";
+import type { Service, ServiceOption } from "@/lib/types";
+import {
+  cn,
+  formatDateShort,
+  formatPrice,
+  formatServiceDuration,
+  formatServicePrice,
+  safeImage,
+} from "@/lib/utils";
 import {
   createResource,
   deleteResource,
@@ -16,7 +24,14 @@ import { PlusIcon, RefreshIcon } from "@/components/icons";
 
 type Item = Record<string, unknown> & { id: string; slug: string; createdAt?: string };
 
-function formatMeta(value: unknown, format?: string): string {
+function formatMeta(item: Item, key: string, format?: string): string {
+  if (format === "service-duration") {
+    return formatServiceDuration(item as unknown as Service);
+  }
+  if (format === "service-price") {
+    return formatServicePrice(item as unknown as Service);
+  }
+  const value = item[key];
   if (value === undefined || value === null || value === "") return "—";
   if (format === "price" && typeof value === "number") return formatPrice(value);
   if (format === "date" && typeof value === "string") return formatDateShort(value);
@@ -90,7 +105,13 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
   }, [items, query, filter, config]);
 
   function openNew() {
-    setForm({ ...config.defaults });
+    const next: Record<string, unknown> = { ...config.defaults };
+    if (Array.isArray(config.defaults.options)) {
+      next.options = config.defaults.options.map((option) => ({
+        ...(option as Record<string, unknown>),
+      }));
+    }
+    setForm(next);
     setError("");
     setEditing("new");
   }
@@ -101,6 +122,13 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
       const value = item[field.name];
       if (field.type === "tags") {
         next[field.name] = Array.isArray(value) ? value.join(", ") : String(value ?? "");
+      } else if (field.type === "options") {
+        if (Boolean(item.enquiryOnly)) {
+          next[field.name] = [];
+        } else {
+          const list = Array.isArray(value) ? value : [];
+          next[field.name] = list.map((option) => ({ ...(option as Record<string, unknown>) }));
+        }
       } else if (field.type === "date" && typeof value === "string") {
         next[field.name] = value.slice(0, 10);
       } else {
@@ -128,10 +156,38 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
           .map((entry) => entry.trim())
           .filter(Boolean);
       }
+      if (field.type === "options") {
+        const rawOptions = Array.isArray(value) ? (value as Partial<ServiceOption>[]) : [];
+        value = rawOptions
+          .filter((option) => Number(option.duration) > 0 && Number(option.price) >= 0)
+          .map((option, index) => {
+            const duration = Math.round(Number(option.duration));
+            const price = Number(option.price);
+            const label = typeof option.label === "string" ? option.label.trim() : "";
+            const id =
+              typeof option.id === "string" && option.id.trim()
+                ? option.id.trim()
+                : `opt-${duration}-${index + 1}-${Math.random().toString(36).slice(2, 5)}`;
+            return label ? { id, label, duration, price } : { id, duration, price };
+          });
+      }
       if (field.name === "compareAtPrice" && (value === 0 || value === "" || value === undefined)) {
         value = undefined;
       }
       payload[field.name] = value;
+    }
+
+    if (config.key === "services") {
+      if (Boolean(payload.enquiryOnly)) {
+        payload.options = [];
+      } else {
+        const options = Array.isArray(payload.options) ? (payload.options as ServiceOption[]) : [];
+        if (options.length === 0) {
+          setError("Add at least one duration and price option, or mark as enquiry required.");
+          setSaving(false);
+          return;
+        }
+      }
     }
 
     try {
@@ -309,7 +365,7 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
                       <span className="text-[10px] uppercase tracking-[0.14em] text-ink-soft/60 md:hidden">
                         {meta.label}
                       </span>
-                      <span className="text-ink">{formatMeta(item[meta.key], meta.format)}</span>
+                      <span className="text-ink text-[0.65rem] sm:text-xs">{formatMeta(item, meta.key, meta.format)}</span>
                     </div>
                   ))}
 
@@ -379,14 +435,17 @@ export default function ResourceManager({ config }: { config: ResourceConfig }) 
 
             <form onSubmit={save}>
               <div className="grid max-h-[65vh] gap-4 overflow-y-auto px-6 py-5 sm:grid-cols-2">
-                {config.fields.map((field) => (
-                  <FieldInput
-                    key={field.name}
-                    field={field}
-                    value={form[field.name]}
-                    onChange={(value) => setForm((current) => ({ ...current, [field.name]: value }))}
-                  />
-                ))}
+                {config.fields.map((field) => {
+                  if (field.name === "options" && Boolean(form.enquiryOnly)) return null;
+                  return (
+                    <FieldInput
+                      key={field.name}
+                      field={field}
+                      value={form[field.name]}
+                      onChange={(value) => setForm((current) => ({ ...current, [field.name]: value }))}
+                    />
+                  );
+                })}
               </div>
               {error && <p className="px-6 text-xs text-rose-600">{error}</p>}
               <div className="flex flex-col-reverse gap-3 border-t border-sand/70 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -490,7 +549,11 @@ function FieldInput({
             onChange={(event) => onChange(event.target.checked)}
             className="h-4 w-4 accent-teal"
           />
-          <span className="text-sm text-ink-soft">Yes, show this prominently</span>
+          <span className="text-sm text-ink-soft">
+            {field.name === "enquiryOnly"
+              ? "Yes, require an enquiry before setting duration and price"
+              : "Yes, show this prominently"}
+          </span>
         </label>
       ) : field.type === "image" ? (
         <div className="space-y-2">
@@ -523,6 +586,12 @@ function FieldInput({
           placeholder="Deep rest, Better sleep, Release of tension"
           className={base}
         />
+      ) : field.type === "options" ? (
+        <ServiceOptionsEditor
+          options={Array.isArray(value) ? (value as ServiceOption[]) : []}
+          onChange={onChange}
+          inputClass={base}
+        />
       ) : (
         <input
           type={field.type === "number" ? "number" : field.type === "date" ? "date" : "text"}
@@ -536,6 +605,110 @@ function FieldInput({
           className={base}
         />
       )}
+    </div>
+  );
+}
+
+function ServiceOptionsEditor({
+  options,
+  onChange,
+  inputClass,
+}: {
+  options: ServiceOption[];
+  onChange: (next: ServiceOption[]) => void;
+  inputClass: string;
+}) {
+  function updateRow(index: number, patch: Partial<ServiceOption>) {
+    onChange(options.map((item, i) => (i === index ? { ...item, ...patch } : item)));
+  }
+
+  function addRow() {
+    onChange([
+      ...options,
+      {
+        id: `opt-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+        label: "",
+        duration: 60,
+        price: 150,
+      },
+    ]);
+  }
+
+  function removeRow(index: number) {
+    onChange(options.filter((_, i) => i !== index));
+  }
+
+  return (
+    <div className="space-y-2.5">
+      {options.map((option, index) => (
+        <div
+          key={option.id || index}
+          className="grid grid-cols-12 items-end gap-2 rounded-xl border border-sand/70 bg-white/50 p-2.5"
+        >
+          <div className="col-span-12 sm:col-span-5">
+            <span className="mb-1 block text-[9px] uppercase tracking-[0.14em] text-ink-soft">
+              Label (optional)
+            </span>
+            <input
+              type="text"
+              value={option.label ?? ""}
+              onChange={(event) => updateRow(index, { label: event.target.value })}
+              placeholder="e.g. Signature"
+              aria-label="Option label"
+              className={inputClass}
+            />
+          </div>
+          <div className="col-span-5 sm:col-span-3">
+            <span className="mb-1 block text-[9px] uppercase tracking-[0.14em] text-ink-soft">
+              Duration (min)
+            </span>
+            <input
+              type="number"
+              min={15}
+              max={300}
+              required
+              value={option.duration ?? ""}
+              onChange={(event) => updateRow(index, { duration: Number(event.target.value) })}
+              placeholder="60"
+              aria-label="Duration in minutes"
+              className={inputClass}
+            />
+          </div>
+          <div className="col-span-5 sm:col-span-3">
+            <span className="mb-1 block text-[9px] uppercase tracking-[0.14em] text-ink-soft">
+              Price (AUD)
+            </span>
+            <input
+              type="number"
+              min={0}
+              step="any"
+              required
+              value={option.price ?? ""}
+              onChange={(event) => updateRow(index, { price: Number(event.target.value) })}
+              placeholder="150"
+              aria-label="Price in AUD"
+              className={inputClass}
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => removeRow(index)}
+            disabled={options.length <= 1}
+            aria-label="Remove option"
+            className="col-span-2 flex h-[42px] items-center justify-center rounded-xl border border-sand text-xs text-ink-soft transition hover:border-red-300 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-40 sm:col-span-1"
+          >
+            ✕
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        onClick={addRow}
+        className="inline-flex items-center gap-1.5 rounded-full border border-sand bg-white/70 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-ink transition hover:border-teal hover:text-teal"
+      >
+        <PlusIcon className="h-3 w-3" />
+        Add option
+      </button>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { readContent } from "@/lib/firebase/data";
-import { formatDate, formatPrice } from "@/lib/utils";
 import Reveal from "@/components/site/Reveal";
 import SectionHeading from "@/components/site/SectionHeading";
 import ServiceCard from "@/components/site/ServiceCard";
@@ -14,12 +13,10 @@ import { ArrowRightIcon } from "@/components/icons";
 export const dynamic = "force-dynamic";
 
 const values = [
+  "+12 Years of Expertise",
   "Unhurried appointments",
-  "Small-batch products",
-  "Barrier-first skin care",
   "One therapist, every visit",
-  "No upselling, ever",
-  "Made by hand, by the sea",
+  "Reliable wellness products",
 ];
 
 export default async function HomePage() {
@@ -40,14 +37,14 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-cream">
         <div className="pointer-events-none absolute -right-32 -top-24 h-[520px] w-[520px] rounded-full bg-sky-light/60 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 left-1/3 h-[420px] w-[420px] rounded-full bg-cream-deep blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-16">
-          <div className="lg:col-span-6">
-            <p className="animate-fade-up flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 md:gap-12 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-12 md:gap-8 md:pb-24 md:pt-16">
+          <div className="md:col-span-6 md:order-1 order-2">
+            {/* <p className="animate-fade-up flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
               <span className="h-px w-10 bg-gold/70" />
               Skin &amp; body studio · est. 2018
-            </p>
+            </p> */}
             <h1
-              className="animate-fade-up mt-6 font-display text-[3.4rem] leading-[0.98] text-ink sm:text-7xl lg:text-[5.2rem]"
+              className="animate-fade-up font-display text-[3rem] leading-[0.88] text-ink sm:text-5xl lg:text-[5rem]"
               style={{ animationDelay: "80ms" }}
             >
               Care that moves
@@ -55,67 +52,67 @@ export default async function HomePage() {
               at <span className="italic text-teal">your</span> pace.
             </h1>
             <p
-              className="animate-fade-up mt-7 max-w-md text-[15px] leading-relaxed text-ink-soft"
+              className="animate-fade-up mt-7 max-w-md text-[13px] lg:text-[15px] leading-relaxed text-ink-soft"
               style={{ animationDelay: "160ms" }}
             >
               Holistic massage, bespoke facials and advanced skin therapy — in a small studio where
               nothing is rushed and no one is sold something they don&apos;t need.
             </p>
             <div
-              className="animate-fade-up mt-9 flex flex-col gap-3 sm:flex-row"
+              className="animate-fade-up mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
               style={{ animationDelay: "240ms" }}
             >
               <Link
                 href="/treatments"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-teal px-8 py-3.5 text-[11px] uppercase tracking-[0.2em] text-cream transition hover:bg-ink"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-teal px-5 lg:px-8 py-3.5 text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-cream transition hover:bg-ink"
               >
                 Explore treatments
                 <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/store"
-                className="inline-flex items-center justify-center rounded-full border border-sand px-8 py-3.5 text-[11px] uppercase tracking-[0.2em] text-ink transition hover:border-teal hover:text-teal"
+                className="inline-flex items-center justify-center rounded-full border border-sand px-5 lg:px-8 py-3.5 text-[10px] lg:text-[11px] uppercase tracking-[0.2em] text-ink transition hover:border-teal hover:text-teal"
               >
                 Visit the store
               </Link>
             </div>
 
             <div
-              className="animate-fade-up mt-12 flex flex-wrap items-center gap-8"
+              className="animate-fade-up mt-12 flex flex-wrap items-center gap-4 xl:gap-8"
               style={{ animationDelay: "320ms" }}
             >
               <div>
                 <p className="font-display text-3xl text-ink">12<span className="text-teal">+</span></p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ink-soft">Years by the sea</p>
+                <p className="mt-1 text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">Years of experience</p>
               </div>
               <span className="h-10 w-px bg-sand" />
               <div>
                 <p className="font-display text-3xl text-ink">4.9</p>
                 <div className="mt-1 flex items-center gap-2">
                   <StarRating rating={5} />
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-ink-soft">210 reviews</span>
+                  <span className="text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">210 reviews</span>
                 </div>
               </div>
               <span className="h-10 w-px bg-sand" />
               <div>
                 <p className="font-display text-3xl text-ink">2.4k</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ink-soft">Treatments given</p>
+                <p className="mt-1 text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">Treatments given</p>
               </div>
             </div>
           </div>
 
-          <div className="relative lg:col-span-6">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-lg overflow-hidden rounded-[12rem_12rem_2rem_2rem] bg-cream-deep shadow-[0_50px_100px_-60px_rgba(22,48,60,0.6)]">
+          <div className="relative md:col-span-6 md:order-2 order-1 ">
+            <div className="relative mx-auto aspect-[16/10] md:aspect-[4/5] w-full max-w-lg border-gold border-6 md:border-4 overflow-hidden rounded-[2rem_2rem_2rem_2rem] md:rounded-[10rem_10rem_2rem_2rem] bg-cream-deep shadow-[0_50px_100px_-60px_rgba(22,48,60,0.6)]">
               <Image
-                src="/images/hero.webp"
+                src="/images/heroImg.webp"
                 alt="A calm treatment room with soft natural light"
                 fill
                 priority
                 sizes="(max-width: 1024px) 90vw, 45vw"
-                className="object-cover"
+                className="object-cover object-bottom"
               />
             </div>
-            <div className="animate-floaty absolute -bottom-6 left-0 w-60 rounded-2xl border border-sand/60 bg-cream/95 p-5 shadow-[0_30px_60px_-40px_rgba(22,48,60,0.7)] backdrop-blur sm:left-4">
+            {/* <div className="animate-floaty absolute -bottom-6 left-0 w-60 rounded-2xl border border-sand/60 bg-cream/95 p-5 shadow-[0_30px_60px_-40px_rgba(22,48,60,0.7)] backdrop-blur sm:left-4">
               <p className="text-[9px] uppercase tracking-[0.26em] text-gold">Next workshop</p>
               <p className="mt-2 font-display text-xl leading-tight text-ink">
                 {nextEvent ? nextEvent.title : "Winter Reset"}
@@ -131,7 +128,7 @@ export default async function HomePage() {
                 <span>Reserve a place</span>
                 <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />
               </Link>
-            </div>
+            </div> */}
             <div className="absolute -right-2 top-8 hidden rounded-full border border-gold/40 bg-cream/80 px-4 py-2 text-[9px] uppercase tracking-[0.2em] text-ink backdrop-blur sm:block">
               Tue – Sat · by appointment
             </div>
@@ -142,7 +139,7 @@ export default async function HomePage() {
       {/* Values marquee */}
       <div className="overflow-hidden border-y border-sand/60 bg-cream-deep/60 py-4">
         <div className="flex animate-[marquee_38s_linear_infinite] gap-10 whitespace-nowrap [animation-play-state:running]">
-          {[...values, ...values].map((value, index) => (
+          {[...values, ...values,...values].map((value, index) => (
             <span
               key={`${value}-${index}`}
               className="flex items-center gap-10 text-[10px] uppercase tracking-[0.28em] text-ink-soft"

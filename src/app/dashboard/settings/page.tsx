@@ -27,7 +27,7 @@ export default function SettingsPage() {
       status: firestoreConnected ? "Connected" : "Not configured",
       description: firestoreConnected
         ? "The dashboard reads and writes Cloud Firestore directly from the browser through the Firebase Web SDK. Public pages are rendered on the server with the same SDK, so the site keeps its SEO and first paint. Your Firestore security rules allow signed-in studio users to manage content and anonymous visitors to read content and create an inquiry."
-        : "Add NEXT_PUBLIC_FIREBASE_API_KEY and NEXT_PUBLIC_FIREBASE_PROJECT_ID to .env.local, then run npm run seed:firestore to load seed/firestore-seed.json. There is no local database fallback.",
+        : "Add NEXT_PUBLIC_FIREBASE_API_KEY and NEXT_PUBLIC_FIREBASE_PROJECT_ID to .env.local, then manage your studio content directly through the dashboard. There is no local database fallback.",
     },
     {
       name: "Stripe payments",
@@ -78,15 +78,16 @@ export default function SettingsPage() {
           </div>
           <dl className="mt-6 space-y-3 text-sm">
             {[
-              ["Email", "hello@shelleys.studio"],
-              ["Phone", "+61 400 218 664"],
-              ["Studio", "14 Marine Parade, Studio 2"],
-              ["Hours", "Tue – Sat, 9am – 6pm"],
+              ["Email", "info@bodycalibrationist.com"],
+              ["Phone", "+61 419 332 420"],
+              ["Address 1", "Shop 7, 5 Lavelle Street, Nerang QLD 4211"],
+              ["Address 2", "192 Cascade Street, Raceview QLD 4305"],
+              ["Hours", 'Mon: 4pm – 7pm \n Wed: 4pm - 7pm \n Thurs: 5:30pm - 7pm \n Sat: 8am - 3pm'],
               ["Currency", "AUD · Stripe"],
             ].map(([label, value]) => (
               <div key={label} className="flex items-start justify-between gap-4 border-b border-sand/50 pb-2">
                 <dt className="text-[10px] uppercase tracking-[0.14em] text-ink-soft">{label}</dt>
-                <dd className="text-right text-ink">{value}</dd>
+                <dd className="text-right text-ink whitespace-pre-line">{value}</dd>
               </div>
             ))}
           </dl>
