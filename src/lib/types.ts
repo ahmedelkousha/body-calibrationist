@@ -1,3 +1,10 @@
+export type ServiceOption = {
+  id: string;
+  label?: string;
+  duration: number;
+  price: number;
+};
+
 export type Service = {
   id: string;
   slug: string;
@@ -5,8 +12,8 @@ export type Service = {
   tagline: string;
   description: string;
   longDescription: string;
-  duration: number;
-  price: number;
+  enquiryOnly?: boolean;
+  options: ServiceOption[];
   image: string;
   benefits: string[];
   featured: boolean;

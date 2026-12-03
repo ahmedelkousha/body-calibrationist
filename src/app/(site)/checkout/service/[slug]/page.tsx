@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getBySlug } from "@/lib/firebase/data";
 import { isStripeConfigured } from "@/lib/stripe/server";
+import { getServiceOptions } from "@/lib/utils";
 import ServiceCheckoutForm from "./ServiceCheckoutForm";
 
 export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ canceled?: string }>;
+  searchParams: Promise<{ canceled?: string; option?: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -28,10 +29,14 @@ export default async function ServiceCheckoutPage({ params, searchParams }: Prop
   const service = await getBySlug("services", slug);
 
   if (!service) notFound();
+  if (service.enquiryOnly || getServiceOptions(service).length === 0) {
+    redirect(`/contact?treatment=${encodeURIComponent(service.name)}`);
+  }
 
   return (
     <ServiceCheckoutForm
       service={service}
+      initialOptionId={query.option}
       stripeConfigured={isStripeConfigured}
       canceled={query.canceled === "1"}
     />

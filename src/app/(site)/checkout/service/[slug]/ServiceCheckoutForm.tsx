@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Service } from "@/lib/types";
-import { formatPrice, safeImage } from "@/lib/utils";
+import { cn, formatPrice, getServiceOptions, safeImage } from "@/lib/utils";
 import { ArrowLeftIcon } from "@/components/icons";
 
 const inputClass =
@@ -19,11 +19,27 @@ const timeOptions = [
 
 type Props = {
   service: Service;
+  initialOptionId?: string;
   stripeConfigured: boolean;
   canceled: boolean;
 };
 
-export default function ServiceCheckoutForm({ service, stripeConfigured, canceled }: Props) {
+export default function ServiceCheckoutForm({
+  service,
+  initialOptionId,
+  stripeConfigured,
+  canceled,
+}: Props) {
+  const options = getServiceOptions(service);
+  const [selectedOptionId, setSelectedOptionId] = useState(() => {
+    const match = initialOptionId
+      ? options.find((option) => option.id === initialOptionId)
+      : undefined;
+    return (match ?? options[0]).id;
+  });
+  const selectedOption =
+    options.find((option) => option.id === selectedOptionId) ?? options[0];
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -51,6 +67,7 @@ export default function ServiceCheckoutForm({ service, stripeConfigured, cancele
         body: JSON.stringify({
           kind: "service",
           serviceId: service.id,
+          optionId: selectedOption.id,
           customer: { name: form.name, email: form.email, phone: form.phone },
           preferredDate: [form.date, form.time].filter(Boolean).join(" · "),
           notes: form.notes,
@@ -196,7 +213,7 @@ export default function ServiceCheckoutForm({ service, stripeConfigured, cancele
             >
               {status === "sending"
                 ? "Opening secure payment…"
-                : `Pay & reserve · ${formatPrice(service.price)}`}
+                : `Pay & reserve · ${formatPrice(selectedOption.price)}`}
             </button>
             <p className="mt-3 text-center text-[11px] leading-relaxed text-ink-soft">
               Need to reschedule? Just reply to your confirmation email at least 24 hours before your
@@ -220,9 +237,35 @@ export default function ServiceCheckoutForm({ service, stripeConfigured, cancele
               <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Treatment</p>
               <h2 className="mt-2 font-display text-2xl text-ink">{service.name}</h2>
               <p className="mt-1 font-display text-lg italic text-teal">{service.tagline}</p>
+              {options.length > 1 && (
+                <div className="mt-4">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-ink-soft">Option</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {options.map((option) => {
+                      const active = option.id === selectedOption.id;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() => setSelectedOptionId(option.id)}
+                          className={cn(
+                            "rounded-full border px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] transition",
+                            active
+                              ? "border-teal bg-teal text-cream"
+                              : "border-sand bg-white/70 text-ink hover:border-teal/50",
+                          )}
+                        >
+                          {option.label ? `${option.label} · ` : ""}
+                          {option.duration} min · {formatPrice(option.price)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
               <div className="mt-4 flex flex-wrap gap-2">
                 <span className="rounded-full bg-white/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-ink">
-                  {service.duration} minutes
+                  {selectedOption.duration} minutes
                 </span>
                 <span className="rounded-full bg-white/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-ink">
                   One-to-one
@@ -230,7 +273,9 @@ export default function ServiceCheckoutForm({ service, stripeConfigured, cancele
               </div>
               <div className="mt-5 flex items-baseline justify-between border-t border-sand/70 pt-4">
                 <span className="text-sm text-ink-soft">Total today</span>
-                <span className="font-display text-2xl text-ink">{formatPrice(service.price)}</span>
+                <span className="font-display text-2xl text-ink">
+                  {formatPrice(selectedOption.price)}
+                </span>
               </div>
               <p className="mt-4 text-[11px] leading-relaxed text-ink-soft">
                 All prices in AUD and include GST. Payment is processed by Stripe; the studio never sees

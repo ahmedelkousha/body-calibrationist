@@ -36,7 +36,7 @@ export default function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-5">
+    <form onSubmit={onSubmit} className="mt-5 max-w-[85vw] sm:w-auto">
       <div className="flex items-center gap-2 rounded-full border border-cream/25 bg-cream/5 px-2 py-1.5">
         <input
           type="email"

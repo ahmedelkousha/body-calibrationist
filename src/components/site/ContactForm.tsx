@@ -13,13 +13,14 @@ const subjects = [
   "Something else",
 ];
 
-export default function ContactForm() {
+export default function ContactForm({ initialTreatment = "" }: { initialTreatment?: string }) {
+  const trimmed = initialTreatment.trim();
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    subject: subjects[0],
-    message: "",
+    subject: trimmed ? "Booking a treatment" : subjects[0],
+    message: trimmed ? `Hi, I'd like to enquire about ${trimmed}.` : "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 

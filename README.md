@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Content lives in **Cloud Firestore** and the dashboard is protected by **Firebase Authentication**, so you need a Firebase project before the site can load content. Copy `.env.example` to `.env.local`, fill in the values, and run `npm run seed:firestore` — see [Authentication](#authentication) and [Data & storage](#data--storage). Without credentials, content pages return a “Firebase is not configured” error and `/dashboard` stays locked. There is no local database fallback.
+Content lives in **Cloud Firestore** and the dashboard is protected by **Firebase Authentication**, so you need a Firebase project before the site can load content. Copy `.env.example` to `.env.local` and fill in the values — see [Authentication](#authentication) and [Data & storage](#data--storage). Without credentials, content pages return a “Firebase is not configured” error and `/dashboard` stays locked. There is no local database fallback.
 
 Open **http://localhost:3000**.
 
@@ -24,9 +24,9 @@ npm run build
 npm start
 ```
 
-> **Note on this machine:** the native SWC binary is unavailable, so the scripts use `next dev --webpack` and `next build --webpack`. Turbopack is not used. Keep the `--webpack` flag if you re-create the project here.
+> **Bundler note:** The project uses Turbopack with Next.js (`next dev` / `next build`). If running in an environment where native binaries are restricted, `--webpack` can be passed as a fallback (`next dev --webpack`).
 
-Tailwind CSS v4 is compiled through PostCSS (`postcss.config.mjs` → `@tailwindcss/postcss`). This works with the webpack pipeline used above. Without that config the page renders with theme colours but no utility classes.
+Tailwind CSS v4 is compiled through PostCSS (`postcss.config.mjs` → `@tailwindcss/postcss`), which works seamlessly across both Turbopack and Webpack.
 
 ## Pages
 
@@ -96,33 +96,24 @@ Trade-off versus the previous httpOnly cookie design: the refresh token is store
 1. Create a project at <https://console.firebase.google.com>.
 2. **Authentication → Sign-in method** → enable **Email/Password**, then add the studio user under **Users**.
 3. **Project settings → General** → add a **Web app** and copy the API key and project ID.
-4. **Project settings → Service accounts** → **Generate new private key** (only the seed script uses this; the running site does not).
-5. Copy the environment template and fill it in:
+4. Copy the environment template and fill it in:
    ```bash
    cp .env.example .env.local
    ```
-6. Create a **Firestore** database in production mode and publish your security rules (signed-in writes for the dashboard, anonymous reads for public content, and a constrained create rule for inquiries and workshop bookings).
-7. Restart the dev server.
-8. Load the studio content into Firestore:
-   ```bash
-   npm run seed:firestore
-   ```
-   This reads [`seed/firestore-seed.json`](seed/firestore-seed.json) and replaces the documents in each collection.
-9. Open `/login` and sign in with the Firebase user.
-10. Add your Stripe secret key (see [Payments](#payments)) and restart once more.
+5. Create a **Firestore** database in production mode and publish your security rules (signed-in writes for the dashboard, anonymous reads for public content, and a constrained create rule for inquiries and workshop bookings).
+6. Restart the dev server.
+7. Open `/login` and sign in with the Firebase user to start adding treatments, products, blog posts, and workshops from the dashboard.
+8. Add your Stripe secret key (see [Payments](#payments)) and restart once more.
 
 | Variable | Where to find it | Used for |
 | --- | --- | --- |
 | `NEXT_PUBLIC_FIREBASE_API_KEY` | Project settings → General → Web app | Browser sign-in, Firestore, and server-side ID-token verification |
 | `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | Same | Optional; derived from the project ID if omitted |
 | `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | Same | Project identifier |
-| `FIREBASE_PROJECT_ID` | Service account JSON | `npm run seed:firestore` only |
-| `FIREBASE_CLIENT_EMAIL` | Service account JSON | `npm run seed:firestore` only |
-| `FIREBASE_PRIVATE_KEY` | Service account JSON | `npm run seed:firestore` only (`\n` newlines are normalised automatically) |
 | `STRIPE_SECRET_KEY` | Stripe Dashboard → Developers → API keys | Server-side Checkout Sessions, order listing and refunds |
 | `NEXT_PUBLIC_SITE_URL` | Your live domain | Optional Stripe success/cancel redirect base; defaults to the request origin |
 
-Never commit `.env.local` or the service-account JSON. Only the `NEXT_PUBLIC_*` values reach the browser; the private key and Stripe secret key are server-only.
+Never commit `.env.local`. Only the `NEXT_PUBLIC_*` values reach the browser; the Stripe secret key is server-only.
 
 ### Publishing the security rules
 
@@ -150,11 +141,7 @@ Each document uses the item's `id` as its document ID.
 - `src/lib/firebase/data.ts` — collection reads, dashboard CRUD, and public inquiry / workshop booking writes through the Web SDK.
 - `src/lib/stripe/catalog.ts` — server-side price lookup so the amount charged is never trusted from the browser.
 
-[`seed/firestore-seed.json`](seed/firestore-seed.json) holds the studio's starting content (the original demo catalogue, journal, workshops, stories and sample inquiries). `npm run seed:firestore` loads it with a full replace of each collection.
-
-Firestore rejects `undefined`, so optional fields are stripped before every browser write. There is no JSON database, no in-memory fallback and no local preview data.
-
-> `npm run seed:firestore` deletes and replaces the documents in each collection. Back up live data before running it against a production project.
+Firestore rejects `undefined`, so optional fields are stripped before every browser write. All content is created and updated directly through the dashboard. There is no JSON database, no in-memory fallback and no local preview data.
 
 ## Payments & orders
 

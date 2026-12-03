@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBySlug, readCollection } from "@/lib/firebase/data";
-import { formatPrice, safeImage } from "@/lib/utils";
+import { getServiceOptions, safeImage } from "@/lib/utils";
 import Markdown from "@/components/site/Markdown";
 import ServiceCard from "@/components/site/ServiceCard";
+import ServiceOptionPicker from "@/components/site/ServiceOptionPicker";
 import { ArrowRightIcon } from "@/components/icons";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,7 @@ export default async function ServicePage({ params }: Props) {
 
   const services = await readCollection("services");
   const others = services.filter((item) => item.id !== service.id).slice(0, 3);
+  const options = getServiceOptions(service);
 
   return (
     <>
@@ -65,17 +67,7 @@ export default async function ServicePage({ params }: Props) {
           <p className="mt-4 font-display text-xl italic text-teal">{service.tagline}</p>
           <p className="mt-5 text-[15px] leading-relaxed text-ink-soft">{service.description}</p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <span className="rounded-full bg-cream-deep px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-ink">
-              {service.duration} minutes
-            </span>
-            <span className="rounded-full bg-cream-deep px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-ink">
-              {formatPrice(service.price)}
-            </span>
-            <span className="rounded-full bg-sky-light/70 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-teal">
-              One-to-one
-            </span>
-          </div>
+          <ServiceOptionPicker slug={service.slug} serviceName={service.name} options={options} />
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {service.benefits.map((benefit) => (
@@ -85,24 +77,6 @@ export default async function ServicePage({ params }: Props) {
               </li>
             ))}
           </ul>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href={`/checkout/service/${service.slug}`}
-              className="rounded-full bg-teal px-8 py-3.5 text-center text-[11px] uppercase tracking-[0.18em] text-cream transition hover:bg-ink"
-            >
-              Reserve &amp; pay
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-full border border-sand px-8 py-3.5 text-center text-[11px] uppercase tracking-[0.18em] text-ink transition hover:border-teal hover:text-teal"
-            >
-              Enquire first
-            </Link>
-          </div>
-          <p className="mt-4 text-[11px] text-ink-soft">
-            Secure card payment through Stripe. We&apos;ll confirm your appointment time by email.
-          </p>
         </div>
       </section>
 

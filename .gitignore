@@ -20,17 +20,44 @@
 # production
 /build
 
-# misc
+# misc & OS
 .DS_Store
 *.pem
+*.key
+Thumbs.db
+[Dd]esktop.ini
 
-# debug
+# debug & logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 dev.log
 start.log
+*.log
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# turbopack & cache
+.turbo/
+
+# firebase CLI
+.firebase/
+
+# secret keys & service accounts (prevents accidental credential leaks)
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+
+# IDEs & editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# agent instructions
+AGENTS.md
 
 # env files (can opt-in for committing if needed)
 .env*

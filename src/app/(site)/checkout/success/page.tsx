@@ -62,8 +62,8 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
         <h1 className="font-display text-4xl text-ink">We couldn&apos;t find that payment</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
           The payment link may have expired. If money left your account, email{" "}
-          <a href="mailto:hello@shelleys.studio" className="text-teal underline underline-offset-2">
-            hello@shelleys.studio
+          <a href="mailto:info@bodycalibrationist.com" className="text-teal underline underline-offset-2">
+            info@bodycalibrationist.com
           </a>{" "}
           and we&apos;ll sort it out.
         </p>
