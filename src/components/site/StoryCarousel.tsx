@@ -38,7 +38,7 @@ export default function StoryCarousel({ stories }: { stories: Story[] }) {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="relative lg:col-span-5">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-deep">
+        <div className="relative aspect-[16/10] lg:aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-deep">
           {stories.map((item, i) => (
             <Image
               key={item.id}
@@ -53,8 +53,8 @@ export default function StoryCarousel({ stories }: { stories: Story[] }) {
             />
           ))}
         </div>
-        <div className="absolute -bottom-5 -right-4 rounded-2xl bg-cream px-5 py-4 shadow-[0_20px_50px_-30px_rgba(22,48,60,0.5)] sm:-right-6">
-          <p className="font-display text-3xl text-ink">{story.rating}.0</p>
+        <div className="absolute -bottom-5 -right-4 rounded-2xl bg-cream px-5 py-3 shadow-[0_20px_50px_-30px_rgba(22,48,60,0.5)] sm:-right-6">
+          <p className="font-display text-2xl text-ink">{story.rating}.0</p>
           <StarRating rating={story.rating} className="mt-1 flex gap-1" />
           <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-ink-soft">Client rating</p>
         </div>
@@ -62,7 +62,7 @@ export default function StoryCarousel({ stories }: { stories: Story[] }) {
 
       <div className="lg:col-span-7 lg:pl-8">
         <p className="text-[10px] uppercase tracking-[0.32em] text-gold">Transformation stories</p>
-        <blockquote className="mt-5 font-display text-3xl leading-[1.35] text-ink sm:text-4xl">
+        <blockquote className="mt-5 font-display text-xl sm:text-2xl lg:text-3xl leading-[1.35] text-ink">
           “{story.quote}”
         </blockquote>
         <div className="mt-7 flex items-center gap-4">

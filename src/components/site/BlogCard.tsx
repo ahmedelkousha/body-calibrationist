@@ -18,7 +18,7 @@ export default function BlogCard({ post, compact = false }: { post: BlogPost; co
           sizes={compact ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, 50vw"}
           className="object-cover transition duration-700 group-hover:scale-105"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 text-[9px] uppercase tracking-[0.2em] text-ink backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 lg:text-[10px] sm:text-[9px] text-[8px] uppercase tracking-[0.2em] text-ink backdrop-blur">
           {post.category}
         </span>
       </Link>

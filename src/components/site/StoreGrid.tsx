@@ -92,7 +92,7 @@ export default function StoreGrid({ products }: { products: Product[] }) {
         {filtered.length} {filtered.length === 1 ? "product" : "products"}
       </p>
 
-      <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
         {filtered.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

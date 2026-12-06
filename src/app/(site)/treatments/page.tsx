@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { readContent } from "@/lib/firebase/data";
+import { readCollection } from "@/lib/firebase/data";
 import ServiceCard from "@/components/site/ServiceCard";
 import Reveal from "@/components/site/Reveal";
 import SectionHeading from "@/components/site/SectionHeading";
 import { PlusIcon } from "@/components/icons";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Treatments & Services",
@@ -33,8 +31,7 @@ const steps = [
 ];
 
 export default async function TreatmentsPage() {
-  const db = await readContent();
-  const services = db.services;
+  const services = await readCollection("services");
 
   return (
     <>

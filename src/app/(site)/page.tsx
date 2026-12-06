@@ -11,8 +11,6 @@ import StarRating from '@/components/site/StarRating';
 import { ArrowRightIcon } from '@/components/icons';
 import { ImLocation } from 'react-icons/im';
 
-export const dynamic = 'force-dynamic';
-
 const values = [
   '+12 Years of Expertise',
   'Unhurried appointments',
@@ -42,6 +40,14 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-cream">
         <div className="pointer-events-none absolute -right-32 -top-24 h-[520px] w-[520px] rounded-full bg-sky-light/60 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 left-1/3 h-[420px] w-[420px] rounded-full bg-cream-deep blur-3xl" />
+        <Image
+          src="/infinity.png"
+          alt="Body Calibrationist Infinity Shape"
+          width={2122}
+          height={606}
+          priority
+          className="absolute bottom-[40%] sm:bottom-[25%] lg:bottom-[15%] w-full h-fit opacity-10 hero-animation scale-150"
+        />
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 md:gap-12 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-12 md:gap-8 md:pb-24 md:pt-16">
           <div className="md:col-span-6 md:order-1 order-2">
             {/* <p className="animate-fade-up flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
@@ -84,7 +90,7 @@ export default async function HomePage() {
             </div>
 
             <div
-              className="animate-fade-up mt-12 flex flex-wrap items-center gap-4 xl:gap-8"
+              className="animate-fade-up sm:mt-12 mt-8 flex flex-col text-center sm:text-start sm:flex-row flex-wrap items-center gap-10 xl:gap-8"
               style={{ animationDelay: '320ms' }}
             >
               <div>
@@ -95,7 +101,7 @@ export default async function HomePage() {
                   Years of experience
                 </p>
               </div>
-              <span className="h-10 w-px bg-sand" />
+              <span className="h-10 w-px bg-sand sm:block hidden" />
               <div>
                 <p className="font-display text-3xl text-ink">4.9</p>
                 <div className="mt-1 flex items-center gap-2">
@@ -105,7 +111,7 @@ export default async function HomePage() {
                   </span>
                 </div>
               </div>
-              <span className="h-10 w-px bg-sand" />
+              <span className="h-10 w-px bg-sand sm:block hidden" />
               <div>
                 <p className="font-display text-3xl text-ink">2.4k</p>
                 <p className="mt-1 text-[9px] xl:text-[10px] uppercase tracking-[0.2em] text-ink-soft">
@@ -259,7 +265,7 @@ export default async function HomePage() {
             action={{ label: 'Shop all products', href: '/store' }}
           />
         </Reveal>
-        <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
           {products.map((product, index) => (
             <Reveal key={product.id} delay={index * 70}>
               <ProductCard product={product} />

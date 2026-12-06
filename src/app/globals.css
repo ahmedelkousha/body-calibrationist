@@ -77,6 +77,21 @@ button {
   100% { background-position: -200% 0; }
 }
 
+@keyframes hero {
+0%,100%{
+  transform: scale(1.65);
+  /* transform: rotate(3deg); */
+}
+50%{
+  transform: scale(1.5);
+    /* transform: rotate(-3deg); */
+
+}
+}
+.hero-animation{
+animation: hero 3s ease-in-out infinite;
+}
+
 .animate-floaty {
   animation: floaty 9s ease-in-out infinite;
 }

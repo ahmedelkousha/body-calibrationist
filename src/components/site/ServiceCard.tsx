@@ -18,7 +18,7 @@ export default function ServiceCard({ service }: { service: Service }) {
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition duration-700 group-hover:scale-105"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-cream/85 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-ink backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full bg-cream/85 px-3 py-1 lg:text-[10px] sm:text-[9px] text-[8px] uppercase tracking-[0.18em] text-ink backdrop-blur">
           {durationLabel}
         </span>
       </Link>
