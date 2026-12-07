@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { readContent } from "@/lib/firebase/data";
+import { readCollection } from "@/lib/firebase/data";
 import { formatDate, safeImage } from "@/lib/utils";
 import BlogExplorer from "@/components/site/BlogExplorer";
 import Reveal from "@/components/site/Reveal";
 import { ArrowRightIcon } from "@/components/icons";
 
+// 
 export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "The Journal",
   description:
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const db = await readContent();
-  const published = db.blogs
+  const blogs = await readCollection("blogs");
+  const published = blogs
     .filter((post) => post.status === "published")
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
   const [lead, ...rest] = published;

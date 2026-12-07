@@ -38,7 +38,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
-        <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+        <nav className="flex items-center flex-wrap gap-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
           <Link href="/" className="hover:text-ink">Home</Link>
           <span>/</span>
           <Link href="/store" className="hover:text-ink">Store</Link>
@@ -59,13 +59,13 @@ export default async function ProductPage({ params }: Props) {
               className="object-cover"
             />
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          {/* <div className="mt-4 grid grid-cols-3 gap-3">
             {[product.image, "/images/product-kit.webp", "/images/approach.webp"].map((image, index) => (
               <div key={`${image}-${index}`} className="relative aspect-square overflow-hidden rounded-xl bg-cream-deep">
                 <Image src={safeImage(image, "/images/product-oil.webp")} alt="" fill sizes="120px" className="object-cover opacity-90" />
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
 
         <div className="lg:col-span-6 lg:pt-6">
@@ -110,7 +110,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="mt-9 divide-y divide-sand/70 border-y border-sand/70">
             <details className="group py-4" open>
               <summary className="flex cursor-pointer list-none items-center justify-between font-display text-lg text-ink">
-                Details &amp; ingredients
+                Details
                 <PlusIcon className="h-3 w-3 shrink-0 text-gold transition-transform duration-200 group-open:rotate-45" />
               </summary>
               <div className="mt-3">
@@ -154,7 +154,7 @@ export default async function ProductPage({ params }: Props) {
             <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />
           </Link>
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
           {related.map((item) => (
             <ProductCard key={item.id} product={item} />
           ))}

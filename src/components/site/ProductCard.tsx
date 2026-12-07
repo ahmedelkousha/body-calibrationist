@@ -13,7 +13,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-cream-deep">
+      <div className="relative aspect-square overflow-hidden rounded-[1.75rem] bg-cream-deep">
         <Link href={`/store/${product.slug}`} aria-label={product.name} className="absolute inset-0">
           <Image
             src={safeImage(product.image, "/images/product-oil.webp")}
@@ -25,7 +25,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </Link>
         <div className="absolute left-4 top-4 flex flex-col gap-2">
           {product.compareAtPrice && (
-            <span className="rounded-full bg-gold px-3 py-1 text-[9px] uppercase tracking-[0.16em] text-ink">
+            <span className="rounded-full bg-cream px-3 py-1 lg:text-[10px] sm:text-[9px] text-[8px] uppercase tracking-[0.16em] text-ink">
               On offer
             </span>
           )}
@@ -51,7 +51,7 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="mt-4 flex flex-1 flex-col">
         <p className="text-[10px] uppercase tracking-[0.24em] text-ink-soft">{product.category}</p>
-        <h3 className="mt-1 font-display text-xl leading-tight text-ink">
+        <h3 className="mt-1 font-display text-[1rem] sm:text-xl leading-tight text-ink">
           <Link href={`/store/${product.slug}`} className="hover:text-teal">
             {product.name}
           </Link>

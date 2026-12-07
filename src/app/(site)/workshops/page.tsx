@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { readContent } from "@/lib/firebase/data";
+import { readCollection } from "@/lib/firebase/data";
 import EventsList from "@/components/site/EventsList";
 import Reveal from "@/components/site/Reveal";
 import { PlusIcon } from "@/components/icons";
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkshopsPage() {
-  const db = await readContent();
-  const events = db.events
+  const db = await readCollection("events");
+  const events = db
     .filter((event) => event.status !== "past")
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 

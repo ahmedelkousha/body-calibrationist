@@ -52,11 +52,11 @@ export default function Header() {
     <header
       className={cn(
         'sticky top-0 z-50 transition-all duration-300',
-        scrolled ? ' bg-cream/90 backdrop-blur-md shadow-sm' : ' bg-cream/90'
+        scrolled ? ' bg-teal backdrop-blur-md shadow-sm' : ' bg-teal'
       )}
     >
       <nav
-        className="mx-auto flex py-3 max-w-7xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex py-2 sm:py-3 max-w-7xl items-center justify-between px-5 sm:px-8"
         aria-label="Main"
       >
         <Link href="/" className="group flex items-center gap-3">
@@ -83,7 +83,7 @@ export default function Header() {
                 href={item.href}
                 className={cn(
                   'relative text-[12px] uppercase tracking-[0.16em] transition-colors',
-                  active ? 'text-ink' : 'text-ink-soft hover:text-ink'
+                  active ? 'text-gold font-medium' : 'text-cream/75 hover:text-gold hover:-translate-y-0.75 duration-300 transition-transform'
                 )}
               >
                 {item.name}
@@ -102,7 +102,7 @@ export default function Header() {
           <Link
             href="/dashboard"
             title="Management dashboard"
-            className="hidden rounded-full p-2 text-ink-soft transition hover:bg-cream-deep hover:text-ink sm:block"
+            className="hidden rounded-full p-2 text-cream/70 transition hover:bg-cream-deep hover:text-ink sm:block"
           >
             <svg
               className="h-[18px] w-[18px]"
@@ -120,7 +120,7 @@ export default function Header() {
           </Link>
           <button
             onClick={openCart}
-            className="relative rounded-full p-2 text-ink-soft transition hover:bg-cream-deep hover:text-ink"
+            className="relative rounded-full p-2 text-cream/70 transition hover:bg-cream-deep hover:text-ink"
             aria-label="Open shopping bag"
           >
             <svg
@@ -144,13 +144,13 @@ export default function Header() {
           </button>
           <Link
             href="/contact"
-            className="hidden rounded-full bg-teal px-6 py-2.5 text-[12px] uppercase tracking-[0.14em] text-cream transition hover:bg-ink md:inline-flex"
+            className="hidden rounded-full bg-cream px-6 py-2.5 text-[12px] uppercase tracking-[0.14em] text-teal transition hover:bg-gold md:inline-flex"
           >
             Book a visit
           </Link>
           <button
             type="button"
-            className="-mr-2 p-2 text-ink lg:hidden"
+            className="-mr-2 p-2 text-cream lg:hidden"
             onClick={openMenu}
             aria-label="Open menu"
           >

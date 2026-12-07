@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { readContent } from "@/lib/firebase/data";
+import { readCollection } from "@/lib/firebase/data";
 import StoreGrid from "@/components/site/StoreGrid";
 import Reveal from "@/components/site/Reveal";
 
@@ -16,17 +16,16 @@ const pledges = [
   { title: "Barrier-first", body: "No fragrance where it does not belong, no acids where they are not needed." },
   { title: "Sent with care", body: "Recycled packaging, hand-written notes, free shipping over $120." },
 ];
-
 export default async function StorePage() {
-  const db = await readContent();
-  const products = db.products.filter((product) => product.status === "active");
+  
+  const products = (await readCollection("products")).filter((product)=> product.status === "active");
 
   return (
     <>
       <section className="border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            <span className="h-px w-10 bg-gold/70" />
+            <span className="h-px w-6 bg-gold/70" />
             The store
           </p>
           <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

@@ -61,6 +61,12 @@ const images = [
   { value: "/images/story-3.webp", label: "Story · three" },
   { value: "/images/approach.webp", label: "Approach" },
   { value: "/images/heroImg.webp", label: "Hero" },
+  { value: "/images/products/circle1_c1.webp", label: "Circle C1" },
+  { value: "/images/products/galaxy_g1-max.webp", label: "G1 Max" },
+  { value: "/images/products/smart-bracelet-otralive.webp", label: "Smart Bracelet Otralive" },
+  { value: "/images/products/sw-lite.webp", label: "SW Lite" },
+  { value: "/images/products/sw-max.webp", label: "SW Max" },
+  { value: "/images/products/g1max.jpg", label: "G1 Max" },
 ];
 
 const imageField: FieldConfig = {
@@ -132,7 +138,7 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
     ],
     searchKeys: ["name", "category", "description"],
     filterKey: "category",
-    filterOptions: ["Body", "Face", "Sets"],
+    filterOptions: ["Body", "Face", "Sets", "PEMF & THz"],
     publicBase: "/store",
     defaults: {
       name: "",
@@ -148,12 +154,12 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
     },
     fields: [
       { name: "name", label: "Product name", type: "text", required: true, full: true, placeholder: "Botanical Body Oil" },
-      { name: "category", label: "Category", type: "select", options: ["Body", "Face", "Sets"], required: true },
+      { name: "category", label: "Category", type: "select", options: ["Body", "Face", "Sets", "PEMF & THz"], required: true },
       { name: "price", label: "Price (AUD)", type: "number", required: true, min: 0, step: 0.5 },
       { name: "compareAtPrice", label: "Compare-at price", type: "number", min: 0, step: 0.5, help: "Optional. Shown struck through beside the price." },
       { name: "stock", label: "Stock on hand", type: "number", required: true, min: 0 },
       { name: "description", label: "Short description", type: "textarea", required: true, full: true },
-      { name: "details", label: "Details & ingredients", type: "textarea", full: true },
+      { name: "details", label: "Details", type: "textarea", full: true },
       imageField,
       { name: "featured", label: "Feature in the store and homepage", type: "checkbox" },
       { name: "status", label: "Status", type: "select", options: ["active", "draft", "archived"], required: true },

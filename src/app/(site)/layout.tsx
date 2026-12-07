@@ -3,7 +3,6 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { isFirebaseConfigured } from "@/lib/firebase/client";
-export const dynamic = "force-dynamic";
 
 function FirebaseSetupNotice() {
   return (

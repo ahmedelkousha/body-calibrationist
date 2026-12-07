@@ -36,7 +36,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
-        <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+        <nav className="flex items-center flex-wrap gap-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
           <Link href="/" className="hover:text-ink">Home</Link>
           <span>/</span>
           <Link href="/treatments" className="hover:text-ink">Treatments</Link>
