@@ -8,7 +8,6 @@ import { MinusIcon, PlusIcon } from "@/components/icons";
 
 export default function CartDrawer() {
   const { lines, isOpen, closeCart, removeItem, setQuantity, subtotal, count, clear } = useCart();
-
   return (
     <>
       <div

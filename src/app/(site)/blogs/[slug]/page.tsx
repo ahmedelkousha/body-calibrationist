@@ -1,29 +1,34 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getBySlug, readCollection } from "@/lib/firebase/data";
-import { formatDate, safeImage } from "@/lib/utils";
-import Markdown from "@/components/site/Markdown";
-import BlogCard from "@/components/site/BlogCard";
-import { ArrowRightIcon } from "@/components/icons";
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getBySlug, readCollection } from '@/lib/firebase/data';
+import { formatDate, safeImage } from '@/lib/utils';
+import Markdown from '@/components/site/Markdown';
+import BlogCard from '@/components/site/BlogCard';
+import { ArrowRightIcon } from '@/components/icons';
 
-export const dynamic = "force-dynamic";
-
+export const revalidate = 86400;
 type Props = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const blogs = await readCollection('blogs');
+  return blogs.map((s) => ({ slug: s.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getBySlug("blogs", slug);
-  if (!post || post.status !== "published") return { title: "Article not found" };
+  const post = await getBySlug('blogs', slug);
+  if (!post || post.status !== 'published')
+    return { title: 'Article not found' };
   return {
     title: post.title,
     description: post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      type: "article",
-      images: [safeImage(post.image, "/images/blog-1.webp")],
+      type: 'article',
+      images: [safeImage(post.image, '/images/blog-1.webp')],
       publishedTime: post.publishedAt,
     },
   };
@@ -31,21 +36,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = await getBySlug("blogs", slug);
-  if (!post || post.status !== "published") notFound();
+  const post = await getBySlug('blogs', slug);
+  if (!post || post.status !== 'published') notFound();
 
-  const blogs = await readCollection("blogs");
+  const blogs = await readCollection('blogs');
   const more = blogs
-    .filter((item) => item.id !== post.id && item.status === "published")
+    .filter((item) => item.id !== post.id && item.status === 'published')
     .slice(0, 3);
 
   return (
     <article>
       <div className="mx-auto max-w-3xl px-5 pt-10 sm:px-8">
         <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
-          <Link href="/" className="hover:text-ink">Home</Link>
+          <Link href="/" className="hover:text-ink">
+            Home
+          </Link>
           <span>/</span>
-          <Link href="/blogs" className="hover:text-ink">Journal</Link>
+          <Link href="/blogs" className="hover:text-ink">
+            Journal
+          </Link>
           <span>/</span>
           <span className="truncate text-ink">{post.category}</span>
         </nav>
@@ -53,13 +62,19 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="mt-8 flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-gold">
           <span>{post.category}</span>
           <span className="h-1 w-1 rounded-full bg-gold" />
-          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          <time dateTime={post.publishedAt}>
+            {formatDate(post.publishedAt)}
+          </time>
           <span className="h-1 w-1 rounded-full bg-gold" />
           <span>{post.readMinutes} min read</span>
         </div>
 
-        <h1 className="mt-5 font-display text-4xl leading-[1.08] text-ink sm:text-6xl">{post.title}</h1>
-        <p className="mt-5 text-lg leading-relaxed text-ink-soft">{post.excerpt}</p>
+        <h1 className="mt-5 font-display text-4xl leading-[1.08] text-ink sm:text-6xl">
+          {post.title}
+        </h1>
+        <p className="mt-5 text-lg leading-relaxed text-ink-soft">
+          {post.excerpt}
+        </p>
 
         <div className="mt-8 flex items-center gap-3 border-y border-sand/60 py-5">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-light font-display text-lg text-teal">
@@ -67,16 +82,20 @@ export default async function BlogPostPage({ params }: Props) {
           </span>
           <div>
             <p className="text-sm font-medium text-ink">{post.author}</p>
-            <p className="text-[11px] text-ink-soft">Skin &amp; body therapist · Shelley&apos;s Studio</p>
+            <p className="text-[11px] text-ink-soft">
+              Skin &amp; body therapist · Shelley&apos;s Studio
+            </p>
           </div>
-          <span className="ml-auto text-[10px] uppercase tracking-[0.18em] text-ink-soft">Share · ↗</span>
+          <span className="ml-auto text-[10px] uppercase tracking-[0.18em] text-ink-soft">
+            Share · ↗
+          </span>
         </div>
       </div>
 
       <div className="mx-auto mt-10 max-w-5xl px-5 sm:px-8">
         <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-cream-deep">
           <Image
-            src={safeImage(post.image, "/images/blog-1.webp")}
+            src={safeImage(post.image, '/images/blog-1.webp')}
             alt={post.title}
             fill
             priority
@@ -90,12 +109,16 @@ export default async function BlogPostPage({ params }: Props) {
         <Markdown content={post.content} />
 
         <div className="mt-12 rounded-[2rem] border border-sand/70 bg-cream-deep/40 p-8 text-center">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-gold">A note from Shelley</p>
+          <p className="text-[10px] uppercase tracking-[0.28em] text-gold">
+            A note from Shelley
+          </p>
           <p className="mt-3 font-display text-2xl leading-snug text-ink">
-            If something here sounds like your skin, you are welcome to ask about it.
+            If something here sounds like your skin, you are welcome to ask
+            about it.
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">
-            Every enquiry is read and answered by Shelley, usually within one business day.
+            Every enquiry is read and answered by Shelley, usually within one
+            business day.
           </p>
           <Link
             href="/contact"
@@ -119,7 +142,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />
               </Link>
             </div>
-            <div className="mt-8 grid gap-10 md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
               {more.map((item) => (
                 <BlogCard key={item.id} post={item} compact />
               ))}

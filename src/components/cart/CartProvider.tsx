@@ -118,10 +118,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       lastAdded,
     };
   }, [lines, isOpen, addItem, removeItem, setQuantity, clear, lastAdded]);
-
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
-
 export function useCart(): CartContextValue {
   const context = useContext(CartContext);
   if (!context) throw new Error("useCart must be used inside CartProvider");

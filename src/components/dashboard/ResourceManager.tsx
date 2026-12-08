@@ -18,6 +18,7 @@ import {
   deleteResource,
   listResource,
   updateResource,
+  readCollection
 } from "@/lib/firebase/data";
 import { StatusBadge } from "./ui";
 import { PlusIcon, RefreshIcon } from "@/components/icons";

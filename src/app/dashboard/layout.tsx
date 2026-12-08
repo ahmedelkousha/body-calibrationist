@@ -1,10 +1,9 @@
-import DashboardShell from "@/components/dashboard/DashboardShell";
+import DashboardShell from '@/components/dashboard/DashboardShell';
 
-export const dynamic = "force-dynamic";
-
+export const revalidate = 86400;
 export const metadata = {
-  title: "Studio dashboard",
-  description: "Manage blogs, products and client inquiries.",
+  title: 'Studio dashboard',
+  description: 'Manage blogs, products and client inquiries.',
   robots: { index: false, follow: false },
 };
 
@@ -13,6 +12,10 @@ export const metadata = {
  * directive survive. Everything below it is gated in the browser by the
  * AuthProvider inside DashboardShell.
  */
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return <DashboardShell>{children}</DashboardShell>;
 }
