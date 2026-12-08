@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useCart } from '@/components/cart/CartProvider';
 import { cn } from '@/lib/utils';
@@ -23,7 +23,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const { count, openCart } = useCart();
-
+  const router = useRouter();
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -45,7 +45,7 @@ export default function Header() {
 
   const closeMenu = () => {
     setMobileMenuOpen(false);
-    setTimeout(() => setMobileMenuVisible(false), 300); // unmount after it finishes
+    setTimeout(() => setMobileMenuVisible(false), 200); // unmount after it finishes
   };
 
   return (
@@ -80,10 +80,12 @@ export default function Header() {
             return (
               <Link
                 key={item.name}
-                href={item.href}
+                href={item.href} 
                 className={cn(
                   'relative text-[12px] uppercase tracking-[0.16em] transition-colors',
-                  active ? 'text-gold font-medium' : 'text-cream/75 hover:text-gold hover:-translate-y-0.75 duration-300 transition-transform'
+                  active
+                    ? 'text-gold font-medium'
+                    : 'text-cream/75 hover:text-gold hover:-translate-y-0.75 duration-300 transition-transform'
                 )}
               >
                 {item.name}
@@ -175,16 +177,14 @@ export default function Header() {
         <div
           className={cn(
             'fixed inset-0 overflow-auto w-screen h-screen bg-cream lg:hidden transition-all duration-300 ease-out',
-            mobileMenuOpen
-              ? 'opacity-100'
-              : 'opacity-0 pointer-events-none'
+            mobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
           )}
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
         >
           <div className="flex sticky top-0 py-3 z-99 bg-cream shadow-xs items-center justify-between px-5">
-            <Link href="/" className="group flex items-center">
+            <Link onClick={closeMenu} href="/" className="group flex items-center">
               <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-sand/80">
                 <Image
                   src="/logo.jpg"
@@ -221,7 +221,11 @@ export default function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                onClick={closeMenu}
+                onClick={(e)=>{
+                  e.preventDefault();
+                  closeMenu();
+                  setTimeout(() => router.push(item.href), 220);
+                }}
                 className="border-b border-sand/60 pt-4 pb-1 font-display text-2xl text-ink"
               >
                 {item.name}
