@@ -63,9 +63,9 @@ export default function Header() {
           <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-sand/80">
             <Image
               src="/logo.jpg"
-              alt="Shelley's"
+              alt="the body calibrationist logo"
               fill
-              sizes="44px"
+              sizes="48px"
               className="object-cover"
               priority
             />

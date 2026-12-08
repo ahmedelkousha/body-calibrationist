@@ -36,7 +36,7 @@ export default function Reveal({
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {observer.disconnect();}
   }, []);
 
   return (
@@ -45,7 +45,7 @@ export default function Reveal({
       style={{ transitionDelay: `${delay}ms` }}
       className={cn(
         "transition-all duration-700 ease-out will-change-transform",
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0 motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100",
         className,
       )}
     >

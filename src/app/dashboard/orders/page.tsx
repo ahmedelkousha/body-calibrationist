@@ -1,8 +1,7 @@
-import OrdersManager from "@/components/dashboard/OrdersManager";
+import OrdersManager from '@/components/dashboard/OrdersManager';
 
-export const dynamic = "force-dynamic";
-
-export const metadata = { title: "Orders | Dashboard" };
+export const revalidate = 86400;
+export const metadata = { title: 'Orders | Dashboard' };
 
 export default function OrdersPage() {
   return <OrdersManager />;

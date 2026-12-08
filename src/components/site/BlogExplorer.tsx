@@ -43,7 +43,7 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
         ))}
       </div>
 
-      <div className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
         {shown.map((post) => (
           <BlogCard key={post.id} post={post} compact />
         ))}

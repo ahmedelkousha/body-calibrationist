@@ -28,7 +28,7 @@ export default async function HomePage() {
     .slice(0, 4);
   const posts = db.blogs
     .filter((post) => post.status === 'published')
-    .slice(0, 2);
+    .slice(0, 3);
   const stories = db.stories.filter((story) => story.featured);
   const nextEvent = db.events
     .filter((event) => event.status === 'upcoming')
@@ -66,9 +66,7 @@ export default async function HomePage() {
               className="animate-fade-up mt-7 max-w-md text-[13px] lg:text-[15px] leading-relaxed text-ink-soft"
               style={{ animationDelay: '160ms' }}
             >
-              Holistic massage, bespoke facials and advanced skin therapy — in a
-              small studio where nothing is rushed and no one is sold something
-              they don&apos;t need.
+              Holistic massage, bespoke facials, and advanced skin therapy, delivered with patience, presence, and genuine care.
             </p>
             <div
               className="animate-fade-up mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
@@ -178,8 +176,8 @@ export default async function HomePage() {
         <Reveal>
           <SectionHeading
             eyebrow="Treatments & services"
-            title="Three ways to be looked after."
-            description="Each appointment begins with a conversation and ends with a plan — never a sales pitch. Choose the pace that fits the week you've had."
+            title="Your path to renewal"
+            description="From deep relaxation to targeted therapies, find the care that meets you exactly where you are today."
             action={{ label: 'All treatments', href: '/treatments' }}
           />
         </Reveal>
@@ -223,14 +221,12 @@ export default async function HomePage() {
               Fewer things, done properly.
             </h2>
             <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-cream/75">
-              We work slowly, in small batches and short lists. One therapist
-              sees you each time, so your history stays in the room — not in a
-              file nobody reads.
+              We look beyond symptoms to the whole you, blending science, energy, and intuition to support lasting wellbeing.
             </p>
             <ul className="mt-8 space-y-4">
               {[
                 'A real conversation before any treatment begins',
-                'Products chosen for your barrier, not the latest trend',
+                'Products chosen for your barrier',
                 'A written plan you can actually follow at home',
                 'Room to change your mind, pause, or simply rest',
               ].map((item) => (
@@ -260,12 +256,12 @@ export default async function HomePage() {
         <Reveal>
           <SectionHeading
             eyebrow="The store"
-            title="Made for the space between visits."
-            description="Oils, balms and serums blended in small batches — the same ones we reach for in the treatment room."
+            title="Bring the healing home"
+            description="Explore PEMF and THz technology handpicked for quality and effectiveness, with guidance from Shelley on what suits you best."
             action={{ label: 'Shop all products', href: '/store' }}
           />
         </Reveal>
-        <div className="mt-12 grid grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
           {products.map((product, index) => (
             <Reveal key={product.id} delay={index * 70}>
               <ProductCard product={product} />
@@ -288,12 +284,12 @@ export default async function HomePage() {
         <Reveal>
           <SectionHeading
             eyebrow="The journal"
-            title="Notes on skin, rest and doing less."
-            description="Practical writing from the treatment room — no miracle claims, just what actually seems to help."
-            action={{ label: 'Read the journal', href: '/blog' }}
+            title="Words for your wellbeing"
+            description="Read articles on holistic health, energy medicine, and mindful living, written to nourish and encourage you."
+            action={{ label: 'Read the journal', href: '/blogs' }}
           />
         </Reveal>
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
           {posts.map((post, index) => (
             <Reveal key={post.id} delay={index * 100}>
               <BlogCard post={post} />
@@ -315,8 +311,7 @@ export default async function HomePage() {
               Not sure where to begin? Tell us what your week feels like.
             </h2>
             <p className="relative mx-auto mt-4 max-w-xl text-[15px] text-ink-soft">
-              Shelley answers every enquiry herself, usually within a day. No
-              call scripts, no pressure — just a recommendation you can trust.
+              Shelley answers every enquiry herself, usually within 1 or 2 days.
             </p>
             <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link

@@ -1,24 +1,33 @@
-import type { Metadata } from "next";
-import { readCollection } from "@/lib/firebase/data";
-import StoreGrid from "@/components/site/StoreGrid";
-import Reveal from "@/components/site/Reveal";
+import type { Metadata } from 'next';
+import { readCollection } from '@/lib/firebase/data';
+import StoreGrid from '@/components/site/StoreGrid';
+import Reveal from '@/components/site/Reveal';
 
-export const dynamic = "force-dynamic";
-
+export const revalidate = 86400;
 export const metadata: Metadata = {
-  title: "The Store",
+  title: 'The Store',
   description:
-    "Small-batch body oils, barrier serums, balms and ritual kits made the same way they are used in the studio.",
+    'Small-batch body oils, barrier serums, balms and ritual kits made the same way they are used in the studio.',
 };
 
 const pledges = [
-  { title: "Small batches", body: "Blended in runs of 200, so nothing sits on a shelf losing potency." },
-  { title: "Barrier-first", body: "No fragrance where it does not belong, no acids where they are not needed." },
-  { title: "Sent with care", body: "Recycled packaging, hand-written notes, free shipping over $120." },
+  {
+    title: 'Carefully selected',
+    body: 'Each device is personally tried by Shelley before it earns a place in our store.',
+  },
+  {
+    title: 'Ongoing support',
+    body: 'Shelley is here to help you set up and get the most from your device.',
+  },
+  {
+    title: 'Sent with care',
+    body: 'Carefully packed, hand-written notes, free shipping over $1000.',
+  },
 ];
 export default async function StorePage() {
-  
-  const products = (await readCollection("products")).filter((product)=> product.status === "active");
+  const products = (await readCollection('products')).filter(
+    (product) => product.status === 'active'
+  );
 
   return (
     <>
@@ -30,11 +39,11 @@ export default async function StorePage() {
           </p>
           <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h1 className="max-w-2xl font-display text-5xl leading-[1.02] text-ink sm:text-6xl">
-              Small bottles, made slowly.
+              Picked for everyday vitality{' '}
             </h1>
             <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft">
-              The same oils, balms and serums used in the treatment room. Nothing here promises a new face —
-              they simply make the daily ritual a little better.
+              Shelley's carefully selected PEMF and THz devices, so you can
+              support recovery, vitality, and balance in your daily routine.
             </p>
           </div>
         </div>
@@ -50,7 +59,9 @@ export default async function StorePage() {
             <Reveal key={pledge.title} delay={index * 80}>
               <div>
                 <p className="font-display text-2xl text-ink">{pledge.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{pledge.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                  {pledge.body}
+                </p>
               </div>
             </Reveal>
           ))}

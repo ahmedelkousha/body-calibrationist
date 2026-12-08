@@ -8,7 +8,7 @@ import SocialIcons from '@/components/site/SocialIcons';
 export const metadata: Metadata = {
   title: 'Reach Us',
   description:
-    "Contact Shelley's studio by the sea — ask about treatments, products, workshops or a private event.",
+    "Contact Shelley at The Body Calibrationist, ask about treatments, products, workshops or a private event.",
 };
 
 const details = [
@@ -72,8 +72,8 @@ export default async function ContactPage({
                 A note on replies
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                The studio is closed on Sundays and Mondays. Messages sent then
-                are answered first thing Tuesday morning.
+                The studio is closed on Sundays, Tuesday, and Friday. Messages sent then
+                are answered at morning next working day.
               </p>
             </div>
           </div>
@@ -154,7 +154,7 @@ export default async function ContactPage({
                 Looking to book a workshop?
               </p>
               <p className="mt-1 text-sm text-ink-soft">
-                Places are limited to twelve. You can reserve directly on the
+                Places are limited. You can reserve directly on the
                 workshops page.
               </p>
               <Link
