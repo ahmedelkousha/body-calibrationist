@@ -21,7 +21,7 @@ const display = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.bodycalibrationist.com'),
+  metadataBase: new URL('body-calibrationist.vercel.app'),
   title: {
     default:
       'The Body Calibrationist | Transforming Tension Into Liberated Movement',
