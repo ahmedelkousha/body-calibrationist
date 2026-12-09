@@ -55,11 +55,11 @@ export default async function LoginPage({
           </span>
           <span>
             <span className="block font-display text-2xl leading-none">
-              Shelley&apos;s
+              The Body Calibrationist
             </span>
-            <span className="mt-1 block text-[8px] uppercase tracking-[0.3em] text-cream/50">
+            {/* <span className="mt-1 block text-[8px] uppercase tracking-[0.3em] text-cream/50">
               Skin &amp; Body Studio
-            </span>
+            </span> */}
           </span>
         </Link>
 
@@ -70,13 +70,13 @@ export default async function LoginPage({
           <h1 className="mt-5 font-display text-5xl leading-[1.04]">
             A quiet place to run the studio.
           </h1>
-          <p className="mt-5 text-sm leading-relaxed text-cream/70">
+          <p className="mt-5 text-xs sm:text-sm leading-relaxed text-cream/70">
             Sign in to manage treatments, the store, the journal, workshops and
             every client enquiry — all from one calm dashboard.
           </p>
           <div className="mt-8 flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-cream/40">
             <span className="h-px w-8 bg-gold/60" />
-            Est. 2018 · by the sea
+            Est. 2014
           </div>
         </div>
 
@@ -99,7 +99,7 @@ export default async function LoginPage({
             </span>
             <span>
               <span className="block font-display text-xl leading-none text-ink">
-                Shelley&apos;s
+                The Body Calibrationist
               </span>
               <span className="mt-1 block text-[8px] uppercase tracking-[0.28em] text-ink-soft">
                 Studio manager
@@ -111,7 +111,7 @@ export default async function LoginPage({
             Dashboard access
           </p>
           <h2 className="mt-2 font-display text-4xl text-ink">Welcome back</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-soft">
             {clientConfig
               ? "Sign in with your Shelley's studio account. Firebase handles the password check in your browser."
               : 'Firebase Authentication is not connected yet. Add the values below to enable sign-in.'}

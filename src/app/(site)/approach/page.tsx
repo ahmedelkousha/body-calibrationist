@@ -63,14 +63,14 @@ export default function ApproachPage() {
         <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-7">
             <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-              <span className="h-px w-10 bg-gold/70" />
+              {/* <span className="h-px w-10 bg-gold/70" /> */}
               Our approach
             </p>
             <h1 className="mt-6 font-display text-5xl leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
               Listening first, <br />
               Healing <span className="italic text-teal">always.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink-soft">
+            <p className="mt-6 max-w-xl text-xs sm:text-sm leading-relaxed text-ink-soft">
               Every journey begins with understanding you. Shelley combines
               compassionate care with integrative methods for truly personal
               results.
@@ -101,7 +101,7 @@ export default function ApproachPage() {
               <h2 className="mt-4 font-display text-4xl leading-tight text-ink">
                 Four rules we do not bend.
               </h2>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
+              <p className="mt-4 max-w-sm text-xs sm:text-sm leading-relaxed text-ink-soft">
                 These are not marketing lines. They decide what treatments we
                 offer, what we stock, and how long each appointment runs.
               </p>
@@ -116,7 +116,7 @@ export default function ApproachPage() {
                     <h3 className="mt-2 font-display text-2xl text-ink">
                       {principle.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-soft">
                       {principle.body}
                     </p>
                   </div>
@@ -158,7 +158,7 @@ export default function ApproachPage() {
                 <h3 className="mt-4 font-display text-xl text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-soft">
                   {item.body}
                 </p>
               </div>
@@ -177,7 +177,7 @@ export default function ApproachPage() {
               <h2 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
                 Come as you are. Leave with a plan.
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
+              <p className="mt-4 max-w-md text-xs sm:text-sm leading-relaxed text-ink-soft">
                 No membership, no package pressure, no products you did not ask
                 about. Just an honest hour and something useful to take home.
               </p>

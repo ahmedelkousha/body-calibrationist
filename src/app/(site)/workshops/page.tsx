@@ -23,14 +23,14 @@ export default async function WorkshopsPage() {
       <section className="border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            <span className="h-px w-10 bg-gold/70" />
+            {/* <span className="h-px w-10 bg-gold/70" /> */}
             Workshops &amp; events
           </p>
           <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h1 className="max-w-2xl font-display text-5xl leading-[1.02] text-ink sm:text-6xl">
               Experience it live
             </h1>
-            <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft">
+            <p className="max-w-sm text-xs sm:text-sm leading-relaxed text-ink-soft">
               Step into our upcoming workshops and events, and explore new tools
               for balance, energy, and self-care in good company.
             </p>
@@ -52,13 +52,13 @@ export default async function WorkshopsPage() {
               <h2 className="mt-4 font-display text-4xl leading-tight text-ink">
                 Bring your people.
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
+              <p className="mt-4 max-w-md text-xs sm:text-sm leading-relaxed text-ink-soft">
                 We host private workshops for teams, birthdays and small
                 celebrations — from six to fourteen people. Choose a breathwork
                 session, a skin literacy class, or something built for your
                 group.
               </p>
-              <ul className="mt-6 space-y-3 text-sm text-ink-soft">
+              <ul className="mt-6 space-y-3 text-xs sm:text-sm text-ink-soft">
                 {[
                   'Weekday evenings or Saturday mornings',
                   'Tea, blankets and materials included',
@@ -103,7 +103,7 @@ export default async function WorkshopsPage() {
                       {item.q}
                       <PlusIcon className="h-4 w-4 shrink-0 text-gold transition-transform duration-200 group-open:rotate-45" />
                     </summary>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-soft">
                       {item.a}
                     </p>
                   </details>

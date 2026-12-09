@@ -21,7 +21,7 @@ export default async function StoriesPage() {
       <section className="border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            <span className="h-px w-10 bg-gold/70" />
+            {/* <span className="h-px w-10 bg-gold/70" /> */}
             Transformation stories
           </p>
           <div className="mt-6 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -52,7 +52,7 @@ export default async function StoriesPage() {
                 }`}
               >
                 <figure className="relative lg:col-span-5">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-deep">
+                  <div className="relative aspect-[16/12] sm:aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-deep">
                     <Image
                       src={safeImage(story.image, '/images/story-1.webp')}
                       alt=""
@@ -69,7 +69,7 @@ export default async function StoriesPage() {
                       {story.service}
                     </span>
                   </div>
-                  <h2 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
+                  <h2 className="mt-4 font-display text-2xl leading-tight text-ink sm:text-4xl">
                     “{story.quote}”
                   </h2>
                   <div className="mt-6 flex items-center gap-3">
@@ -116,7 +116,7 @@ export default async function StoriesPage() {
             <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl leading-tight text-ink sm:text-5xl">
               The next story could be yours!
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-sm text-ink-soft">
+            <p className="mx-auto mt-4 max-w-lg text-xs sm:text-sm text-ink-soft">
               Tell us where you are starting from. We will tell you honestly
               what is realistic, and what is not.
             </p>

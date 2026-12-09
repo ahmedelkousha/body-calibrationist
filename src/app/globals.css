@@ -63,8 +63,7 @@ select::picker(select) {
   transition:
     opacity 250ms ease,
     translate 250ms ease,
-    /* display 250ms allow-discrete, */
-    overlay 250ms allow-discrete;
+    /* display 250ms allow-discrete, */ overlay 250ms allow-discrete;
 }
 
 /* open state */
@@ -247,12 +246,23 @@ button {
   color: #16303c;
   margin: 1.8rem 0 0.6rem;
 }
+@media (max-width: 640px) {
+  .prose-shelley p {
+    font-size: 0.75rem !important;
+  }
+  .prose-shelley ul {
+    font-size: 0.75rem !important;
+  }
+}
+
 .prose-shelley p {
   margin-bottom: 1.2rem;
+  font-size: 0.875rem;
 }
 .prose-shelley ul {
   margin: 1rem 0 1.4rem 1.2rem;
   list-style: disc;
+  font-size: 0.875rem;
 }
 .prose-shelley li {
   margin-bottom: 0.5rem;

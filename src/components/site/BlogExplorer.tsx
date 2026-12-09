@@ -26,13 +26,13 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 border-y border-sand/60 py-5">
+      <div className="flex flex-nowrap flex-row overflow-x-auto snap-x snap-mandatory gap-2 border-y border-sand/60 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {categories.map((item) => (
           <button
             key={item}
             onClick={() => selectCategory(item)}
             className={cn(
-              "rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.14em] transition",
+              "snap-start whitespace-nowrap rounded-full border px-4 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] transition",
               category === item
                 ? "border-teal bg-teal text-cream"
                 : "border-sand text-ink-soft hover:border-teal/40 hover:text-ink",
@@ -45,7 +45,7 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
 
       <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
         {shown.map((post) => (
-          <BlogCard key={post.id} post={post} compact />
+          <BlogCard key={post.id} post={post} />
         ))}
       </div>
 

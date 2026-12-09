@@ -51,11 +51,11 @@ export default function Footer() {
                 </p>
               </div> */}
             </div>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream/70">
+            <p className="mt-6 max-w-sm text-xs sm:text-sm leading-relaxed text-cream/70">
               Personalised fascia-focused bodywork, transformational breathwork
               and integrated wellness experiences.
             </p>
-            <div className="mt-6 space-y-1 text-sm text-cream/70">
+            <div className="mt-6 space-y-1 text-xs sm:text-sm text-cream/70">
               <p>Shop 7, 5 Lavelle Street, Nerang QLD 4211</p>
               <p>192 Cascade Street, Raceview QLD 4305</p>
               <p>Mon: 4pm – 7pm</p>
@@ -81,7 +81,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-cream/80 transition hover:text-cream"
+                      className="text-xs sm:text-sm text-cream/80 transition hover:text-cream"
                     >
                       {link.name}
                     </Link>
@@ -95,7 +95,7 @@ export default function Footer() {
             <h3 className="text-[10px] uppercase tracking-[0.3em] text-cream/50">
               Stay Connected
             </h3>
-            <p className="mt-5 text-sm text-cream/70">
+            <p className="mt-5 text-xs sm:text-sm text-cream/70">
               Self-care practices, news of events, and notes from Shelley,
               delivered straight to your inbox.
             </p>

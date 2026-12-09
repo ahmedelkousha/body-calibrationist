@@ -38,13 +38,13 @@ export default async function TreatmentsPage() {
       <section className="relative overflow-hidden border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            <span className="h-px w-10 bg-gold/70" />
+            {/* <span className="h-px w-10 bg-gold/70" /> */}
             Treatments &amp; services
           </p>
           <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
             Where restoration begins
           </h1>
-          <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink-soft">
+          <p className="mt-6 max-w-xl text-xs sm:text-sm leading-relaxed text-ink-soft">
 Explore a thoughtful range of treatments guided by Shelley, supporting your body, mind, and energy at every step.
           </p>
         </div>
@@ -79,7 +79,7 @@ Explore a thoughtful range of treatments guided by Shelley, supporting your body
                   <h3 className="mt-3 font-display text-2xl text-ink">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-ink-soft">
                     {step.body}
                   </p>
                 </div>
@@ -120,7 +120,7 @@ Explore a thoughtful range of treatments guided by Shelley, supporting your body
                   {item.q}
                   <PlusIcon className="h-3 w-3 shrink-0 text-gold transition-transform duration-200 group-open:rotate-45" />
                 </summary>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
+                <p className="mt-3 max-w-2xl text-xs sm:text-sm leading-relaxed text-ink-soft">
                   {item.a}
                 </p>
               </details>

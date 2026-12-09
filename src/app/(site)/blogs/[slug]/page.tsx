@@ -47,7 +47,7 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <article>
       <div className="mx-auto max-w-3xl px-5 pt-10 sm:px-8">
-        <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+        <nav className="flex items-center gap-2 text-[9px] sm:text-[11px] uppercase tracking-[0.16em] text-ink-soft">
           <Link href="/" className="hover:text-ink">
             Home
           </Link>
@@ -59,9 +59,9 @@ export default async function BlogPostPage({ params }: Props) {
           <span className="truncate text-ink">{post.category}</span>
         </nav>
 
-        <div className="mt-8 flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-gold">
-          <span>{post.category}</span>
-          <span className="h-1 w-1 rounded-full bg-gold" />
+        <div className="mt-8 flex items-center gap-3 text-[9px] sm:text-[11px] uppercase tracking-[0.18em] text-gold">
+          {/* <span>{post.category}</span>
+          <span className="h-1 w-1 rounded-full bg-gold" /> */}
           <time dateTime={post.publishedAt}>
             {formatDate(post.publishedAt)}
           </time>
@@ -72,7 +72,7 @@ export default async function BlogPostPage({ params }: Props) {
         <h1 className="mt-5 font-display text-4xl leading-[1.08] text-ink sm:text-6xl">
           {post.title}
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-ink-soft">
+        <p className="mt-5 text-xs sm:text-sm leading-relaxed text-ink-soft">
           {post.excerpt}
         </p>
 
@@ -83,12 +83,12 @@ export default async function BlogPostPage({ params }: Props) {
           <div>
             <p className="text-sm font-medium text-ink">{post.author}</p>
             <p className="text-[11px] text-ink-soft">
-              Skin &amp; body therapist · Shelley&apos;s Studio
+              Skin &amp; body therapist @The Body Calibrationist
             </p>
           </div>
-          <span className="ml-auto text-[10px] uppercase tracking-[0.18em] text-ink-soft">
+          {/* <span className="ml-auto text-[10px] uppercase tracking-[0.18em] text-ink-soft">
             Share · ↗
-          </span>
+          </span> */}
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export default async function BlogPostPage({ params }: Props) {
             If something here sounds like your skin, you are welcome to ask
             about it.
           </p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">
+          <p className="mx-auto mt-2 max-w-md text-xs sm:text-sm text-ink-soft">
             Every enquiry is read and answered by Shelley, usually within one
             business day.
           </p>
@@ -136,7 +136,7 @@ export default async function BlogPostPage({ params }: Props) {
               <h2 className="font-display text-3xl text-ink">Keep reading</h2>
               <Link
                 href="/blogs"
-                className="group/link inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-teal hover:text-ink"
+                className="group/link inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-teal hover:text-ink"
               >
                 <span>All articles</span>
                 <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />
