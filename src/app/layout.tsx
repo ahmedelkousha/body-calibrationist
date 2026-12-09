@@ -58,7 +58,6 @@ export const metadata: Metadata = {
       "Personalised fascia-focused bodywork, transformational breathwork and integrated wellness experiences. Reconnect with your body, release restrictions and rediscover ease in movement with Shelley.",
     type: 'website',
     siteName: "The Body Calibrationist",
-    images:['/opengraph-image.webp']
   },
 };
 
