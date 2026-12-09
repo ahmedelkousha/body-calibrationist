@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
-        <nav className="flex items-center flex-wrap gap-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+        <nav className="flex items-center flex-wrap gap-2 text-[9px] sm:text-[11px] uppercase tracking-[0.16em] text-ink-soft">
           <Link href="/" className="hover:text-ink">
             Home
           </Link>
@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
         <div className="lg:col-span-6 lg:pt-4">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-gold">
-            <span className="h-px w-8 bg-gold/70" />
+            {/* <span className="h-px w-8 bg-gold/70" /> */}
             Treatment
           </p>
           <h1 className="mt-5 font-display text-4xl leading-[1.05] text-ink sm:text-5xl">
@@ -82,7 +82,7 @@ export default async function ServicePage({ params }: Props) {
           <p className="mt-4 font-display text-xl italic text-teal">
             {service.tagline}
           </p>
-          <p className="mt-5 text-[15px] leading-relaxed text-ink-soft">
+          <p className="mt-5 text-xs sm:text-sm leading-relaxed text-ink-soft">
             {service.description}
           </p>
 
@@ -96,7 +96,7 @@ export default async function ServicePage({ params }: Props) {
             {service.benefits.map((benefit) => (
               <li
                 key={benefit}
-                className="flex items-start gap-2 text-sm text-ink-soft"
+                className="flex items-start gap-2 text-xs sm:text-sm text-ink-soft"
               >
                 <span className="mt-0.5 text-gold">✦</span>
                 {benefit}
@@ -129,7 +129,7 @@ export default async function ServicePage({ params }: Props) {
           </h2>
           <Link
             href="/treatments"
-            className="group/link inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-teal hover:text-ink"
+            className="group/link inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-teal hover:text-ink"
           >
             <span>All treatments</span>
             <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />

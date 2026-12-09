@@ -136,7 +136,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
       <h1 className="mt-3 font-display text-4xl text-ink">
         Thank you, it&apos;s in.
       </h1>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
+      <p className="mt-3 text-xs sm:text-sm leading-relaxed text-ink-soft">
         {kind === 'service'
           ? 'Your treatment is reserved and paid. Shelley will email you within one business day to confirm the exact time.'
           : "Your order is paid and confirmed. We'll have it packed within two business days."}
@@ -195,7 +195,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
         )}
 
         {shipping && (
-          <div className="mt-4 rounded-xl bg-cream-deep/60 px-4 py-3 text-sm leading-relaxed text-ink-soft">
+          <div className="mt-4 rounded-xl bg-teal/5 px-4 py-3 text-sm leading-relaxed text-ink-soft">
             <p className="text-[10px] uppercase tracking-[0.16em] text-ink-soft">
               Shipping to
             </p>

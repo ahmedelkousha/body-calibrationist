@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { useCart } from '@/components/cart/CartProvider';
 import { cn } from '@/lib/utils';
 import { ArrowRightIcon } from '@/components/icons';
+import SocialIcons from './site/SocialIcons';
 
 const navigation = [
   { name: 'Treatments', href: '/treatments' },
@@ -45,7 +46,7 @@ export default function Header() {
 
   const closeMenu = () => {
     setMobileMenuOpen(false);
-    setTimeout(() => setMobileMenuVisible(false), 200); // unmount after it finishes
+    setTimeout(() => setMobileMenuVisible(false), 500);
   };
 
   return (
@@ -80,7 +81,7 @@ export default function Header() {
             return (
               <Link
                 key={item.name}
-                href={item.href} 
+                href={item.href}
                 className={cn(
                   'relative text-[12px] uppercase tracking-[0.16em] transition-colors',
                   active
@@ -176,15 +177,19 @@ export default function Header() {
       {mobileMenuVisible && (
         <div
           className={cn(
-            'fixed inset-0 overflow-auto w-screen h-screen bg-cream lg:hidden transition-all duration-300 ease-out',
-            mobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            'fixed inset-0 overflow-auto w-screen h-screen bg-teal lg:hidden transition-all duration-500 ease-in-out',
+            mobileMenuOpen ? ' left-0' : ' -left-full pointer-events-none'
           )}
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
         >
-          <div className="flex sticky top-0 py-3 z-99 bg-cream shadow-xs items-center justify-between px-5">
-            <Link onClick={closeMenu} href="/" className="group flex items-center">
+          <div className="flex sticky top-0 py-3 z-99 bg-teal items-center justify-between px-5">
+            <Link
+              onClick={closeMenu}
+              href="/"
+              className="group flex items-center"
+            >
               <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-sand/80">
                 <Image
                   src="/logo.jpg"
@@ -196,21 +201,58 @@ export default function Header() {
                 />
               </span>
             </Link>
-            <button onClick={closeMenu} aria-label="Close menu">
-              <svg
-                className="h-7 w-7"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.4}
-                stroke="currentColor"
+            <div className="flex flex-row items-center gap-3">
+              <Link
+                onClick={(e) => {
+                  e.preventDefault();
+                  closeMenu();
+                  setTimeout(() => router.push('/contact'), 500);
+                }}
+                href="/contact"
+                className="md:hidden rounded-full bg-cream px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-teal transition hover:bg-gold inline-flex"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18 18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
+                Book a visit
+              </Link>
+              <Link
+              onClick={(e) => {
+                  e.preventDefault();
+                  closeMenu();
+                  setTimeout(() => router.push('/dashboard'), 500);
+                }}
+                href="/dashboard"
+                title="Management dashboard"
+                className="rounded-full p-2 text-cream/70 transition hover:bg-cream-deep hover:text-ink sm:hidden block"
+              >
+                <svg
+                  className="h-[18px] w-[18px]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={1.4}
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"
+                  />
+                </svg>
+              </Link>
+              <button onClick={closeMenu} aria-label="Close menu">
+                <svg
+                  className="h-7 w-7 text-cream"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={1.4}
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M6 18 18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
           </div>
           <div className="flex flex-col gap-1 px-5 pt-6">
             {[
@@ -221,24 +263,17 @@ export default function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                onClick={(e)=>{
+                onClick={(e) => {
                   e.preventDefault();
                   closeMenu();
-                  setTimeout(() => router.push(item.href), 220);
+                  setTimeout(() => router.push(item.href), 500);
                 }}
-                className="border-b border-sand/60 pt-4 pb-1 font-display text-2xl text-ink"
+                className="border-b border-gold pt-4 pb-2 font-display font-medium text-2xl text-cream/75"
               >
                 {item.name}
               </Link>
             ))}
-            <Link
-              href="/dashboard"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-6 inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.16em] text-ink-soft hover:text-teal"
-            >
-              <span>Management dashboard</span>
-              <ArrowRightIcon className="h-3 w-3" />
-            </Link>
+            <SocialIcons size={20} className="text-cream mt-4 justify-end" />
           </div>
         </div>
       )}

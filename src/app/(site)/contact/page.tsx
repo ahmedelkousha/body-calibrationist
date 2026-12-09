@@ -54,13 +54,13 @@ export default async function ContactPage({
         <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-7">
             <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-              <span className="h-px w-10 bg-gold/70" />
+              {/* <span className="h-px w-10 bg-gold/70" /> */}
               Reach us
             </p>
             <h1 className="mt-6 font-display text-5xl leading-[1.02] text-ink sm:text-6xl">
               Tell us where you are starting from.
             </h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-soft">
+            <p className="mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-ink-soft">
               Whether you have a specific treatment in mind or no idea where to
               begin, write to us. Shelley reads every message herself and
               replies within one business day.
@@ -71,7 +71,7 @@ export default async function ContactPage({
               <p className="text-[10px] uppercase tracking-[0.24em] text-gold">
                 A note on replies
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-soft">
                 The studio is closed on Sundays, Tuesday, and Friday. Messages sent then
                 are answered at morning next working day.
               </p>
@@ -95,7 +95,7 @@ export default async function ContactPage({
                   <p className="text-[10px] uppercase tracking-[0.24em] text-gold">
                     {detail.label}
                   </p>
-                  <div className="mt-2 space-y-1 text-sm text-ink-soft">
+                  <div className="mt-2 space-y-1 text-xs sm:text-sm text-ink-soft">
                     {detail.lines.map((line) =>
                       detail.href ? (
                         <a
@@ -153,7 +153,7 @@ export default async function ContactPage({
               <p className="font-display text-xl text-ink">
                 Looking to book a workshop?
               </p>
-              <p className="mt-1 text-sm text-ink-soft">
+              <p className="mt-1 text-xs sm:text-sm text-ink-soft">
                 Places are limited. You can reserve directly on the
                 workshops page.
               </p>

@@ -48,7 +48,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
-        <nav className="flex items-center flex-wrap gap-2 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+        <nav className="flex items-center flex-wrap  text-[10px] gap-2 sm:text-[11px] uppercase tracking-[0.16em] text-ink-soft">
           <Link href="/" className="hover:text-ink">
             Home
           </Link>
@@ -111,7 +111,7 @@ export default async function ProductPage({ params }: Props) {
             )}
           </div>
 
-          <p className="mt-6 text-[15px] leading-relaxed text-ink-soft">
+          <p className="mt-6 text-xs sm:text-sm leading-relaxed text-ink-soft">
             {product.description}
           </p>
 
@@ -143,7 +143,7 @@ export default async function ProductPage({ params }: Props) {
               <div className="mt-3">
                 <Markdown
                   content={product.details}
-                  className="text-sm leading-relaxed text-ink-soft"
+                  className="text-xs sm:text-sm leading-relaxed text-ink-soft"
                 />
               </div>
             </details>
@@ -152,14 +152,14 @@ export default async function ProductPage({ params }: Props) {
                 Shipping &amp; returns
                 <PlusIcon className="h-3 w-3 shrink-0 text-gold transition-transform duration-200 group-open:rotate-45" />
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              <p className="mt-3 text-xs sm:text-sm leading-relaxed text-ink-soft">
                 Orders are packed Tuesday to Saturday and posted with tracking.
                 If a product is not right for your skin, return it unopened
                 within 30 days for a full refund. Opened products can be
                 exchanged within 14 days.
               </p>
             </details>
-            <details className="group py-4">
+            {/* <details className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between font-display text-lg text-ink">
                 How to use
                 <PlusIcon className="h-3 w-3 shrink-0 text-gold transition-transform duration-200 group-open:rotate-45" />
@@ -170,7 +170,7 @@ export default async function ProductPage({ params }: Props) {
                 product fits your routine, mention it in your next enquiry and
                 we will map it for you.
               </p>
-            </details>
+            </details> */}
           </div>
         </div>
       </section>
@@ -180,7 +180,7 @@ export default async function ProductPage({ params }: Props) {
           <h2 className="font-display text-3xl text-ink">Pairs well with</h2>
           <Link
             href="/store"
-            className="group/link inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-teal hover:text-ink"
+            className="group/link inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-teal hover:text-ink"
           >
             <span>All products</span>
             <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />

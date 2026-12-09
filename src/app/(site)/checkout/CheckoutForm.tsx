@@ -60,14 +60,14 @@ export default function CheckoutForm({ stripeConfigured, canceled }: Props) {
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-16">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex items-end justify-between flex-wrap gap-4">
         <div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-gold">Checkout</p>
           <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Finish your order</h1>
         </div>
         <Link
           href="/store"
-          className="group/link inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-teal hover:text-ink"
+          className="group/link inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-teal hover:text-ink"
         >
           <ArrowLeftIcon className="h-3 w-3 transition-transform group-hover/link:-translate-x-0.5" />
           <span>Keep shopping</span>
@@ -75,7 +75,7 @@ export default function CheckoutForm({ stripeConfigured, canceled }: Props) {
       </div>
 
       {canceled && (
-        <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
+        <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-xs sm:text-sm text-amber-900">
           Payment was cancelled and nothing was charged. Your bag is still here whenever you are ready.
         </div>
       )}
@@ -83,7 +83,7 @@ export default function CheckoutForm({ stripeConfigured, canceled }: Props) {
       {lines.length === 0 ? (
         <div className="mt-10 rounded-[2rem] border border-dashed border-sand py-20 text-center">
           <p className="font-display text-2xl text-ink">Your bag is empty</p>
-          <p className="mt-2 text-sm text-ink-soft">Add something small and good, then come back.</p>
+          <p className="mt-2 text-xs sm:text-sm text-ink-soft">Add something small and good, then come back.</p>
           <Link
             href="/store"
             className="mt-6 inline-flex rounded-full bg-teal px-7 py-3 text-[11px] uppercase tracking-[0.16em] text-cream hover:bg-ink"
@@ -139,7 +139,7 @@ export default function CheckoutForm({ stripeConfigured, canceled }: Props) {
                     </svg>
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-ink">Secure card payment by Stripe</p>
+                    <p className="text-xs sm:text-sm font-medium text-ink">Secure card payment by Stripe</p>
                     <p className="mt-1 text-xs leading-relaxed text-ink-soft">
                       You&apos;ll finish payment on Stripe&apos;s secure page. Card details never touch this
                       site. Apple Pay and Google Pay appear automatically when your device supports them.

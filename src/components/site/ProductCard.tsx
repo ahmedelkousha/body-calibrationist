@@ -13,7 +13,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-square overflow-hidden rounded-[1.75rem] bg-cream-deep">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-cream-deep">
         <Link
           href={`/store/${product.slug}`}
           aria-label={product.name}
@@ -56,7 +56,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <p className="text-[10px] uppercase tracking-[0.24em] text-ink-soft">
           {product.category}
         </p>
-        <h3 className="mt-1 font-display text-[1rem] sm:text-xl leading-tight text-ink">
+        <h3 className="mt-1 font-display text-[1.3rem] sm:text-[1.4rem] leading-tight text-ink">
           <Link href={`/store/${product.slug}`} className="hover:text-teal">
             {product.name}
           </Link>

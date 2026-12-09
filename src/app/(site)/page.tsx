@@ -10,10 +10,11 @@ import StoryCarousel from '@/components/site/StoryCarousel';
 import StarRating from '@/components/site/StarRating';
 import { ArrowRightIcon } from '@/components/icons';
 import { ImLocation } from 'react-icons/im';
+import Marquee from 'react-fast-marquee';
 
 const values = [
   '+12 Years of Expertise',
-  'Unhurried appointments',
+  // 'Unhurried appointments',
   'One therapist, every visit',
   'Reliable wellness products',
 ];
@@ -66,7 +67,8 @@ export default async function HomePage() {
               className="animate-fade-up mt-7 max-w-md text-[13px] lg:text-[15px] leading-relaxed text-ink-soft"
               style={{ animationDelay: '160ms' }}
             >
-              Holistic massage, bespoke facials, and advanced skin therapy, delivered with patience, presence, and genuine care.
+              Holistic massage, bespoke facials, and advanced skin therapy,
+              delivered with patience, presence, and genuine care.
             </p>
             <div
               className="animate-fade-up mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
@@ -156,20 +158,23 @@ export default async function HomePage() {
       </section>
 
       {/* Values marquee */}
-      <div className="overflow-hidden border-y border-sand/60 bg-cream-deep/60 py-4">
-        <div className="flex animate-[marquee_38s_linear_infinite] gap-10 whitespace-nowrap [animation-play-state:running]">
-          {[...values, ...values, ...values].map((value, index) => (
-            <span
-              key={`${value}-${index}`}
-              className="flex items-center gap-10 text-[10px] uppercase tracking-[0.28em] text-ink-soft"
-            >
-              {value}
-              <span className="h-1 w-1 rounded-full bg-gold" />
-            </span>
-          ))}
-        </div>
-        <style>{`@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }`}</style>
-      </div>
+      <Marquee
+        autoFill
+        speed={50}
+        pauseOnHover
+        direction='left'
+        className="py-4 bg-cream-deep/60"
+      >
+        {values.map((value) => (
+          <span
+            key={value}
+            className="flex items-center gap-5 sm:gap-15 sm:pr-15 pr-5 text-[8.5px] sm:text-[10px] uppercase tracking-[0.28em] text-ink-soft"
+          >
+            {value}
+            <span className="h-4 w-0.5 rounded-full bg-gold" />
+          </span>
+        ))}
+      </Marquee>
 
       {/* Services */}
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
@@ -214,14 +219,15 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={120}>
             <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold-light">
-              <span className="h-px w-10 bg-gold-light/60" />
+              {/* <span className="h-px w-10 bg-gold-light/60" /> */}
               Our approach
             </p>
             <h2 className="mt-5 font-display text-4xl leading-tight sm:text-5xl">
               Fewer things, done properly.
             </h2>
-            <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-cream/75">
-              We look beyond symptoms to the whole you, blending science, energy, and intuition to support lasting wellbeing.
+            <p className="mt-6 max-w-lg text-xs sm:text-sm leading-relaxed text-cream/75">
+              We look beyond symptoms to the whole you, blending science,
+              energy, and intuition to support lasting wellbeing.
             </p>
             <ul className="mt-8 space-y-4">
               {[
@@ -232,9 +238,9 @@ export default async function HomePage() {
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm text-cream/85"
+                  className="flex items-center gap-3 text-xs sm:text-sm text-cream/85"
                 >
-                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-cream/30 text-[10px]">
+                  <span className="mt-0 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-cream/30 text-xs sm:text-sm">
                     ✓
                   </span>
                   {item}
@@ -307,11 +313,11 @@ export default async function HomePage() {
             <p className="relative text-[10px] uppercase tracking-[0.32em] text-teal/70">
               Start here
             </p>
-            <h2 className="relative mx-auto mt-5 max-w-2xl font-display text-4xl leading-tight text-ink sm:text-5xl">
+            <h2 className="relative mx-auto mt-5 max-w-2xl font-display text-3xl leading-tight text-ink sm:text-5xl">
               Not sure where to begin? Tell us what your week feels like.
             </h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-[15px] text-ink-soft">
-              Shelley answers every enquiry herself, usually within 1 or 2 days.
+            <p className="relative mx-auto mt-4 max-w-xl text-xs sm:text-sm text-ink-soft">
+              Shelley answers every enquiry herself, usually within one business day.
             </p>
             <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link

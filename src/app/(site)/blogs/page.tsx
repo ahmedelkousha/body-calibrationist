@@ -30,14 +30,14 @@ export default async function BlogPage() {
       <section className="border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            <span className="h-px w-10 bg-gold/70" />
+            {/* <span className="h-px w-10 bg-gold/70" /> */}
             The journal
           </p>
           <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h1 className="max-w-2xl font-display text-5xl leading-[1.02] text-ink sm:text-6xl">
               Notes from treatment room
             </h1>
-            <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft">
+            <p className="max-w-sm text-xs sm:text-sm leading-relaxed text-ink-soft">
               Insights, research, and everyday rituals from Shelley to help you
               understand your body and nurture lasting wellbeing.
             </p>
@@ -69,15 +69,15 @@ export default async function BlogPage() {
                 <h2 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-4xl">
                   {lead.title}
                 </h2>
-                <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
+                <p className="mt-4 text-xs sm:text-sm leading-relaxed text-ink-soft">
                   {lead.excerpt}
                 </p>
-                <div className="mt-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+                <div className="mt-6 flex items-center gap-3 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-ink-soft">
                   <span>{formatDate(lead.publishedAt)}</span>
                   <span className="h-1 w-1 rounded-full bg-gold" />
                   <span>{lead.readMinutes} min read</span>
                 </div>
-                <span className="mt-7 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-teal">
+                <span className="mt-7 inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-teal">
                   Read the article
                   <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -100,7 +100,7 @@ export default async function BlogPage() {
             <h2 className="mx-auto mt-4 max-w-xl font-display text-3xl text-ink sm:text-4xl">
               Have any questions?
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-sm text-ink-soft">
+            <p className="mx-auto mt-3 max-w-md text-xs sm:text-sm text-ink-soft">
               Shelley is here to help! Get a response within 1 or 2 days
               delivered to your inbox.
             </p>
