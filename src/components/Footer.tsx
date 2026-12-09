@@ -109,7 +109,13 @@ export default function Footer() {
             © {new Date().getFullYear()} The Body Calibrationist. All rights
             reserved.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-cream">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-cream">
+              Terms &amp; Conditions
+            </Link>
             <span>Payments by Stripe · Apple Pay accepted</span>
             <Link href="/dashboard" className="hover:text-cream">
               login
