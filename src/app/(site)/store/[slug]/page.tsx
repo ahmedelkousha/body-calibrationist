@@ -10,8 +10,6 @@ import Markdown from '@/components/site/Markdown';
 import StarRating from '@/components/site/StarRating';
 import { ArrowRightIcon, PlusIcon } from '@/components/icons';
 
-export const revalidate = 86400;
-
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {

@@ -1,6 +1,5 @@
 import InquiryManager from '@/components/dashboard/InquiryManager';
 
-export const revalidate = 86400;
 export const metadata = { title: 'Inquiries | Dashboard' };
 
 export default function InquiriesPage() {

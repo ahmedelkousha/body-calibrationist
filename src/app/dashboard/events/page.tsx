@@ -1,7 +1,6 @@
 import { resourceConfigs } from '@/lib/resource-config';
 import ResourceManager from '@/components/dashboard/ResourceManager';
 
-export const revalidate = 86400;
 export const metadata = { title: 'Workshops & events | Dashboard' };
 
 export default function Page() {

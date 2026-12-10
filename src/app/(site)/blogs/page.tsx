@@ -8,7 +8,7 @@ import Reveal from '@/components/site/Reveal';
 import { ArrowRightIcon } from '@/components/icons';
 
 //
-export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: 'The Journal',
   description:

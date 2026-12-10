@@ -3,7 +3,6 @@ import { readCollection } from '@/lib/firebase/data';
 import StoreGrid from '@/components/site/StoreGrid';
 import Reveal from '@/components/site/Reveal';
 
-export const revalidate = 86400;
 export const metadata: Metadata = {
   title: 'The Store',
   description:

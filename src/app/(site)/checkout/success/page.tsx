@@ -4,7 +4,6 @@ import { formatPrice } from '@/lib/utils';
 import { getStripe } from '@/lib/stripe/server';
 import ClearCart from './ClearCart';
 
-export const revalidate = 86400;
 export const metadata: Metadata = {
   title: 'Payment complete',
   description: "Your Shelley's order or treatment payment.",

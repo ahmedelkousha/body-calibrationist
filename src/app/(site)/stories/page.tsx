@@ -6,7 +6,6 @@ import Reveal from '@/components/site/Reveal';
 import StarRating from '@/components/site/StarRating';
 import { safeImage } from '@/lib/utils';
 
-export const revalidate = 86400;
 export const metadata: Metadata = {
   title: 'Transformation Stories',
   description:

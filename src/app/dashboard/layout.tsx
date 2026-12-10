@@ -1,6 +1,5 @@
 import DashboardShell from '@/components/dashboard/DashboardShell';
 
-export const revalidate = 86400;
 export const metadata = {
   title: 'Studio dashboard',
   description: 'Manage blogs, products and client inquiries.',
