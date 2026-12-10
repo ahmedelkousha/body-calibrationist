@@ -1,36 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import { createInquiry } from "@/lib/firebase/data";
+import { createNewsletter } from "@/lib/firebase/data";
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const [state, setState] = useState<"idle" | "loading" | "done" | "error" | "exists">("idle");
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     if (!email) return;
     setState("loading");
     try {
-      await createInquiry({
-        name: "Newsletter subscriber",
-        email,
-        phone: "",
-        subject: "Newsletter signup",
-        message: "Please add me to the monthly quiet letter.",
-        notes: "",
+      await createNewsletter({
+        email: email.trim().toLowerCase()
       });
       setState("done");
       setEmail("");
-    } catch {
-      setState("error");
-    }
+    } catch (err) {
+  const code = (err as { code?: string }).code;
+  setState(code === "permission-denied" ? "exists" : "error");
+}
   }
 
   if (state === "done") {
     return (
       <p className="mt-5 rounded-2xl border border-cream/20 bg-cream/10 px-4 py-3 text-sm text-cream">
-        You&apos;re on the list. The next letter lands at the start of the month.
+        You&apos;re in. Thanks for joining us.
       </p>
     );
   }
@@ -56,6 +52,7 @@ export default function NewsletterForm() {
         </button>
       </div>
       {state === "error" && <p className="mt-2 text-xs text-gold-light">Something went wrong. Please try again.</p>}
+      {state === "exists" && <p className="mt-2 text-xs text-gold-light">You&apos;re already in our list, thank you for joining us!</p>}
     </form>
   );
 }

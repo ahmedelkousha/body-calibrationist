@@ -10,11 +10,6 @@ const authDomain =
 export const isFirebaseConfigured = Boolean(apiKey && projectId);
 
 function getClientApp(): FirebaseApp {
-  if (!isFirebaseConfigured) {
-    throw new Error(
-      "Firebase is not configured. Add NEXT_PUBLIC_FIREBASE_API_KEY and NEXT_PUBLIC_FIREBASE_PROJECT_ID to .env, then restart the dev server.",
-    );
-  }
 
   try {
     return getApp('client-app');

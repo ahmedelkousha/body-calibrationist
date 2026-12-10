@@ -65,7 +65,6 @@ export default async function ServicePage({ params }: Props) {
               src={safeImage(service.image, '/images/service-massage.webp')}
               alt={service.name}
               fill
-              priority
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />

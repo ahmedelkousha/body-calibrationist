@@ -68,7 +68,6 @@ export default async function ProductPage({ params }: Props) {
               src={safeImage(product.image, '/images/product-oil.webp')}
               alt={product.name}
               fill
-              priority
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />

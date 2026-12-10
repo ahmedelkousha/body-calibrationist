@@ -84,6 +84,7 @@ export default function EventsList({ events }: Props) {
                   src={safeImage(event.image, '/images/workshop.webp')}
                   alt={event.title}
                   fill
+                  sizes='50vw'
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute left-4 top-4 rounded-2xl bg-cream/95 px-4 py-3 text-center backdrop-blur">
