@@ -4,11 +4,12 @@ import ContactForm from '@/components/site/ContactForm';
 import Reveal from '@/components/site/Reveal';
 import { ArrowRightIcon } from '@/components/icons';
 import SocialIcons from '@/components/site/SocialIcons';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: 'Reach Us',
   description:
-    "Contact Shelley at The Body Calibrationist, ask about treatments, products, workshops or a private event.",
+    'Contact Shelley at The Body Calibrationist, ask about treatments, products, workshops or a private event.',
 };
 
 const details = [
@@ -38,15 +39,7 @@ const details = [
   },
 ];
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ treatment?: string }>;
-}) {
-  const query = await searchParams;
-  const treatment =
-    typeof query.treatment === 'string' ? query.treatment.trim() : '';
-
+export default async function ContactPage() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-sand/60 bg-cream-deep/40">
@@ -72,8 +65,8 @@ export default async function ContactPage({
                 A note on replies
               </p>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-soft">
-                The studio is closed on Sundays, Tuesday, and Friday. Messages sent then
-                are answered at morning next working day.
+                The studio is closed on Sundays, Tuesday, and Friday. Messages
+                sent then are answered at morning next working day.
               </p>
             </div>
           </div>
@@ -83,7 +76,9 @@ export default async function ContactPage({
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
-            <ContactForm initialTreatment={treatment} />
+            <Suspense fallback={<div className='text-gold'>Loading...</div>}>
+              <ContactForm />
+            </Suspense>
           </Reveal>
         </div>
 
@@ -115,12 +110,11 @@ export default async function ContactPage({
                 </div>
               ))}
               <div>
-                 <p className="text-[10px] uppercase tracking-[0.24em] text-gold">
-                    Social Media
-                  </p>
-              <SocialIcons className="mt-2 text-slate-500" size={18} />
+                <p className="text-[10px] uppercase tracking-[0.24em] text-gold">
+                  Social Media
+                </p>
+                <SocialIcons className="mt-2 text-slate-500" size={18} />
               </div>
-             
             </div>
 
             <div className="mt-10 overflow-hidden rounded-[2rem] border border-sand/70">
@@ -154,8 +148,8 @@ export default async function ContactPage({
                 Looking to book a workshop?
               </p>
               <p className="mt-1 text-xs sm:text-sm text-ink-soft">
-                Places are limited. You can reserve directly on the
-                workshops page.
+                Places are limited. You can reserve directly on the workshops
+                page.
               </p>
               <Link
                 href="/workshops"

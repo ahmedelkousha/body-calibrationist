@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { createInquiry } from '@/lib/firebase/data';
+import { useSearchParams } from 'next/navigation';
+
 
 const subjects = [
   'New client enquiry',
@@ -13,18 +15,14 @@ const subjects = [
   'Something else',
 ];
 
-export default function ContactForm({
-  initialTreatment = '',
-}: {
-  initialTreatment?: string;
-}) {
-  const trimmed = initialTreatment.trim();
+export default function ContactForm() {
+  const treatment = useSearchParams().get('treatment')?.trim() ?? '';
   const [form, setForm] = useState({
     name: '',
     email: '',
     phone: '',
-    subject: trimmed ? 'Booking a treatment' : subjects[0],
-    message: trimmed ? `Hi, I'd like to enquire about ${trimmed}.` : '',
+    subject: treatment ? 'Booking a treatment' : subjects[0],
+    message: treatment ? `Hi, I'd like to enquire about ${treatment}.` : '',
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>(
     'idle'
