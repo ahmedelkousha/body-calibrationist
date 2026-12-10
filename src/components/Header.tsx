@@ -188,7 +188,11 @@ export default function Header() {
         >
           <div className="flex sticky top-0 py-3 z-99 bg-teal items-center justify-between px-5">
             <Link
-              onClick={closeMenu}
+              onClick={(e) => {
+                e.preventDefault();
+                closeMenu();
+                setTimeout(() => router.push('/'), 500);
+              }}
               href="/"
               className="group flex items-center"
             >
