@@ -14,6 +14,7 @@ export default function BlogCard({ post}: { post: BlogPost; compact?: boolean })
           src={safeImage(post.image, "/images/blog-1.webp")}
           alt={post.title}
           fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition duration-700 group-hover:scale-105"
         />
         <span className="absolute left-4 top-4 rounded-full bg-cream/90 px-3 py-1 lg:text-[10px] sm:text-[9px] text-[8px] uppercase tracking-[0.2em] text-ink backdrop-blur">

@@ -68,7 +68,9 @@ export default function Header() {
               fill
               sizes="48px"
               className="object-cover"
-              priority
+              preload
+              fetchPriority="high"
+              loading="eager"
             />
           </span>
           <span className="leading-none"></span>
@@ -193,11 +195,13 @@ export default function Header() {
               <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-sand/80">
                 <Image
                   src="/logo.jpg"
-                  alt="Body Calibrationist Logo"
+                  alt="The Body Calibrationist Logo"
                   fill
-                  sizes="44px"
+                  sizes="48px"
                   className="object-cover"
-                  priority
+                  preload
+                  fetchPriority="high"
+                  loading="eager"
                 />
               </span>
             </Link>
@@ -214,7 +218,7 @@ export default function Header() {
                 Book a visit
               </Link>
               <Link
-              onClick={(e) => {
+                onClick={(e) => {
                   e.preventDefault();
                   closeMenu();
                   setTimeout(() => router.push('/dashboard'), 500);

@@ -82,7 +82,6 @@ export default function ApproachPage() {
                 src="/images/heroImg.webp"
                 alt="A treatment room prepared for a session"
                 fill
-                priority
                 sizes="(max-width: 1024px) 90vw, 40vw"
                 className="object-cover"
               />

@@ -46,7 +46,10 @@ export default async function HomePage() {
           alt="Body Calibrationist Infinity Shape"
           width={2122}
           height={606}
-          priority
+          preload
+          fetchPriority="high"
+          loading="eager"
+          sizes="100ww"
           className="absolute bottom-[40%] sm:bottom-[25%] lg:bottom-[15%] w-full h-fit opacity-10 hero-animation scale-150"
         />
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 md:gap-12 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-12 md:gap-8 md:pb-24 md:pt-16">
@@ -127,7 +130,9 @@ export default async function HomePage() {
                 src="/images/heroImg.webp"
                 alt="A calm treatment room with soft natural light"
                 fill
-                priority
+                preload
+                fetchPriority="high"
+                loading="eager"
                 sizes="(max-width: 1024px) 90vw, 45vw"
                 className="object-cover object-bottom"
               />
@@ -162,7 +167,7 @@ export default async function HomePage() {
         autoFill
         speed={50}
         pauseOnHover
-        direction='left'
+        direction="left"
         className="py-4 bg-cream-deep/60"
       >
         {values.map((value) => (
@@ -317,7 +322,8 @@ export default async function HomePage() {
               Not sure where to begin? Tell us what your week feels like.
             </h2>
             <p className="relative mx-auto mt-4 max-w-xl text-xs sm:text-sm text-ink-soft">
-              Shelley answers every enquiry herself, usually within one business day.
+              Shelley answers every enquiry herself, usually within one business
+              day.
             </p>
             <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link

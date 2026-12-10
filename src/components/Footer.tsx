@@ -39,7 +39,6 @@ export default function Footer() {
                     fill
                     sizes="48px"
                     className="object-cover"
-                    priority
                   />
                 </span>
                 <span className="leading-none"></span>

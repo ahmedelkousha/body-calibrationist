@@ -32,7 +32,7 @@ export type Product = {
   stock: number;
   image: string;
   featured: boolean;
-  status: "active" | "draft" | "archived";
+  status: 'active' | 'draft' | 'archived';
   createdAt: string;
 };
 
@@ -47,7 +47,7 @@ export type BlogPost = {
   readMinutes: number;
   image: string;
   featured: boolean;
-  status: "published" | "draft";
+  status: 'published' | 'draft';
   publishedAt: string;
   createdAt: string;
 };
@@ -65,7 +65,7 @@ export type Event = {
   capacity: number;
   booked: number;
   image: string;
-  status: "upcoming" | "sold-out" | "past";
+  status: 'upcoming' | 'sold-out' | 'past';
   createdAt: string;
 };
 
@@ -81,7 +81,7 @@ export type Story = {
   createdAt: string;
 };
 
-export type InquiryStatus = "new" | "read" | "replied" | "archived";
+export type InquiryStatus = 'new' | 'read' | 'replied' | 'archived';
 
 export type Inquiry = {
   id: string;

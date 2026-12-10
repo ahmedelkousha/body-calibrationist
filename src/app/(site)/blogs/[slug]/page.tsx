@@ -98,7 +98,6 @@ export default async function BlogPostPage({ params }: Props) {
             src={safeImage(post.image, '/images/blog-1.webp')}
             alt={post.title}
             fill
-            priority
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="object-cover"
           />
