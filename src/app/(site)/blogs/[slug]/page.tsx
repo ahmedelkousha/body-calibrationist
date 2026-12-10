@@ -8,7 +8,6 @@ import Markdown from '@/components/site/Markdown';
 import BlogCard from '@/components/site/BlogCard';
 import { ArrowRightIcon } from '@/components/icons';
 
-export const revalidate = 86400;
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {

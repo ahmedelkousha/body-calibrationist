@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import CheckoutForm from './CheckoutForm';
 import { isStripeConfigured } from '@/lib/stripe/server';
 
-export const revalidate = 86400;
 export const metadata: Metadata = {
   title: 'Checkout',
   description:

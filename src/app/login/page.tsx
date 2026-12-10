@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowLeftIcon } from '@/components/icons';
 import LoginForm from './LoginForm';
 
-export const revalidate = 86400;
 export const metadata = {
   title: 'Sign in',
   description: 'Studio dashboard sign-in.',
@@ -13,7 +12,6 @@ export const metadata = {
 function safeNext(value: string | undefined): string {
   return value && value.startsWith('/dashboard') ? value : '/dashboard';
 }
-
 
 export default async function LoginPage({
   searchParams,

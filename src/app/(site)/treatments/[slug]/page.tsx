@@ -9,8 +9,6 @@ import ServiceCard from '@/components/site/ServiceCard';
 import ServiceOptionPicker from '@/components/site/ServiceOptionPicker';
 import { ArrowRightIcon } from '@/components/icons';
 
-export const revalidate = 86400;
-
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {

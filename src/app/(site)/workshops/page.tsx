@@ -5,7 +5,6 @@ import EventsList from '@/components/site/EventsList';
 import Reveal from '@/components/site/Reveal';
 import { PlusIcon } from '@/components/icons';
 
-export const revalidate = 86400;
 export const metadata: Metadata = {
   title: 'Workshops & Events',
   description:

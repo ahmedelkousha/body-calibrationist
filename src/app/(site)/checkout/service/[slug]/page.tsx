@@ -5,7 +5,6 @@ import { isStripeConfigured } from '@/lib/stripe/server';
 import { getServiceOptions } from '@/lib/utils';
 import ServiceCheckoutForm from './ServiceCheckoutForm';
 
-export const revalidate = 86400;
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ canceled?: string; option?: string }>;
