@@ -31,21 +31,23 @@ const steps = [
 ];
 
 export default async function TreatmentsPage() {
+  const t1 = performance.now();
   const services = await readCollection('services');
-
+const t2 = performance.now();
   return (
     <>
       <section className="relative overflow-hidden border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
             {/* <span className="h-px w-10 bg-gold/70" /> */}
-            Treatments &amp; services
+            Treatments &amp; services {Math.round((t2-t1)*100)/100} ms
           </p>
           <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
             Where restoration begins
           </h1>
           <p className="mt-6 max-w-xl text-xs sm:text-sm leading-relaxed text-ink-soft">
-Explore a thoughtful range of treatments guided by Shelley, supporting your body, mind, and energy at every step.
+            Explore a thoughtful range of treatments guided by Shelley,
+            supporting your body, mind, and energy at every step.
           </p>
         </div>
       </section>
