@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
-import { CartProvider } from '@/components/cart/CartProvider';
-import CartDrawer from '@/components/cart/CartDrawer';
+import { CartProvider } from '@/components/store/cart/CartProvider';
+import CartDrawer from '@/components/store/cart/CartDrawer';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
       'The Body Calibrationist | Transforming Tension Into Liberated Movement',
 
     description:
-      "Personalised fascia-focused bodywork, transformational breathwork and integrated wellness experiences. Reconnect with your body, release restrictions and rediscover ease in movement with Shelley.",
+      'Personalised fascia-focused bodywork, transformational breathwork and integrated wellness experiences. Reconnect with your body, release restrictions and rediscover ease in movement with Shelley.',
     type: 'website',
-    siteName: "The Body Calibrationist",
+    siteName: 'The Body Calibrationist',
   },
 };
 

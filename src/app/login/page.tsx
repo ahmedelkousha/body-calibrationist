@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeftIcon } from '@/components/icons';
-import LoginForm from './LoginForm';
+import { ArrowLeftIcon } from '@/components/ui/icons';
+import LoginForm from '../../components/auth/LoginForm';
 
 export const metadata = {
   title: 'Sign in',
@@ -97,7 +97,7 @@ export default async function LoginPage({
           </p>
           <h2 className="mt-2 font-display text-4xl text-ink">Welcome back</h2>
           <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-soft">
-            Sign in with your Shelley's studio account. Firebase handles the
+            Sign in with your Body Calibrationist studio account. Firebase handles the
             password check in your browser.
           </p>
 

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/lib/types';
 import { formatPrice, safeImage } from '@/lib/utils';
-import { useCart } from '@/components/cart/CartProvider';
+import { useCart } from '@/components/store/cart/CartProvider';
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -13,7 +13,7 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-cream-deep">
+      <div className="relative aspect-4/3 overflow-hidden rounded-[1.75rem] bg-cream-deep">
         <Link
           href={`/store/${product.slug}`}
           aria-label={product.name}

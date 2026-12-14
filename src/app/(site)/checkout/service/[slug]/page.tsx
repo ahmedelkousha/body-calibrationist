@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { getBySlug } from '@/lib/firebase/data';
-import { isStripeConfigured } from '@/lib/stripe/server';
 import { getServiceOptions } from '@/lib/utils';
-import ServiceCheckoutForm from './ServiceCheckoutForm';
+import ServiceCheckoutForm from '../../../../../components/treatments/ServiceCheckoutForm';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -40,7 +39,6 @@ export default async function ServiceCheckoutPage({
     <ServiceCheckoutForm
       service={service}
       initialOptionId={query.option}
-      stripeConfigured={isStripeConfigured}
       canceled={query.canceled === '1'}
     />
   );

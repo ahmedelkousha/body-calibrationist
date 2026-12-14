@@ -1,20 +1,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { readContent } from '@/lib/firebase/data';
-import Reveal from '@/components/site/Reveal';
-import SectionHeading from '@/components/site/SectionHeading';
-import ServiceCard from '@/components/site/ServiceCard';
-import ProductCard from '@/components/site/ProductCard';
-import BlogCard from '@/components/site/BlogCard';
-import StoryCarousel from '@/components/site/StoryCarousel';
-import StarRating from '@/components/site/StarRating';
-import { ArrowRightIcon } from '@/components/icons';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
+import ServiceCard from '@/components/treatments/ServiceCard';
+import ProductCard from '@/components/store/ProductCard';
+import BlogCard from '@/components/journal/BlogCard';
+import StoryCarousel from '@/components/stories/StoryCarousel';
+import { StarRating } from '@/components/ui/icons';
+import { ArrowRightIcon } from '@/components/ui/icons';
 import { ImLocation } from 'react-icons/im';
 import Marquee from 'react-fast-marquee';
 
 const values = [
   '+12 Years of Expertise',
-  // 'Unhurried appointments',
   'One therapist, every visit',
   'Reliable wellness products',
 ];
@@ -31,9 +30,9 @@ export default async function HomePage() {
     .filter((post) => post.status === 'published')
     .slice(0, 3);
   const stories = db.stories.filter((story) => story.featured);
-  const nextEvent = db.events
-    .filter((event) => event.status === 'upcoming')
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())[0];
+  // const nextEvent = db.events
+  //   .filter((event) => event.status === 'upcoming')
+  //   .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())[0];
 
   return (
     <>
@@ -205,7 +204,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
           <Reveal>
             <div className="relative">
-              <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem]">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-4xl">
                 <Image
                   src="/images/approach.webp"
                   alt="A treatment room prepared for a guest"

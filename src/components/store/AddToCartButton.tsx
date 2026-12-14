@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import type { Product } from "@/lib/types";
-import { useCart } from "@/components/cart/CartProvider";
-import { MinusIcon, PlusIcon } from "@/components/icons";
+import { useState } from 'react';
+import type { Product } from '@/lib/types';
+import { useCart } from '@/components/store/cart/CartProvider';
+import { MinusIcon, PlusIcon } from '@/components/ui/icons';
 
 export default function AddToCartButton({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -37,7 +37,7 @@ export default function AddToCartButton({ product }: { product: Product }) {
         }}
         className="flex-1 rounded-full bg-teal px-8 py-3.5 text-[11px] uppercase tracking-[0.2em] text-cream transition hover:bg-ink disabled:cursor-not-allowed disabled:bg-ink/30"
       >
-        {outOfStock ? "Sold out" : "Add to bag"}
+        {outOfStock ? 'Sold out' : 'Add to bag'}
       </button>
     </div>
   );

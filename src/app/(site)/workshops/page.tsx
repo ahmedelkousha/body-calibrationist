@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { readCollection } from '@/lib/firebase/data';
-import EventsList from '@/components/site/EventsList';
-import Reveal from '@/components/site/Reveal';
-import { PlusIcon } from '@/components/icons';
+import EventsList from '@/components/workshops/EventsList';
+import Reveal from '@/components/ui/Reveal';
+import { PlusIcon } from '@/components/ui/icons';
 
 export const metadata: Metadata = {
   title: 'Workshops & Events',
@@ -22,7 +22,6 @@ export default async function WorkshopsPage() {
       <section className="border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            {/* <span className="h-px w-10 bg-gold/70" /> */}
             Workshops &amp; events
           </p>
           <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -80,7 +79,7 @@ export default async function WorkshopsPage() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="rounded-[2rem] border border-sand/70 bg-cream p-8">
+            <div className="rounded-4xl border border-sand/70 bg-cream p-8">
               <h3 className="font-display text-2xl text-ink">Good to know</h3>
               <div className="mt-5 divide-y divide-sand/70">
                 {[

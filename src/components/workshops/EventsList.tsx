@@ -77,14 +77,14 @@ export default function EventsList({ events }: Props) {
           return (
             <article
               key={event.id}
-              className="group grid overflow-hidden rounded-[2rem] border border-sand/60 bg-white/60 transition hover:border-teal/20 hover:shadow-[0_30px_70px_-50px_rgba(22,48,60,0.6)] md:grid-cols-12"
+              className="group grid overflow-hidden rounded-4xl border border-sand/60 bg-white/60 transition hover:border-teal/20 hover:shadow-[0_30px_70px_-50px_rgba(22,48,60,0.6)] md:grid-cols-12"
             >
               <div className="relative aspect-video md:col-span-4 md:aspect-auto">
                 <Image
                   src={safeImage(event.image, '/images/workshop.webp')}
                   alt={event.title}
                   fill
-                  sizes='50vw'
+                  sizes="50vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute left-4 top-4 rounded-2xl bg-cream/95 px-4 py-3 text-center backdrop-blur">
@@ -110,7 +110,7 @@ export default function EventsList({ events }: Props) {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-6">
-                  <div className="min-w-[180px] flex-1">
+                  <div className="min-w-45 flex-1">
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-cream-deep">
                       <div
                         className="h-full rounded-full bg-teal/70 transition-all duration-700"
@@ -143,12 +143,12 @@ export default function EventsList({ events }: Props) {
       </div>
 
       {selected && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-80 flex items-center justify-center p-4">
           <div
             className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
             onClick={() => setSelected(null)}
           />
-          <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-[2rem] bg-cream shadow-2xl">
+          <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-4xl bg-cream shadow-2xl">
             <div className="flex items-start justify-between border-b border-sand/70 px-6 py-5">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.24em] text-gold">

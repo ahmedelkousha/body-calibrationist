@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getBySlug, readCollection } from '@/lib/firebase/data';
 import { formatDate, safeImage } from '@/lib/utils';
-import Markdown from '@/components/site/Markdown';
-import BlogCard from '@/components/site/BlogCard';
-import { ArrowRightIcon } from '@/components/icons';
+import Markdown from '@/components/ui/Markdown';
+import BlogCard from '@/components/journal/BlogCard';
+import { ArrowRightIcon } from '@/components/ui/icons';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -59,8 +59,6 @@ export default async function BlogPostPage({ params }: Props) {
         </nav>
 
         <div className="mt-8 flex items-center gap-3 text-[9px] sm:text-[11px] uppercase tracking-[0.18em] text-gold">
-          {/* <span>{post.category}</span>
-          <span className="h-1 w-1 rounded-full bg-gold" /> */}
           <time dateTime={post.publishedAt}>
             {formatDate(post.publishedAt)}
           </time>
@@ -92,7 +90,7 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
 
       <div className="mx-auto mt-10 max-w-5xl px-5 sm:px-8">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-cream-deep">
+        <div className="relative aspect-video overflow-hidden rounded-4xl bg-cream-deep">
           <Image
             src={safeImage(post.image, '/images/blog-1.webp')}
             alt={post.title}
@@ -106,7 +104,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
         <Markdown content={post.content} />
 
-        <div className="mt-12 rounded-[2rem] border border-sand/70 bg-cream-deep/40 p-8 text-center">
+        <div className="mt-12 rounded-4xl border border-sand/70 bg-cream-deep/40 p-8 text-center">
           <p className="text-[10px] uppercase tracking-[0.28em] text-gold">
             A note from Shelley
           </p>

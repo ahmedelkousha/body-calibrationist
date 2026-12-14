@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { readCollection } from '@/lib/firebase/data';
-import StoreGrid from '@/components/site/StoreGrid';
-import Reveal from '@/components/site/Reveal';
+import StoreGrid from '@/components/store/StoreGrid';
+import Reveal from '@/components/ui/Reveal';
 
 export const metadata: Metadata = {
   title: 'The Store',
@@ -33,7 +33,6 @@ export default async function StorePage() {
       <section className="border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            {/* <span className="h-px w-6 bg-gold/70" /> */}
             The store
           </p>
           <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -41,7 +40,7 @@ export default async function StorePage() {
               Picked for everyday vitality{' '}
             </h1>
             <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft">
-              Shelley's carefully selected PEMF and THz devices, so you can
+              Shelley&apos;s carefully selected PEMF and THz devices, so you can
               support recovery, vitality, and balance in your daily routine.
             </p>
           </div>

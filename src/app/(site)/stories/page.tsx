@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { readCollection } from '@/lib/firebase/data';
-import Reveal from '@/components/site/Reveal';
-import StarRating from '@/components/site/StarRating';
+import Reveal from '@/components/ui/Reveal';
+import { StarRating } from '@/components/ui/icons';
 import { safeImage } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -20,7 +20,6 @@ export default async function StoriesPage() {
       <section className="border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            {/* <span className="h-px w-10 bg-gold/70" /> */}
             Transformation stories
           </p>
           <div className="mt-6 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -33,7 +32,7 @@ export default async function StoriesPage() {
                 <p className="font-display text-4xl text-ink">4.9</p>
                 <StarRating rating={5} className="mt-1 flex gap-1" />
               </div>
-              <p className="max-w-[180px] text-[11px] leading-relaxed text-ink-soft">
+              <p className="max-w-45 text-[11px] leading-relaxed text-ink-soft">
                 From 210 verified reviews across Google and our booking system.
               </p>
             </div>
@@ -51,7 +50,7 @@ export default async function StoriesPage() {
                 }`}
               >
                 <figure className="relative lg:col-span-5">
-                  <div className="relative aspect-[16/12] sm:aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-deep">
+                  <div className="relative aspect-16/12 sm:aspect-4/5 overflow-hidden rounded-4xl bg-cream-deep">
                     <Image
                       src={safeImage(story.image, '/images/story-1.webp')}
                       alt=""

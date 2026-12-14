@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Reveal from '@/components/site/Reveal';
+import Reveal from '@/components/ui/Reveal';
 
 export const metadata: Metadata = {
   title: 'Our Approach',
@@ -51,7 +51,7 @@ const timeline = [
   {
     year: '2024',
     title: 'Raceview, Queensland  studio open',
-    body: 'A new studio in Raceview, extending Shelley\'s one-to-one care to more clients.'
+    body: "A new studio in Raceview, extending Shelley's one-to-one care to more clients.",
   },
 ];
 
@@ -63,7 +63,6 @@ export default function ApproachPage() {
         <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-7">
             <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-              {/* <span className="h-px w-10 bg-gold/70" /> */}
               Our approach
             </p>
             <h1 className="mt-6 font-display text-5xl leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
@@ -77,7 +76,7 @@ export default function ApproachPage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-deep">
+            <div className="relative aspect-4/5 overflow-hidden rounded-4xl bg-cream-deep">
               <Image
                 src="/images/heroImg.webp"
                 alt="A treatment room prepared for a session"
@@ -129,7 +128,9 @@ export default function ApproachPage() {
       <section className="bg-teal text-cream">
         <div className="mx-auto max-w-5xl px-5 py-20 text-center sm:px-8">
           <p className="font-display text-3xl leading-snug sm:text-4xl">
-            "There's a lot of noise in wellness, and a lot of promises. I don't make any I can't keep. What I can offer is time, attention, and straightforward advice you can actually trust."
+            &quot;There&apos;s a lot of noise in wellness, and a lot of promises. I don&apos;t
+            make any I can&apos;t keep. What I can offer is time, attention, and
+            straightforward advice you can actually trust.&quot;
           </p>
           <p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-cream/60">
             Shelley · Founder

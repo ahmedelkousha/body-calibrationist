@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { formatPrice } from '@/lib/utils';
 import { getStripe } from '@/lib/stripe/server';
-import ClearCart from './ClearCart';
+import ClearCart from '../../../../components/store/ClearCart';
 
 export const metadata: Metadata = {
   title: 'Payment complete',
@@ -148,7 +148,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
         ) : null}
       </p>
 
-      <div className="mt-8 rounded-[2rem] border border-sand/70 bg-white/70 p-6 text-left sm:p-8">
+      <div className="mt-8 rounded-4xl border border-sand/70 bg-white/70 p-6 text-left sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sand/70 pb-4">
           <div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-ink-soft">

@@ -4,10 +4,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useCart } from '@/components/cart/CartProvider';
+import { useCart } from '@/components/store/cart/CartProvider';
 import { cn } from '@/lib/utils';
-import { ArrowRightIcon } from '@/components/icons';
-import SocialIcons from './site/SocialIcons';
+import SocialIcons from './SocialIcons';
 
 const navigation = [
   { name: 'Treatments', href: '/treatments' },
@@ -110,7 +109,7 @@ export default function Header() {
             className="hidden rounded-full p-2 text-cream/70 transition hover:bg-cream-deep hover:text-ink sm:block"
           >
             <svg
-              className="h-[18px] w-[18px]"
+              className="h-4.5 w-4.5"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={1.4}
@@ -129,7 +128,7 @@ export default function Header() {
             aria-label="Open shopping bag"
           >
             <svg
-              className="h-[19px] w-[19px]"
+              className="h-4.75 w-4.75"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={1.4}
@@ -232,7 +231,7 @@ export default function Header() {
                 className="rounded-full p-2 text-cream/70 transition hover:bg-cream-deep hover:text-ink sm:hidden block"
               >
                 <svg
-                  className="h-[18px] w-[18px]"
+                  className="h-4.5 w-4.5"
                   fill="none"
                   viewBox="0 0 24 24"
                   strokeWidth={1.4}
@@ -267,7 +266,7 @@ export default function Header() {
               { name: 'Home', href: '/' },
               ...navigation,
               { name: 'Contact', href: '/contact' },
-            ].map((item, index) => (
+            ].map((item,) => (
               <Link
                 key={item.name}
                 href={item.href}

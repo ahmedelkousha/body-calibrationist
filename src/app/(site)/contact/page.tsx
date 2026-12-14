@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import ContactForm from '@/components/site/ContactForm';
-import Reveal from '@/components/site/Reveal';
-import { ArrowRightIcon } from '@/components/icons';
-import SocialIcons from '@/components/site/SocialIcons';
+import ContactForm from '@/components/contact/ContactForm';
+import Reveal from '@/components/ui/Reveal';
+import SocialIcons from '@/components/layout/SocialIcons';
 import { Suspense } from 'react';
 
 export const metadata: Metadata = {
@@ -47,7 +46,6 @@ export default async function ContactPage() {
         <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-7">
             <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-              {/* <span className="h-px w-10 bg-gold/70" /> */}
               Reach us
             </p>
             <h1 className="mt-6 font-display text-5xl leading-[1.02] text-ink sm:text-6xl">
@@ -76,7 +74,7 @@ export default async function ContactPage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
-            <Suspense fallback={<div className='text-gold'>Loading...</div>}>
+            <Suspense fallback={<div className="text-gold">Loading...</div>}>
               <ContactForm />
             </Suspense>
           </Reveal>
@@ -117,7 +115,7 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-[2rem] border border-sand/70">
+            <div className="mt-10 overflow-hidden rounded-4xl border border-sand/70">
               <div className="relative h-66">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3523.0931932906187!2d153.33396537639484!3d-27.991045039122334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b911ba77d0ad8d7%3A0x4a144ac6dc1792cc!2sBody%20Calibrationist!5e1!3m2!1sen!2seg!4v1796259703930!5m2!1sen!2seg"
@@ -129,21 +127,9 @@ export default async function ContactPage() {
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
-              {/* <div className="flex items-center justify-between gap-4 px-5 py-4">
-                <p className="text-xs text-ink-soft">
-                  Free 2-hour parking after 5pm · 2 min from the beach
-                </p>
-                <Link
-                  href="/workshops"
-                  className="group/link inline-flex shrink-0 items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-teal hover:text-ink"
-                >
-                  <span>Visit us</span>
-                  <ArrowRightIcon className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />
-                </Link>
-              </div> */}
             </div>
 
-            <div className="mt-8 rounded-[1.5rem] bg-cream-deep/60 p-6">
+            <div className="mt-8 rounded-3xl bg-cream-deep/60 p-6">
               <p className="font-display text-xl text-ink">
                 Looking to book a workshop?
               </p>

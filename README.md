@@ -60,7 +60,7 @@ SEO/GEO extras: per-page metadata, `sitemap.xml`, `robots.txt` (including AI cra
 
 - **Cart** — add to bag, quantity changes, remove, clear, `localStorage` persistence, slide-out drawer.
 - **Store** — category filters, search, sorting by featured / newest / price.
-- **Checkout** — Stripe-hosted payment for the bag (card, Apple Pay and Google Pay where supported), free shipping over $120 and a confirmation page that clears the bag. Orders are read from Stripe in the dashboard.
+- **Checkout** — Stripe-hosted payment for the bag (card, Apple Pay and Google Pay where supported), free shipping over $1000 and a confirmation page that clears the bag. Orders are read from Stripe in the dashboard.
 - **Treatments** — each treatment detail page has a **Reserve & pay** flow that collects a preferred time and charges the treatment through Stripe.
 - **Workshops** — capacity bars, booking modal, seat counter, booking request written to enquiries.
 - **Contact** — validated enquiry form writing to the dashboard.

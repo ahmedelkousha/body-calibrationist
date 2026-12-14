@@ -1,7 +1,7 @@
 import DashboardShell from '@/components/dashboard/DashboardShell';
 
 export const metadata = {
-  title: 'Studio dashboard',
+  title: 'The Body Calibrationist studio dashboard',
   description: 'Manage blogs, products and client inquiries.',
   robots: { index: false, follow: false },
 };

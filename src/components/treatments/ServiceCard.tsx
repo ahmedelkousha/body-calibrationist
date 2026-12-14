@@ -6,14 +6,14 @@ import {
   formatServicePrice,
   safeImage,
 } from '@/lib/utils';
-import { ArrowRightIcon } from '@/components/icons';
+import { ArrowRightIcon } from '@/components/ui/icons';
 
 export default function ServiceCard({ service }: { service: Service }) {
   const durationLabel = formatServiceDuration(service);
   const priceLabel = formatServicePrice(service);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[2rem] border border-sand/60 bg-white/60 transition duration-500 hover:-translate-y-1 hover:border-teal/20 hover:shadow-[0_24px_60px_-30px_rgba(22,48,60,0.35)]">
+    <article className="group relative flex flex-col overflow-hidden rounded-4xl border border-sand/60 bg-white/60 transition duration-500 hover:-translate-y-1 hover:border-teal/20 hover:shadow-[0_24px_60px_-30px_rgba(22,48,60,0.35)]">
       <Link
         href={`/treatments/${service.slug}`}
         className="relative block aspect-video overflow-hidden"

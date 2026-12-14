@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import NewsletterForm from '@/components/site/NewsletterForm';
-import SocialLinks from './site/SocialIcons';
+import NewsletterForm from '@/components/layout/NewsletterForm';
+import SocialLinks from './SocialIcons';
 
 const columns = [
   {
@@ -98,7 +98,7 @@ export default function Footer() {
               Self-care practices, news of events, and notes from Shelley,
               delivered straight to your inbox.
             </p>
-              <NewsletterForm />
+            <NewsletterForm />
             <SocialLinks className="mt-5 text-cream/70" size={20} />
           </div>
         </div>

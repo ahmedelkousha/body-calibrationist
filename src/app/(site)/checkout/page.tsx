@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
-import CheckoutForm from './CheckoutForm';
-import { isStripeConfigured } from '@/lib/stripe/server';
+import CheckoutForm from '../../../components/store/CheckoutForm';
 
 export const metadata: Metadata = {
   title: 'Checkout',
   description:
-    "Securely complete your order from Shelley's Skin & Body Studio.",
+    "Securely complete your order from The Body Calibrationist Studio.",
   robots: { index: false, follow: false },
 };
 
@@ -18,7 +17,6 @@ export default async function CheckoutPage({
 
   return (
     <CheckoutForm
-      stripeConfigured={isStripeConfigured}
       canceled={params.canceled === '1'}
     />
   );

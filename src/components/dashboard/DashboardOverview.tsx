@@ -1,13 +1,20 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import type { Database } from "@/lib/types";
-import { readAllContent } from "@/lib/firebase/data";
-import { cn, formatDateShort, formatPrice, formatRelative, initials, safeImage } from "@/lib/utils";
-import { StatCard, StatusBadge } from "./ui";
-import { ArrowRightIcon, RefreshIcon } from "@/components/icons";
+import Link from 'next/link';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import type { Database } from '@/lib/types';
+import { readAllContent } from '@/lib/firebase/data';
+import {
+  cn,
+  formatDateShort,
+  formatPrice,
+  formatRelative,
+  initials,
+  safeImage,
+} from '@/lib/utils';
+import { StatCard, StatusBadge } from './ui';
+import { ArrowRightIcon, RefreshIcon } from '@/components/ui/icons';
 
 function buildWeeklySeries(inquiries: { createdAt: string }[]) {
   const now = Date.now();
@@ -19,7 +26,10 @@ function buildWeeklySeries(inquiries: { createdAt: string }[]) {
       return created >= start.getTime() && created < end.getTime();
     }).length;
     return {
-      label: start.toLocaleDateString("en-AU", { day: "numeric", month: "short" }),
+      label: start.toLocaleDateString('en-AU', {
+        day: 'numeric',
+        month: 'short',
+      }),
       count,
     };
   });
@@ -27,7 +37,7 @@ function buildWeeklySeries(inquiries: { createdAt: string }[]) {
 
 export default function DashboardOverview() {
   const [data, setData] = useState<Database | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   async function handleRefresh() {
@@ -36,10 +46,10 @@ export default function DashboardOverview() {
       const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
       const [database] = await Promise.all([readAllContent(), minDelay]);
       setData(database);
-      setError("");
+      setError('');
     } catch {
       setError(
-        "Could not load the studio data. Check that you are signed in and that firestore.rules is deployed.",
+        'Could not load the studio data. Check that you are signed in and that firestore.rules is deployed.'
       );
     } finally {
       setIsRefreshing(false);
@@ -56,7 +66,7 @@ export default function DashboardOverview() {
       .catch(() => {
         if (!cancelled) {
           setError(
-            "Could not load the studio data. Check that you are signed in and that firestore.rules is deployed.",
+            'Could not load the studio data. Check that you are signed in and that firestore.rules is deployed.'
           );
         }
       });
@@ -69,16 +79,22 @@ export default function DashboardOverview() {
   if (error) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50 px-6 py-10 text-center">
-        <p className="font-display text-2xl text-ink">The dashboard is signed in, but Firestore refused the read.</p>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">{error}</p>
+        <p className="font-display text-2xl text-ink">
+          The dashboard is signed in, but Firestore refused the read.
+        </p>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+          {error}
+        </p>
         <button
           type="button"
           onClick={handleRefresh}
           disabled={isRefreshing}
           className="mt-5 inline-flex items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-cream hover:bg-ink disabled:opacity-60"
         >
-          <RefreshIcon className={cn("h-4 w-4", isRefreshing && "animate-spin")} />
-          <span>{isRefreshing ? "Refreshing…" : "Try again"}</span>
+          <RefreshIcon
+            className={cn('h-4 w-4', isRefreshing && 'animate-spin')}
+          />
+          <span>{isRefreshing ? 'Refreshing…' : 'Try again'}</span>
         </button>
       </div>
     );
@@ -90,7 +106,9 @@ export default function DashboardOverview() {
         <span className="h-1 w-32 overflow-hidden rounded-full bg-sand/70">
           <span className="block h-full w-1/2 animate-pulse rounded-full bg-teal/60" />
         </span>
-        <p className="mt-4 text-[10px] uppercase tracking-[0.24em] text-ink-soft">Reading the studio…</p>
+        <p className="mt-4 text-[10px] uppercase tracking-[0.24em] text-ink-soft">
+          Reading the studio…
+        </p>
       </div>
     );
   }
@@ -98,28 +116,42 @@ export default function DashboardOverview() {
   const weekly = buildWeeklySeries(data.inquiries);
   const maxWeekly = Math.max(1, ...weekly.map((week) => week.count));
 
-  const newInquiries = data.inquiries.filter((inquiry) => inquiry.status === "new");
+  const newInquiries = data.inquiries.filter(
+    (inquiry) => inquiry.status === 'new'
+  );
   const recentInquiries = [...data.inquiries]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )
     .slice(0, 5);
   const lowStock = data.products.filter((product) => product.stock <= 10);
-  const inventoryValue = data.products.reduce((sum, product) => sum + product.stock * product.price, 0);
-  const publishedBlogs = data.blogs.filter((blog) => blog.status === "published");
-  const drafts = data.blogs.filter((blog) => blog.status === "draft");
+  const inventoryValue = data.products.reduce(
+    (sum, product) => sum + product.stock * product.price,
+    0
+  );
+  const publishedBlogs = data.blogs.filter(
+    (blog) => blog.status === 'published'
+  );
+  const drafts = data.blogs.filter((blog) => blog.status === 'draft');
   const nextEvent = data.events
-    .filter((event) => event.status === "upcoming")
+    .filter((event) => event.status === 'upcoming')
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())[0];
 
   return (
     <>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.28em] text-gold">Studio overview</p>
-          <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Good to see you, Shelley.</h1>
+          <p className="text-[10px] uppercase tracking-[0.28em] text-gold">
+            Studio overview
+          </p>
+          <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">
+            Good to see you, Shelley.
+          </h1>
           <p className="mt-2 text-sm text-ink-soft">
             {newInquiries.length > 0
-              ? `${newInquiries.length} new ${newInquiries.length === 1 ? "message" : "messages"} waiting, and ${publishedBlogs.length} articles live.`
-              : "Everything is answered. The studio is quiet today."}
+              ? `${newInquiries.length} new ${newInquiries.length === 1 ? 'message' : 'messages'} waiting, and ${publishedBlogs.length} articles live.`
+              : 'Everything is answered. The studio is quiet today.'}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -131,8 +163,13 @@ export default function DashboardOverview() {
             aria-label="Refresh overview"
             className="inline-flex items-center gap-2 rounded-full border border-sand bg-white/60 px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] text-ink-soft transition hover:border-teal hover:text-teal disabled:opacity-60"
           >
-            <RefreshIcon className={cn("h-3.5 w-3.5", isRefreshing && "animate-spin text-teal")} />
-            <span>{isRefreshing ? "Refreshing…" : "Refresh"}</span>
+            <RefreshIcon
+              className={cn(
+                'h-3.5 w-3.5',
+                isRefreshing && 'animate-spin text-teal'
+              )}
+            />
+            <span>{isRefreshing ? 'Refreshing…' : 'Refresh'}</span>
           </button>
           <Link
             href="/dashboard/blogs"
@@ -160,19 +197,22 @@ export default function DashboardOverview() {
         <StatCard
           label="Published articles"
           value={String(publishedBlogs.length)}
-          hint={`${drafts.length} draft${drafts.length === 1 ? "" : "s"} waiting`}
+          hint={`${drafts.length} draft${drafts.length === 1 ? '' : 's'} waiting`}
           href="/dashboard/blogs"
         />
         <StatCard
           label="Live products"
-          value={String(data.products.filter((product) => product.status === "active").length)}
+          value={String(
+            data.products.filter((product) => product.status === 'active')
+              .length
+          )}
           hint={`${data.products.reduce((sum, product) => sum + product.stock, 0)} units in stock`}
           href="/dashboard/products"
         />
         <StatCard
           label="Inventory value"
           value={formatPrice(inventoryValue)}
-          hint={`${lowStock.length} low-stock item${lowStock.length === 1 ? "" : "s"}`}
+          hint={`${lowStock.length} low-stock item${lowStock.length === 1 ? '' : 's'}`}
           tone="gold"
           href="/dashboard/products"
         />
@@ -184,7 +224,9 @@ export default function DashboardOverview() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-display text-xl text-ink">Inquiry volume</h2>
-              <p className="text-[11px] text-ink-soft">Last six weeks, from the website forms</p>
+              <p className="text-[11px] text-ink-soft">
+                Last six weeks, from the website forms
+              </p>
             </div>
             <span className="rounded-full bg-cream-deep px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-ink-soft">
               {weekly.reduce((sum, week) => sum + week.count, 0)} total
@@ -192,13 +234,18 @@ export default function DashboardOverview() {
           </div>
           <div className="mt-6 flex h-44 items-end gap-3">
             {weekly.map((week) => (
-              <div key={week.label} className="group flex flex-1 flex-col items-center gap-2">
+              <div
+                key={week.label}
+                className="group flex flex-1 flex-col items-center gap-2"
+              >
                 <span className="text-[10px] text-ink-soft opacity-0 transition group-hover:opacity-100">
                   {week.count}
                 </span>
                 <div
                   className="w-full rounded-t-lg bg-gradient-to-t from-teal/70 to-sky/70 transition-all duration-500 hover:from-teal hover:to-sky"
-                  style={{ height: `${Math.max(6, (week.count / maxWeekly) * 130)}px` }}
+                  style={{
+                    height: `${Math.max(6, (week.count / maxWeekly) * 130)}px`,
+                  }}
                 />
                 <span className="text-[10px] text-ink-soft">{week.label}</span>
               </div>
@@ -208,7 +255,9 @@ export default function DashboardOverview() {
 
         {/* Attention */}
         <section className="rounded-2xl border border-sand/60 bg-white/70 p-5 lg:col-span-5">
-          <h2 className="font-display text-xl text-ink">Needs your attention</h2>
+          <h2 className="font-display text-xl text-ink">
+            Needs your attention
+          </h2>
           <div className="mt-4 space-y-3">
             <Link
               href="/dashboard/inquiries"
@@ -218,8 +267,12 @@ export default function DashboardOverview() {
                 {newInquiries.length}
               </span>
               <span>
-                <span className="block text-sm text-ink">{newInquiries.length} unread messages</span>
-                <span className="block text-[11px] text-ink-soft">Reply within one business day</span>
+                <span className="block text-sm text-ink">
+                  {newInquiries.length} unread messages
+                </span>
+                <span className="block text-[11px] text-ink-soft">
+                  Reply within one business day
+                </span>
               </span>
             </Link>
 
@@ -234,8 +287,11 @@ export default function DashboardOverview() {
                 <span>
                   <span className="block text-sm text-ink">Low stock</span>
                   <span className="block text-[11px] text-ink-soft">
-                    {lowStock.map((product) => product.name).slice(0, 2).join(", ")}
-                    {lowStock.length > 2 ? ` +${lowStock.length - 2} more` : ""}
+                    {lowStock
+                      .map((product) => product.name)
+                      .slice(0, 2)
+                      .join(', ')}
+                    {lowStock.length > 2 ? ` +${lowStock.length - 2} more` : ''}
                   </span>
                 </span>
               </Link>
@@ -251,7 +307,9 @@ export default function DashboardOverview() {
                 </span>
                 <span>
                   <span className="block text-sm text-ink">Draft articles</span>
-                  <span className="block truncate text-[11px] text-ink-soft">{drafts[0]?.title}</span>
+                  <span className="block truncate text-[11px] text-ink-soft">
+                    {drafts[0]?.title}
+                  </span>
                 </span>
               </Link>
             )}
@@ -265,9 +323,12 @@ export default function DashboardOverview() {
                   {nextEvent.capacity - nextEvent.booked}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-sm text-ink">{nextEvent.title}</span>
+                  <span className="block truncate text-sm text-ink">
+                    {nextEvent.title}
+                  </span>
                   <span className="block text-[11px] text-ink-soft">
-                    {formatDateShort(nextEvent.date)} · {nextEvent.booked}/{nextEvent.capacity} booked
+                    {formatDateShort(nextEvent.date)} · {nextEvent.booked}/
+                    {nextEvent.capacity} booked
                   </span>
                 </span>
               </Link>
@@ -301,8 +362,12 @@ export default function DashboardOverview() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center justify-between gap-2">
-                      <span className="truncate text-sm text-ink">{inquiry.name}</span>
-                      <span className="shrink-0 text-[10px] text-ink-soft">{formatRelative(inquiry.createdAt)}</span>
+                      <span className="truncate text-sm text-ink">
+                        {inquiry.name}
+                      </span>
+                      <span className="shrink-0 text-[10px] text-ink-soft">
+                        {formatRelative(inquiry.createdAt)}
+                      </span>
                     </span>
                     <span className="mt-0.5 block truncate text-[11px] text-ink-soft">
                       {inquiry.subject} — {inquiry.message}
@@ -331,7 +396,13 @@ export default function DashboardOverview() {
             {data.blogs.slice(0, 4).map((blog) => (
               <li key={blog.id} className="flex items-center gap-3 px-5 py-3">
                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-cream-deep">
-                  <Image src={safeImage(blog.image, "/images/blog-1.webp")} alt="" fill sizes="40px" className="object-cover" />
+                  <Image
+                    src={safeImage(blog.image, '/images/blog-1.webp')}
+                    alt=""
+                    fill
+                    sizes="40px"
+                    className="object-cover"
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm text-ink">{blog.title}</p>

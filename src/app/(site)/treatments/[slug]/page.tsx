@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getBySlug, readCollection } from '@/lib/firebase/data';
 import { getServiceOptions, safeImage } from '@/lib/utils';
-import Markdown from '@/components/site/Markdown';
-import ServiceCard from '@/components/site/ServiceCard';
-import ServiceOptionPicker from '@/components/site/ServiceOptionPicker';
-import { ArrowRightIcon } from '@/components/icons';
+import Markdown from '@/components/ui/Markdown';
+import ServiceCard from '@/components/treatments/ServiceCard';
+import ServiceOptionPicker from '@/components/treatments/ServiceOptionPicker';
+import { ArrowRightIcon } from '@/components/ui/icons';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -58,7 +58,7 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:py-14">
         <div className="lg:col-span-6">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-cream-deep">
+          <div className="relative aspect-5/4 overflow-hidden rounded-4xl bg-cream-deep">
             <Image
               src={safeImage(service.image, '/images/service-massage.webp')}
               alt={service.name}
@@ -70,8 +70,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
         <div className="lg:col-span-6 lg:pt-4">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-gold">
-            {/* <span className="h-px w-8 bg-gold/70" /> */}
-            Treatment
+            Treatment {slug}
           </p>
           <h1 className="mt-5 font-display text-4xl leading-[1.05] text-ink sm:text-5xl">
             {service.name}

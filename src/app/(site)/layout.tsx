@@ -1,16 +1,19 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/site/ScrollToTop";
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
+import ScrollToTop from '@/components/layout/ScrollToTop';
 
 export const revalidate = 86400;
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-
+export default function SiteLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">{children}</main>
-      <ScrollToTop/>
+      <ScrollToTop />
       <Footer />
     </div>
   );

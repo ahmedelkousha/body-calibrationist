@@ -47,7 +47,7 @@ export default function SocialIcons({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className={`inline-flex items-center justify-center rounded-full p-1.5 transition-colors hover:bg-cream/70 ${hoverClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900`}
+            className={`inline-flex items-center justify-center rounded-full p-1.5 transition-colors hover:bg-cream/70 ${hoverClass} focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-neutral-900`}
           >
             <Icon size={size} aria-hidden="true" />
           </a>
@@ -56,12 +56,3 @@ export default function SocialIcons({
     </ul>
   );
 }
-
-// Usage:
-// import SocialIcons from "@/components/SocialIcons";
-//
-// <SocialIcons
-//   facebookUrl="https://www.facebook.com/your-page"
-//   instagramUrl="https://www.instagram.com/your-page"
-//   size={28}
-// />

@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getBySlug, readCollection } from '@/lib/firebase/data';
 import { formatPrice, safeImage } from '@/lib/utils';
-import AddToCartButton from '@/components/site/AddToCartButton';
-import ProductCard from '@/components/site/ProductCard';
-import Markdown from '@/components/site/Markdown';
-import StarRating from '@/components/site/StarRating';
-import { ArrowRightIcon, PlusIcon } from '@/components/icons';
+import AddToCartButton from '@/components/store/AddToCartButton';
+import ProductCard from '@/components/store/ProductCard';
+import Markdown from '@/components/ui/Markdown';
+import {StarRating} from '@/components/ui/icons';
+import { ArrowRightIcon, PlusIcon } from '@/components/ui/icons';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: Props) {
 
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:py-14">
         <div className="lg:col-span-6">
-          <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-cream-deep">
+          <div className="relative aspect-square overflow-hidden rounded-4xl bg-cream-deep">
             <Image
               src={safeImage(product.image, '/images/product-oil.webp')}
               alt={product.name}

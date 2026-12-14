@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils';
 import { createInquiry } from '@/lib/firebase/data';
 import { useSearchParams } from 'next/navigation';
 
-
 const subjects = [
   'New client enquiry',
   'Booking a treatment',
@@ -51,7 +50,7 @@ export default function ContactForm() {
 
   if (status === 'done') {
     return (
-      <div className="rounded-[2rem] border border-sand/70 bg-white/70 p-10 text-center">
+      <div className="rounded-4xl border border-sand/70 bg-white/70 p-10 text-center">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sky-light">
           <svg
             className="h-7 w-7 text-teal"
@@ -87,7 +86,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-[2rem] border border-sand/70 bg-white/70 p-6 sm:p-8"
+      className="rounded-4xl border border-sand/70 bg-white/70 p-6 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { readCollection } from '@/lib/firebase/data';
-import ServiceCard from '@/components/site/ServiceCard';
-import Reveal from '@/components/site/Reveal';
-import SectionHeading from '@/components/site/SectionHeading';
-import { PlusIcon } from '@/components/icons';
-
+import ServiceCard from '@/components/treatments/ServiceCard';
+import Reveal from '@/components/ui/Reveal';
+import SectionHeading from '@/components/ui/SectionHeading';
+import { PlusIcon } from '@/components/ui/icons';
 
 export const metadata: Metadata = {
   title: 'Treatments & Services',
@@ -132,7 +131,7 @@ export default async function TreatmentsPage() {
 
       <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
         <Reveal>
-          <div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-teal px-8 py-12 text-cream sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-4xl bg-teal px-8 py-12 text-cream sm:flex-row sm:items-center">
             <div>
               <p className="text-[10px] uppercase tracking-[0.28em] text-cream/60">
                 Not sure which to choose?

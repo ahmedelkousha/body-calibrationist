@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from '@/components/icons';
+import { ArrowRightIcon } from '@/components/ui/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
