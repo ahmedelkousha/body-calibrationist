@@ -3,9 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/site/Reveal';
 
-export const dynamic = 'force-dynamic';
-
-
 export const metadata: Metadata = {
   title: 'Our Approach',
   description:

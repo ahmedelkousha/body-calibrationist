@@ -6,6 +6,9 @@ import Reveal from '@/components/site/Reveal';
 import SectionHeading from '@/components/site/SectionHeading';
 import { PlusIcon } from '@/components/icons';
 
+export const dynamic = 'force-dynamic';
+
+
 export const metadata: Metadata = {
   title: 'Treatments & Services',
   description:
