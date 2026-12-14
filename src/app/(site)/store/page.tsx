@@ -33,7 +33,7 @@ export default async function StorePage() {
       <section className="border-b border-sand/60 bg-cream-deep/40">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-gold">
-            <span className="h-px w-6 bg-gold/70" />
+            {/* <span className="h-px w-6 bg-gold/70" /> */}
             The store
           </p>
           <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
