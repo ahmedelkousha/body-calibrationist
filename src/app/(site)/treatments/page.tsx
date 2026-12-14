@@ -6,6 +6,7 @@ import Reveal from '@/components/site/Reveal';
 import SectionHeading from '@/components/site/SectionHeading';
 import { PlusIcon } from '@/components/icons';
 
+
 export const metadata: Metadata = {
   title: 'Treatments & Services',
   description:
@@ -32,7 +33,6 @@ const steps = [
 
 export default async function TreatmentsPage() {
   const services = await readCollection('services');
-
   return (
     <>
       <section className="relative overflow-hidden border-b border-sand/60 bg-cream-deep/40">
@@ -45,7 +45,8 @@ export default async function TreatmentsPage() {
             Where restoration begins
           </h1>
           <p className="mt-6 max-w-xl text-xs sm:text-sm leading-relaxed text-ink-soft">
-Explore a thoughtful range of treatments guided by Shelley, supporting your body, mind, and energy at every step.
+            Explore a thoughtful range of treatments guided by Shelley,
+            supporting your body, mind, and energy at every step.
           </p>
         </div>
       </section>

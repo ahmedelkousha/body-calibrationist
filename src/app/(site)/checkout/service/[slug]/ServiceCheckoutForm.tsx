@@ -8,7 +8,7 @@ import { cn, formatPrice, getServiceOptions, safeImage } from "@/lib/utils";
 import { ArrowLeftIcon } from "@/components/icons";
 
 const inputClass =
-  "w-full rounded-xl border border-sand bg-white/70 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-teal focus:bg-white";
+  "w-full rounded-xl border border-sand bg-white/70 px-4 py-3 text-xs sm:text-sm text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-teal focus:bg-white";
 
 const timeOptions = [
   "Morning · 9am – 12pm",
@@ -96,7 +96,7 @@ export default function ServiceCheckoutForm({
         <div>
           <p className="text-[10px] uppercase tracking-[0.3em] text-gold">Reserve &amp; pay</p>
           <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Book your treatment</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          <p className="mt-2 max-w-2xl text-xs sm:text-sm leading-relaxed text-ink-soft">
             Pay securely now to hold your place. We&apos;ll confirm the exact time by email within one
             business day.
           </p>
@@ -111,7 +111,7 @@ export default function ServiceCheckoutForm({
       </div>
 
       {canceled && (
-        <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
+        <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-xs sm:text-sm text-amber-900">
           Payment was cancelled and nothing was charged. Your details are still here whenever you are
           ready.
         </div>
@@ -272,7 +272,7 @@ export default function ServiceCheckoutForm({
                 </span>
               </div>
               <div className="mt-5 flex items-baseline justify-between border-t border-sand/70 pt-4">
-                <span className="text-sm text-ink-soft">Total today</span>
+                <span className="text-sm text-ink-soft">Total:</span>
                 <span className="font-display text-2xl text-ink">
                   {formatPrice(selectedOption.price)}
                 </span>
