@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
         <div className="lg:col-span-6 lg:pt-4">
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-gold">
-            Treatment {slug}
+            Treatment
           </p>
           <h1 className="mt-5 font-display text-4xl leading-[1.05] text-ink sm:text-5xl">
             {service.name}
