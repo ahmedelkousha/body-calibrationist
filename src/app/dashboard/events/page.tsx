@@ -1,5 +1,4 @@
-import { resourceConfigs } from '@/lib/resource-config';
-import ResourceManager from '@/components/dashboard/ResourceManager';
+import EventsManager from '@/components/dashboard/events/EventsManager';
 
 export const metadata = { title: 'Workshops & events | Dashboard' };
 
@@ -15,7 +14,7 @@ export default function Page() {
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
         Upcoming workshops, capacity and how many places have been reserved.
       </p>
-      <ResourceManager config={resourceConfigs.events} />
+      <EventsManager />
     </>
   );
 }

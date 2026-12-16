@@ -2,23 +2,26 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getBySlug, readCollection } from '@/lib/firebase/data';
 import { getServiceOptions, safeImage } from '@/lib/utils';
 import Markdown from '@/components/ui/Markdown';
 import ServiceCard from '@/components/treatments/ServiceCard';
 import ServiceOptionPicker from '@/components/treatments/ServiceOptionPicker';
 import { ArrowRightIcon } from '@/components/ui/icons';
+import { getServices } from '../caching';
+
+const getService = async (slug: string) =>
+  (await getServices()).find((b) => b.slug === slug);
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  const services = await readCollection('services');
+  const services = await getServices();
   return services.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const service = await getBySlug('services', slug);
+  const service = await getService(slug);
   if (!service) return { title: 'Treatment not found' };
   return {
     title: service.name,
@@ -33,10 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
-  const service = await getBySlug('services', slug);
+  const service = await getService(slug);
   if (!service) notFound();
 
-  const services = await readCollection('services');
+  const services = await getServices();
   const others = services.filter((item) => item.id !== service.id).slice(0, 3);
   const options = getServiceOptions(service);
 

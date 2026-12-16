@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { readContent, type ContentDatabase } from "@/lib/firebase/data";
+import { readCollection, type ContentDatabase } from "@/lib/firebase/data";
 
 const base = "https://shelleys.studio";
 
@@ -9,9 +9,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Firebase is the only data source. If credentials are not present (for
   // example during a build before .env.local is created), still publish the
   // static routes instead of failing the deployment.
-  let db: ContentDatabase | null = null;
+  let db: Pick<ContentDatabase, "services" | "products" | "blogs"> | null = null;
   try {
-    db = await readContent();
+    const [services, products, blogs] = await Promise.all([
+      readCollection("services"),
+      readCollection("products"),
+      readCollection("blogs"),
+    ]);
+    db = { services, products, blogs };
   } catch {
     db = null;
   }

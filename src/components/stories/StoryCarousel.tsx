@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import type { Story } from '@/lib/types';
-import {StarRating} from '../ui/icons';
+import { StarRating } from '../ui/icons';
 import { cn, safeImage } from '@/lib/utils';
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/ui/icons';
 

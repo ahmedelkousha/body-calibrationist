@@ -1,5 +1,4 @@
-import { resourceConfigs } from '@/lib/resource-config';
-import ResourceManager from '@/components/dashboard/ResourceManager';
+import StoriesManager from '@/components/dashboard/stories/StoriesManager';
 
 export const metadata = { title: 'Transformation stories | Dashboard' };
 
@@ -15,7 +14,7 @@ export default function Page() {
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
         Client stories shown on the homepage carousel and the stories page.
       </p>
-      <ResourceManager config={resourceConfigs.stories} />
+      <StoriesManager />
     </>
   );
 }

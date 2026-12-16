@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { formatPrice } from '@/lib/utils';
 import { getStripe } from '@/lib/stripe/server';
-import ClearCart from '../../../../components/store/ClearCart';
+import ClearCart from '@/components/store/ClearCart';
 
 export const metadata: Metadata = {
   title: 'Payment complete',
@@ -111,7 +111,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
 
   return (
     <Shell>
-      {kind === 'product' && <ClearCart />}
+      {kind === 'product' && <ClearCart/>}
 
       <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-sky-light">
         <svg

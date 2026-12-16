@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { readCollection } from '@/lib/firebase/data';
 import StoreGrid from '@/components/store/StoreGrid';
 import Reveal from '@/components/ui/Reveal';
+import { getProducts } from './caching';
 
 export const metadata: Metadata = {
   title: 'The Store',
@@ -24,7 +24,7 @@ const pledges = [
   },
 ];
 export default async function StorePage() {
-  const products = (await readCollection('products')).filter(
+  const products = (await getProducts()).filter(
     (product) => product.status === 'active'
   );
 

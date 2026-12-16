@@ -8,7 +8,7 @@ import type {
   StudioOrder,
 } from '@/lib/stripe/types';
 import { cn, formatDateShort, formatPrice } from '@/lib/utils';
-import { useAuth } from './AuthProvider';
+import { useAuth } from '../AuthProvider';
 import { RefreshIcon } from '@/components/ui/icons';
 
 type Tab = 'all' | OrderKind;

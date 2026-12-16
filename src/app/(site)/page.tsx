@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { readContent } from '@/lib/firebase/data';
+import { readCollection } from '@/lib/firebase/data';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import ServiceCard from '@/components/treatments/ServiceCard';
@@ -19,17 +19,22 @@ const values = [
 ];
 
 export default async function HomePage() {
-  const db = await readContent();
-  const services = db.services
+  const [allServices, allProducts, allBlogs, allStories] = await Promise.all([
+    readCollection('services'),
+    readCollection('products'),
+    readCollection('blogs'),
+    readCollection('stories'),
+  ]);
+  const services = allServices
     .filter((service) => service.featured)
     .slice(0, 3);
-  const products = db.products
+  const products = allProducts
     .filter((product) => product.status === 'active' && product.featured)
     .slice(0, 4);
-  const posts = db.blogs
+  const posts = allBlogs
     .filter((post) => post.status === 'published')
     .slice(0, 3);
-  const stories = db.stories.filter((story) => story.featured);
+  const stories = allStories.filter((story) => story.featured);
   // const nextEvent = db.events
   //   .filter((event) => event.status === 'upcoming')
   //   .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())[0];

@@ -9,66 +9,24 @@ import {
   setDoc,
   where,
   writeBatch,
+  orderBy,
 } from 'firebase/firestore';
-import type { Database, ResourceKey } from '@/lib/types';
-import { NEWEST_FIRST, slugify, sortByCreatedAt } from '@/lib/utils';
+import type { Database, Inquiry, ResourceKey } from '@/lib/types';
+import { slugify } from '@/lib/utils';
 import { getClientDb } from './client';
 
 export type ResourceItem = Record<string, unknown> & { id: string };
 export type ContentKey = Exclude<ResourceKey, 'inquiries'>;
 export type ContentDatabase = Pick<Database, ContentKey>;
 
-/** Drops undefined keys so Firestore doesn't reject the payload. */
-function cleanData<T extends Record<string, unknown>>(data: T): T {
-  return Object.fromEntries(
-    Object.entries(data).filter(([, v]) => v !== undefined)
-  ) as T;
-}
-
-export async function listResource<K extends ResourceKey>(
-  key: K
+export async function readCollection<K extends ResourceKey>(
+  key: K,
+  direction: 'asc' | 'desc' = 'desc'
 ): Promise<Database[K]> {
-  const snapshot = await getDocs(collection(getClientDb(), key));
-  const items = snapshot.docs.map((d) => ({
-    ...(d.data() as Record<string, unknown>),
-    id: d.id,
-  }));
-
-  return sortByCreatedAt(
-    items as unknown as { createdAt?: string }[],
-    NEWEST_FIRST.includes(key)
-  ) as unknown as Database[K];
-}
-
-/** Alias for listResource, used by public site pages */
-export const readCollection = listResource;
-
-/** Reads public content collections for the public website. */
-export async function readContent(): Promise<ContentDatabase> {
-  const [services, products, blogs, events, stories] = await Promise.all([
-    listResource('services'),
-    listResource('products'),
-    listResource('blogs'),
-    listResource('events'),
-    listResource('stories'),
-  ]);
-
-  return { services, products, blogs, events, stories };
-}
-
-/** Reads every collection at once for the dashboard overview. */
-export async function readAllContent(): Promise<Database> {
-  const [services, products, blogs, events, stories, inquiries] =
-    await Promise.all([
-      listResource('services'),
-      listResource('products'),
-      listResource('blogs'),
-      listResource('events'),
-      listResource('stories'),
-      listResource('inquiries'),
-    ]);
-
-  return { services, products, blogs, events, stories, inquiries };
+  const { docs } = await getDocs(
+    query(collection(getClientDb(), key), orderBy('createdAt', direction))
+  );
+  return docs.map((d) => ({ ...d.data(), id: d.id })) as unknown as Database[K];
 }
 
 export async function getBySlug<K extends ResourceKey>(
@@ -105,7 +63,7 @@ export async function createResource(
 
   const id = `${prefix}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   const record: ResourceItem = {
-    ...cleanData(payload),
+    ...payload,
     id,
     slug,
     createdAt: new Date().toISOString(),
@@ -120,9 +78,8 @@ export async function updateResource(
   id: string,
   patch: Record<string, unknown>
 ): Promise<ResourceItem> {
-  const clean = cleanData(patch);
-  await setDoc(doc(getClientDb(), key, id), clean, { merge: true });
-  return { ...clean, id };
+  await setDoc(doc(getClientDb(), key, id), patch, { merge: true });
+  return { ...patch, id };
 }
 
 export async function deleteResource(
@@ -161,6 +118,17 @@ export async function createInquiry(input: PublicInquiry): Promise<string> {
   const ref = doc(collection(db, 'inquiries'));
   await setDoc(ref, formatInquiry(input));
   return ref.id;
+}
+
+export async function updateInquiry(
+  id: string,
+  patch: Partial<Pick<Inquiry, 'status' | 'notes'>>
+): Promise<void> {
+  await setDoc(doc(getClientDb(), 'inquiries', id), patch, { merge: true });
+}
+
+export async function deleteInquiry(id: string): Promise<void> {
+  await deleteDoc(doc(getClientDb(), 'inquiries', id));
 }
 export async function createNewsletter(
   input: PublicNewsletter

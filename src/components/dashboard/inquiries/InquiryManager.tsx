@@ -4,11 +4,11 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Inquiry, InquiryStatus } from '@/lib/types';
 import { cn, formatRelative, initials } from '@/lib/utils';
 import {
-  deleteResource,
-  listResource,
-  updateResource,
+  deleteInquiry,
+  readCollection,
+  updateInquiry,
 } from '@/lib/firebase/data';
-import { StatusBadge } from './ui';
+import { StatusBadge } from '../ui';
 import { RefreshIcon } from '@/components/ui/icons';
 
 const tabs: { key: InquiryStatus | 'all'; label: string }[] = [
@@ -34,7 +34,7 @@ export default function InquiryManager() {
     setIsRefreshing(true);
     try {
       const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
-      const [rows] = await Promise.all([listResource('inquiries'), minDelay]);
+      const [rows] = await Promise.all([readCollection('inquiries'), minDelay]);
       setItems(rows);
       setLoadError('');
       setToast('Inquiries refreshed');
@@ -55,7 +55,7 @@ export default function InquiryManager() {
   useEffect(() => {
     let cancelled = false;
 
-    listResource('inquiries')
+    readCollection('inquiries')
       .then((rows) => {
         if (cancelled) return;
         setItems(rows);
@@ -111,7 +111,7 @@ export default function InquiryManager() {
 
   async function updateStatus(inquiry: Inquiry, status: InquiryStatus) {
     try {
-      await updateResource('inquiries', inquiry.id, { status });
+      await updateInquiry(inquiry.id, { status });
       setItems((current) =>
         (current ?? []).map((item) =>
           item.id === inquiry.id ? { ...item, status } : item
@@ -129,7 +129,7 @@ export default function InquiryManager() {
     if (!selected) return;
     setSavingNotes(true);
     try {
-      await updateResource('inquiries', selected.id, { notes });
+      await updateInquiry(selected.id, { notes });
       setItems((current) =>
         (current ?? []).map((item) =>
           item.id === selected.id ? { ...item, notes } : item
@@ -152,7 +152,7 @@ export default function InquiryManager() {
     )
       return;
     try {
-      await deleteResource('inquiries', inquiry.id);
+      await deleteInquiry(inquiry.id);
       setItems((current) =>
         (current ?? []).filter((item) => item.id !== inquiry.id)
       );

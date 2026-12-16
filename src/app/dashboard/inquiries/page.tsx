@@ -1,4 +1,4 @@
-import InquiryManager from '@/components/dashboard/InquiryManager';
+import InquiryManager from '@/components/dashboard/inquiries/InquiryManager';
 
 export const metadata = { title: 'Inquiries | Dashboard' };
 

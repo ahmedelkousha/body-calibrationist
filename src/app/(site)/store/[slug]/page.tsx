@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getBySlug, readCollection } from '@/lib/firebase/data';
+import { getProducts } from '../caching';
 import { formatPrice, safeImage } from '@/lib/utils';
 import AddToCartButton from '@/components/store/AddToCartButton';
 import ProductCard from '@/components/store/ProductCard';
@@ -12,14 +12,17 @@ import { ArrowRightIcon, PlusIcon } from '@/components/ui/icons';
 
 type Props = { params: Promise<{ slug: string }> };
 
+const getProduct = async (slug: string) =>
+  (await getProducts()).find((b) => b.slug === slug);
+
 export async function generateStaticParams() {
-  const products = await readCollection('products');
+  const products = await getProducts();
   return products.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getBySlug('products', slug);
+  const product = await getProduct(slug);
   if (!product || product.status !== 'active')
     return { title: 'Product not found' };
   return {
@@ -35,10 +38,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const product = await getBySlug('products', slug);
+  const product = await getProduct(slug);
   if (!product || product.status !== 'active') notFound();
 
-  const products = await readCollection('products');
+  const products = await getProducts();
   const related = products
     .filter((item) => item.id !== product.id && item.status === 'active')
     .slice(0, 3);

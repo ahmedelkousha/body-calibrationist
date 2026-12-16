@@ -1,4 +1,4 @@
-import OrdersManager from '@/components/dashboard/OrdersManager';
+import OrdersManager from '@/components/dashboard/orders/OrdersManager';
 
 export const metadata = { title: 'Orders | Dashboard' };
 

@@ -2,22 +2,25 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getBySlug, readCollection } from '@/lib/firebase/data';
 import { formatDate, safeImage } from '@/lib/utils';
 import Markdown from '@/components/ui/Markdown';
 import BlogCard from '@/components/journal/BlogCard';
 import { ArrowRightIcon } from '@/components/ui/icons';
+import { getBlogs } from '../caching';
 
 type Props = { params: Promise<{ slug: string }> };
 
+const getPost = async (slug: string) =>
+  (await getBlogs()).find((b) => b.slug === slug);
+
 export async function generateStaticParams() {
-  const blogs = await readCollection('blogs');
+  const blogs = await getBlogs();
   return blogs.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getBySlug('blogs', slug);
+  const post = await getPost(slug);
   if (!post || post.status !== 'published')
     return { title: 'Article not found' };
   return {
@@ -35,10 +38,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = await getBySlug('blogs', slug);
+  const post = await getPost(slug);
   if (!post || post.status !== 'published') notFound();
 
-  const blogs = await readCollection('blogs');
+  const blogs = await getBlogs();
   const more = blogs
     .filter((item) => item.id !== post.id && item.status === 'published')
     .slice(0, 3);

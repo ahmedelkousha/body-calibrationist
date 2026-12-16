@@ -2,7 +2,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/layout/ScrollToTop';
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export default function SiteLayout({
   children,

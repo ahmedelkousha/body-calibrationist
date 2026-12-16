@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import type { Database } from '@/lib/types';
-import { readAllContent } from '@/lib/firebase/data';
+import { readCollection } from '@/lib/firebase/data';
 import {
   cn,
   formatDateShort,
@@ -44,8 +44,17 @@ export default function DashboardOverview() {
     setIsRefreshing(true);
     try {
       const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
-      const [database] = await Promise.all([readAllContent(), minDelay]);
-      setData(database);
+      const [services, products, blogs, events, stories, inquiries] =
+        await Promise.all([
+          readCollection('services'),
+          readCollection('products'),
+          readCollection('blogs'),
+          readCollection('events'),
+          readCollection('stories'),
+          readCollection('inquiries'),
+          minDelay,
+        ]);
+      setData({ services, products, blogs, events, stories, inquiries });
       setError('');
     } catch {
       setError(
@@ -59,9 +68,18 @@ export default function DashboardOverview() {
   useEffect(() => {
     let cancelled = false;
 
-    readAllContent()
-      .then((database) => {
-        if (!cancelled) setData(database);
+    Promise.all([
+      readCollection('services'),
+      readCollection('products'),
+      readCollection('blogs'),
+      readCollection('events'),
+      readCollection('stories'),
+      readCollection('inquiries'),
+    ])
+      .then(([services, products, blogs, events, stories, inquiries]) => {
+        if (!cancelled) {
+          setData({ services, products, blogs, events, stories, inquiries });
+        }
       })
       .catch(() => {
         if (!cancelled) {

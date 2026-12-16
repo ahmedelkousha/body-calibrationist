@@ -1,7 +1,14 @@
-"use client";
+'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import type { Product } from "@/lib/types";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import type { Product } from '@/lib/types';
 
 export type CartLine = {
   id: string;
@@ -27,7 +34,7 @@ type CartContextValue = {
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "shelley-cart";
+const STORAGE_KEY = 'shelley-cart';
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
@@ -47,7 +54,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (hydrated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
+    if (hydrated)
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
   }, [lines, hydrated]);
 
   useEffect(() => {
@@ -57,9 +65,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [lastAdded]);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    document.body.style.overflow = isOpen ? 'hidden' : '';
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = '';
     };
   }, [isOpen]);
 
@@ -68,7 +76,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const existing = current.find((line) => line.id === product.id);
       if (existing) {
         return current.map((line) =>
-          line.id === product.id ? { ...line, quantity: Math.min(line.quantity + 1, 99) } : line,
+          line.id === product.id
+            ? { ...line, quantity: Math.min(line.quantity + 1, 99) }
+            : line
         );
       }
       return [
@@ -94,16 +104,29 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const setQuantity = useCallback((id: string, quantity: number) => {
     setLines((current) =>
       current
-        .map((line) => (line.id === id ? { ...line, quantity: Math.max(1, Math.min(99, quantity)) } : line))
-        .filter((line) => line.quantity > 0),
+        .map((line) =>
+          line.id === id
+            ? { ...line, quantity: Math.max(1, Math.min(99, quantity)) }
+            : line
+        )
+        .filter((line) => line.quantity > 0)
     );
   }, []);
 
-  const clear = useCallback(() => setLines([]), []);
+  const clear = useCallback(() => {
+    try {
+      setLines([]);
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {}
+  }, []);
+
 
   const value = useMemo<CartContextValue>(() => {
     const count = lines.reduce((sum, line) => sum + line.quantity, 0);
-    const subtotal = lines.reduce((sum, line) => sum + line.quantity * line.price, 0);
+    const subtotal = lines.reduce(
+      (sum, line) => sum + line.quantity * line.price,
+      0
+    );
     return {
       lines,
       count,
@@ -122,6 +145,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 }
 export function useCart(): CartContextValue {
   const context = useContext(CartContext);
-  if (!context) throw new Error("useCart must be used inside CartProvider");
+  if (!context) throw new Error('useCart must be used inside CartProvider');
   return context;
 }

@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { readCollection } from '@/lib/firebase/data';
+import { getBlogs } from './caching';
 import { formatDate, safeImage } from '@/lib/utils';
 import BlogExplorer from '@/components/journal/BlogExplorer';
 import Reveal from '@/components/ui/Reveal';
 import { ArrowRightIcon } from '@/components/ui/icons';
-
-//
 
 export const metadata: Metadata = {
   title: 'The Journal',
@@ -16,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const blogs = await readCollection('blogs');
+  const blogs = await getBlogs();
   const published = blogs
     .filter((post) => post.status === 'published')
     .sort(
@@ -88,7 +86,6 @@ export default async function BlogPage() {
       <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
         <BlogExplorer posts={rest.length > 0 ? rest : published} />
       </section>
-
       <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
         <Reveal>
           <div className="rounded-4xl bg-sky-light/60 px-8 py-12 text-center">

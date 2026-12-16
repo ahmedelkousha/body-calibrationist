@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { readCollection } from '@/lib/firebase/data';
 import ServiceCard from '@/components/treatments/ServiceCard';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { PlusIcon } from '@/components/ui/icons';
+import { getServices } from './caching';
 
 export const metadata: Metadata = {
   title: 'Treatments & Services',
@@ -31,7 +31,7 @@ const steps = [
 ];
 
 export default async function TreatmentsPage() {
-  const services = await readCollection('services');
+  const services = await getServices();
   return (
     <>
       <section className="relative overflow-hidden border-b border-sand/60 bg-cream-deep/40">

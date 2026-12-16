@@ -1,5 +1,4 @@
-import { resourceConfigs } from '@/lib/resource-config';
-import ResourceManager from '@/components/dashboard/ResourceManager';
+import ServicesManager from '@/components/dashboard/services/ServicesManager';
 
 export const metadata = { title: 'Treatments & services | Dashboard' };
 
@@ -16,7 +15,7 @@ export default function Page() {
         The treatments listed on the public site, their prices, durations and
         descriptions.
       </p>
-      <ResourceManager config={resourceConfigs.services} />
+      <ServicesManager />
     </>
   );
 }

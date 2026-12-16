@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { useCart } from '@/components/store/cart/CartProvider';
 import { formatPrice, safeImage } from '@/lib/utils';
 import { ArrowLeftIcon } from '@/components/ui/icons';
-
 const inputClass =
   'w-full rounded-xl border border-sand bg-white/70 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-teal focus:bg-white';
 
@@ -56,6 +55,7 @@ export default function CheckoutForm({ canceled }: Props) {
       }
 
       window.location.assign(data.url);
+
     } catch (caught) {
       setError(
         caught instanceof Error

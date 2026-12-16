@@ -1,5 +1,4 @@
-import { resourceConfigs } from '@/lib/resource-config';
-import ResourceManager from '@/components/dashboard/ResourceManager';
+import ProductsManager from '@/components/dashboard/products/ProductsManager';
 
 export const metadata = { title: 'Products | Dashboard' };
 
@@ -14,7 +13,7 @@ export default function Page() {
         Manage the catalogue, pricing and stock. Low-stock items are flagged
         automatically.
       </p>
-      <ResourceManager config={resourceConfigs.products} />
+      <ProductsManager />
     </>
   );
 }

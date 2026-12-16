@@ -1,5 +1,4 @@
-import { resourceConfigs } from '@/lib/resource-config';
-import ResourceManager from '@/components/dashboard/ResourceManager';
+import BlogsManager from '@/components/dashboard/blogs/BlogsManager';
 
 export const metadata = { title: 'The journal | Dashboard' };
 
@@ -16,7 +15,7 @@ export default function Page() {
         Write, edit and publish articles. Drafts stay hidden from the public
         site.
       </p>
-      <ResourceManager config={resourceConfigs.blogs} />
+      <BlogsManager />
     </>
   );
 }

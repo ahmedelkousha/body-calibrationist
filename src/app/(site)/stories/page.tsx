@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { readCollection } from '@/lib/firebase/data';
+import { getStories } from './caching';
 import Reveal from '@/components/ui/Reveal';
 import { StarRating } from '@/components/ui/icons';
 import { safeImage } from '@/lib/utils';
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function StoriesPage() {
-  const stories = await readCollection('stories');
+  const stories = await getStories();
 
   return (
     <>
