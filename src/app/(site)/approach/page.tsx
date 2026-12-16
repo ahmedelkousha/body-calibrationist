@@ -77,13 +77,15 @@ export default function ApproachPage() {
           </div>
           <div className="lg:col-span-5">
             <div className="relative aspect-4/5 overflow-hidden rounded-4xl bg-cream-deep">
-              <Image
-                src="/images/heroImg.webp"
-                alt="A treatment room prepared for a session"
-                fill
-                sizes="(max-width: 1024px) 90vw, 40vw"
-                className="object-cover"
-              />
+              <Reveal className='relative h-full w-full'>
+                <Image
+                  src="/images/heroImg.webp"
+                  alt="A treatment room prepared for a session"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 40vw"
+                  className="object-cover"
+                />
+              </Reveal>
             </div>
           </div>
         </div>
@@ -128,9 +130,10 @@ export default function ApproachPage() {
       <section className="bg-teal text-cream">
         <div className="mx-auto max-w-5xl px-5 py-20 text-center sm:px-8">
           <p className="font-display text-3xl leading-snug sm:text-4xl">
-            &quot;There&apos;s a lot of noise in wellness, and a lot of promises. I don&apos;t
-            make any I can&apos;t keep. What I can offer is time, attention, and
-            straightforward advice you can actually trust.&quot;
+            &quot;There&apos;s a lot of noise in wellness, and a lot of
+            promises. I don&apos;t make any I can&apos;t keep. What I can offer
+            is time, attention, and straightforward advice you can actually
+            trust.&quot;
           </p>
           <p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-cream/60">
             Shelley · Founder

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { BlogPost } from "@/lib/types";
 import BlogCard from "./BlogCard";
 import { cn } from "@/lib/utils";
+import Reveal from "../ui/Reveal";
 
 const PAGE_SIZE = 6;
 
@@ -44,8 +45,10 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
       </div>
 
       <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-x-2 sm:gap-x-5 gap-y-10 lg:grid-cols-3">
-        {shown.map((post) => (
+        {shown.map((post, index) => (
+          <Reveal key={post.id} delay={index * 80}>
           <BlogCard key={post.id} post={post} />
+          </Reveal>
         ))}
       </div>
 

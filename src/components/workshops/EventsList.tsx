@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import type { Event } from '@/lib/types';
 import { formatDate, formatPrice, safeImage } from '@/lib/utils';
 import { createEventBooking } from '@/lib/firebase/data';
+import Reveal from '../ui/Reveal';
 
 type Props = { events: Event[] };
 
@@ -67,7 +68,7 @@ export default function EventsList({ events }: Props) {
   return (
     <>
       <div className="space-y-5">
-        {upcoming.map((event) => {
+        {upcoming.map((event, index) => {
           const remaining = event.capacity - event.booked;
           const percent = Math.min(
             100,
@@ -75,8 +76,9 @@ export default function EventsList({ events }: Props) {
           );
           const date = new Date(event.date);
           return (
+            <Reveal key={event.id} delay={index * 80}>
             <article
-              key={event.id}
+            key={event.id}
               className="group grid overflow-hidden rounded-4xl border border-sand/60 bg-white/60 transition hover:border-teal/20 hover:shadow-[0_30px_70px_-50px_rgba(22,48,60,0.6)] md:grid-cols-12"
             >
               <div className="relative aspect-video md:col-span-4 md:aspect-auto">
@@ -138,6 +140,7 @@ export default function EventsList({ events }: Props) {
                 </div>
               </div>
             </article>
+            </Reveal>
           );
         })}
       </div>
