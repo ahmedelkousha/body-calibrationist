@@ -12,7 +12,7 @@ export default function AddToCartButton({ product }: { product: Product }) {
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-      <div className="flex items-center rounded-full border border-sand bg-white/60">
+      <div className="flex items-center rounded-full border border-sand bg-white/60 w-fit">
         <button
           onClick={() => setQuantity((value) => Math.max(1, value - 1))}
           className="px-4 py-3 text-ink-soft transition hover:text-ink"

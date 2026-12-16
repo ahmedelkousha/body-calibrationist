@@ -95,9 +95,22 @@ export default async function ServicePage({ params }: Props) {
             {service.benefits.map((benefit) => (
               <li
                 key={benefit}
-                className="flex items-start gap-2 text-xs sm:text-sm text-ink-soft"
+                className="flex items-center gap-2 text-xs sm:text-[13px] text-ink-soft"
               >
-                <span className="mt-0.5 text-gold">✦</span>
+                <span className="text-gold"><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="#c2a06a"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  className="lucide lucide-astroid preview-icon"
+                >
+                  <path d="M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203" />
+                </svg></span>
                 {benefit}
               </li>
             ))}

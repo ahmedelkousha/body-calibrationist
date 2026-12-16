@@ -7,7 +7,7 @@ import { formatPrice, safeImage } from '@/lib/utils';
 import AddToCartButton from '@/components/store/AddToCartButton';
 import ProductCard from '@/components/store/ProductCard';
 import Markdown from '@/components/ui/Markdown';
-import {StarRating} from '@/components/ui/icons';
+import { StarRating } from '@/components/ui/icons';
 import { ArrowRightIcon, PlusIcon } from '@/components/ui/icons';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -119,17 +119,58 @@ export default async function ProductPage({ params }: Props) {
             <AddToCartButton product={product} />
           </div>
 
-          <div className="mt-6 space-y-3 text-[12px] text-ink-soft">
+          <div className="mt-6 space-y-3 text-xs sm:text-[13px] text-ink-soft">
             <p className="flex items-center gap-2">
-              <span className="text-gold">✦</span> Free shipping on orders over
-              $120
+              <span className="text-gold">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="#c2a06a"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  className="lucide lucide-astroid preview-icon"
+                >
+                  <path d="M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203" />
+                </svg>
+              </span>{' '}
+              Free shipping on orders over $120
             </p>
             <p className="flex items-center gap-2">
-              <span className="text-gold">✦</span> Dispatched within 2 business
+              <span className="text-gold"><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="#c2a06a"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  className="lucide lucide-astroid preview-icon"
+                >
+                  <path d="M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203" />
+                </svg></span> Dispatched within 2 business
               days
             </p>
             <p className="flex items-center gap-2">
-              <span className="text-gold">✦</span> Secure checkout · card and
+              <span className="text-gold"><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="#c2a06a"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  className="lucide lucide-astroid preview-icon"
+                >
+                  <path d="M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203" />
+                </svg></span> Secure checkout · card and
               Apple Pay
             </p>
           </div>
