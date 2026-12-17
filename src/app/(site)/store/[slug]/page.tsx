@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { getProducts } from '../caching';
+import { notFound } from 'next/navigation';
 import { formatPrice, safeImage } from '@/lib/utils';
 import AddToCartButton from '@/components/store/AddToCartButton';
 import ProductCard from '@/components/store/ProductCard';

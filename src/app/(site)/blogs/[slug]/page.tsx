@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { getBlogs } from '../caching';
 import { notFound } from 'next/navigation';
 import { formatDate, safeImage } from '@/lib/utils';
 import Markdown from '@/components/ui/Markdown';
 import BlogCard from '@/components/journal/BlogCard';
 import { ArrowRightIcon } from '@/components/ui/icons';
-import { getBlogs } from '../caching';
 
 type Props = { params: Promise<{ slug: string }> };
 

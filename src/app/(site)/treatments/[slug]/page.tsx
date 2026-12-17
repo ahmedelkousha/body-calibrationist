@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { getServices } from '../caching';
 import { notFound } from 'next/navigation';
 import { getServiceOptions, safeImage } from '@/lib/utils';
 import Markdown from '@/components/ui/Markdown';
 import ServiceCard from '@/components/treatments/ServiceCard';
 import ServiceOptionPicker from '@/components/treatments/ServiceOptionPicker';
 import { ArrowRightIcon } from '@/components/ui/icons';
-import { getServices } from '../caching';
 
 const getService = async (slug: string) =>
   (await getServices()).find((b) => b.slug === slug);

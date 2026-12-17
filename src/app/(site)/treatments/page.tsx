@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getServices } from './caching';
 import ServiceCard from '@/components/treatments/ServiceCard';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { PlusIcon } from '@/components/ui/icons';
-import { getServices } from './caching';
 
 export const metadata: Metadata = {
   title: 'Treatments & Services',
