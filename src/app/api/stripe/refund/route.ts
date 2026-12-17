@@ -5,8 +5,6 @@ import {
   getStripe,
 } from "@/lib/stripe/server";
 
-export const runtime = "nodejs";
-
 type RefundBody = {
   paymentIntentId?: unknown;
   amount?: unknown;

@@ -30,7 +30,7 @@ export function getStripe(): Stripe {
 
   if (!stripeClient) {
     stripeClient = new Stripe(secretKey, {
-      appInfo: { name: "Shelley's Studio", version: "1.0.0" },
+      appInfo: { name: "Body Calibrationist Studio", version: "1.0.0" },
     });
   }
 
@@ -63,10 +63,4 @@ export function errorResponse(error: unknown): Response {
     { error: "Something went wrong. Please try again." },
     { status: 500 },
   );
-}
-
-/** Public origin used for Stripe redirects. */
-export function siteOrigin(request: NextRequest): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
-  return configured || request.nextUrl.origin;
 }

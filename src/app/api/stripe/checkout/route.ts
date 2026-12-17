@@ -6,10 +6,7 @@ import { getServiceOptions } from "@/lib/utils";
 import {
   errorResponse,
   getStripe,
-  siteOrigin,
 } from "@/lib/stripe/server";
-
-export const runtime = "nodejs";
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,160}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -108,7 +105,7 @@ export async function POST(request: NextRequest) {
 
     const customer = parseCustomer(body.customer);
     const stripe = getStripe();
-    const origin = siteOrigin(request);
+    const origin = request.nextUrl.origin;
 
     if (kind === "product") {
       const requested = parseItems(body.items);

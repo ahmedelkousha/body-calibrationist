@@ -20,7 +20,7 @@ function getClientApp(): FirebaseApp {
   } catch {
     const app = initializeApp({ apiKey, authDomain, projectId }, 'client-app');
     // Runs only when the app is first created, so Firestore is configured exactly once
-    initializeFirestore(app, { ignoreUndefinedProperties: false });
+    initializeFirestore(app, { ignoreUndefinedProperties: true });
     return app;
   }
 }

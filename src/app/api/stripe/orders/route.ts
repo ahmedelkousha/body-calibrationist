@@ -6,8 +6,6 @@ import {
   toStudioOrder,
 } from "@/lib/stripe/server";
 
-export const runtime = "nodejs";
-
 const FILTERS = new Set(["all", "product", "service"]);
 
 export async function GET(request: NextRequest) {

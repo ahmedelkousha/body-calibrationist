@@ -2,9 +2,8 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextRequest } from 'next/server';
 import { HttpError, requireStudioUser } from '@/lib/auth/server';
 
-export const runtime = 'nodejs';
-
-const ALLOWED_COLLECTIONS = new Set(["stories", "services", "products", "events", "blogs"]);
+const ALLOWED_COLLECTIONS_STR = process.env.ALLOWED_COLLECTIONS;
+const ALLOWED_COLLECTIONS: string[] = ALLOWED_COLLECTIONS_STR?.split(',') || [];
 
 export async function POST(request: NextRequest) {
   try {
@@ -18,7 +17,7 @@ export async function POST(request: NextRequest) {
     }
 
     const collection = (body as { collection: string })?.collection;
-    
+
     if (!collection) {
       return Response.json(
         { error: 'Collection not provided' },
@@ -33,10 +32,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-  if (!ALLOWED_COLLECTIONS.has(collection)) {
-      return Response.json({ error: "Unknown collection" }, { status: 400 });
+    if (!ALLOWED_COLLECTIONS.includes(collection)) {
+      return Response.json({ error: 'Unknown collection' }, { status: 400 });
     }
-
 
     revalidateTag(collection, { expire: 0 });
     revalidatePath('/');
