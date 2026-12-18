@@ -6,7 +6,7 @@ import ClearCart from '@/components/store/ClearCart';
 
 export const metadata: Metadata = {
   title: 'Payment complete',
-  description: "Your Shelley's order or treatment payment.",
+  description: "Your order or treatment payment.",
   robots: { index: false, follow: false },
 };
 

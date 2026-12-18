@@ -9,6 +9,7 @@ import type {
 } from '@/lib/stripe/types';
 import { cn, formatDateShort, formatPrice } from '@/lib/utils';
 import { useAuth } from '../AuthProvider';
+import { useStudioData } from '@/components/dashboard/StudioDataProvider';
 import { RefreshIcon } from '@/components/ui/icons';
 
 type Tab = 'all' | OrderKind;
@@ -88,71 +89,31 @@ export default function OrdersManager() {
         ))}
       </div>
 
-      <OrderList key={tab} kind={tab} />
+      <OrderList kind={tab} />
     </>
   );
 }
 
 function OrderList({ kind }: { kind: Tab }) {
-  const { user } = useAuth();
-  const [orders, setOrders] = useState<StudioOrder[] | null>(null);
-  const [error, setError] = useState('');
-  const [refresh, setRefresh] = useState(0);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const {
+    orders: allOrders,
+    ordersError: error,
+    ordersLoading: isRefreshing,
+    refreshOrders,
+  } = useStudioData();
   const [refunding, setRefunding] = useState<StudioOrder | null>(null);
   const [notice, setNotice] = useState('');
 
+  // The provider holds every order; each tab shows its own slice
+  const orders =
+    kind === 'all'
+      ? allOrders
+      : (allOrders?.filter((order) => order.kind === kind) ?? null);
+
+  // Load once, the first time the Orders page is opened
   useEffect(() => {
-    if (!user) return;
-
-    let cancelled = false;
-
-    async function load() {
-      setIsRefreshing(true);
-      try {
-        const token = await user!.getIdToken();
-        const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
-        const [response] = await Promise.all([
-          fetch(`/api/stripe/orders?kind=${kind}`, {
-            headers: { Authorization: `Bearer ${token}` },
-            cache: 'no-store',
-          }),
-          minDelay,
-        ]);
-        const data = (await response.json().catch(() => ({}))) as {
-          orders?: StudioOrder[];
-          error?: string;
-        };
-
-        if (!response.ok) {
-          throw new Error(data.error || 'Could not load orders.');
-        }
-
-        if (!cancelled) {
-          setOrders(data.orders ?? []);
-          setError('');
-        }
-      } catch (caught) {
-        if (!cancelled) {
-          setError(
-            caught instanceof Error
-              ? caught.message
-              : 'Could not load orders. Check the Stripe and Firebase configuration.'
-          );
-        }
-      } finally {
-        if (!cancelled) {
-          setIsRefreshing(false);
-        }
-      }
-    }
-
-    load();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [user, kind, refresh]);
+    if (allOrders === null) refreshOrders();
+  }, [allOrders, refreshOrders]);
 
   if (error && orders === null) {
     return (
@@ -165,7 +126,7 @@ function OrderList({ kind }: { kind: Tab }) {
         </p>
         <button
           type="button"
-          onClick={() => setRefresh((value) => value + 1)}
+          onClick={refreshOrders}
           disabled={isRefreshing}
           className="mt-5 inline-flex items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-cream hover:bg-ink disabled:opacity-60"
         >
@@ -200,7 +161,7 @@ function OrderList({ kind }: { kind: Tab }) {
         </p>
         <button
           type="button"
-          onClick={() => setRefresh((value) => value + 1)}
+          onClick={refreshOrders}
           disabled={isRefreshing}
           className="inline-flex items-center gap-2 rounded-full border border-sand bg-white/60 px-4 py-2 text-[10px] uppercase tracking-[0.14em] text-ink-soft transition hover:border-teal hover:text-teal disabled:opacity-60"
         >
@@ -381,7 +342,7 @@ function OrderList({ kind }: { kind: Tab }) {
           onDone={(message) => {
             setRefunding(null);
             setNotice(message);
-            setRefresh((value) => value + 1);
+            refreshOrders();
           }}
         />
       )}

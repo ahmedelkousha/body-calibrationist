@@ -11,6 +11,10 @@ import { StarRating } from '@/components/ui/icons';
 import { ArrowRightIcon } from '@/components/ui/icons';
 import { ImLocation } from 'react-icons/im';
 import Marquee from 'react-fast-marquee';
+import { getServices } from './treatments/caching';
+import { getProducts } from './store/caching';
+import { getBlogs } from './blogs/caching';
+import { getStories } from './stories/caching';
 
 const values = [
   '+12 Years of Expertise',
@@ -20,10 +24,10 @@ const values = [
 
 export default async function HomePage() {
   const [allServices, allProducts, allBlogs, allStories] = await Promise.all([
-    readCollection('services'),
-    readCollection('products'),
-    readCollection('blogs'),
-    readCollection('stories'),
+    getServices(),
+    getProducts(),
+    getBlogs(),
+    getStories(),
   ]);
   const services = allServices
     .filter((service) => service.featured)

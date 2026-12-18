@@ -2,9 +2,8 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
-import type { Database } from '@/lib/types';
-import { readCollection } from '@/lib/firebase/data';
+import { useState } from 'react';
+import { useStudioData } from '@/components/dashboard/StudioDataProvider';
 import {
   cn,
   formatDateShort,
@@ -36,65 +35,17 @@ function buildWeeklySeries(inquiries: { createdAt: string }[]) {
 }
 
 export default function DashboardOverview() {
-  const [data, setData] = useState<Database | null>(null);
-  const [error, setError] = useState('');
+  const { data, error, refresh } = useStudioData();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   async function handleRefresh() {
     setIsRefreshing(true);
-    try {
-      const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
-      const [services, products, blogs, events, stories, inquiries] =
-        await Promise.all([
-          readCollection('services'),
-          readCollection('products'),
-          readCollection('blogs'),
-          readCollection('events'),
-          readCollection('stories'),
-          readCollection('inquiries'),
-          minDelay,
-        ]);
-      setData({ services, products, blogs, events, stories, inquiries });
-      setError('');
-    } catch {
-      setError(
-        'Could not load the studio data. Check that you are signed in and that firestore.rules is deployed.'
-      );
-    } finally {
-      setIsRefreshing(false);
-    }
+    const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
+    await Promise.all([refresh(), minDelay]);
+    setIsRefreshing(false);
   }
 
-  useEffect(() => {
-    let cancelled = false;
-
-    Promise.all([
-      readCollection('services'),
-      readCollection('products'),
-      readCollection('blogs'),
-      readCollection('events'),
-      readCollection('stories'),
-      readCollection('inquiries'),
-    ])
-      .then(([services, products, blogs, events, stories, inquiries]) => {
-        if (!cancelled) {
-          setData({ services, products, blogs, events, stories, inquiries });
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setError(
-            'Could not load the studio data. Check that you are signed in and that firestore.rules is deployed.'
-          );
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  if (error) {
+  if (error && !data) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50 px-6 py-10 text-center">
         <p className="font-display text-2xl text-ink">
@@ -436,7 +387,7 @@ export default function DashboardOverview() {
       </div>
 
       <p className="mt-8 text-center text-[10px] uppercase tracking-[0.2em] text-ink-soft/60">
-        Shelley&apos;s Studio Manager · live data in Cloud Firestore
+        Body Calibrationist Studio Manager · live data in Cloud Firestore
       </p>
     </>
   );

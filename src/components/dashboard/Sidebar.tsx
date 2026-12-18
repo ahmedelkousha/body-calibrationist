@@ -127,7 +127,7 @@ export default function Sidebar({
             <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-cream/25">
               <Image
                 src="/logo.jpg"
-                alt="The body calibrationist logo"
+                alt="body calibrationist logo"
                 fill
                 sizes="40px"
                 className="object-cover"
@@ -135,7 +135,7 @@ export default function Sidebar({
             </span>
             <span>
               <span className="block font-display text-xl leading-none">
-                Shelley&apos;s
+                Body Calibrationist
               </span>
               <span className="mt-1 block text-[8px] uppercase tracking-[0.28em] text-cream/50">
                 Studio manager

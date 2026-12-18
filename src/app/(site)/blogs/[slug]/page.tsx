@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div>
             <p className="text-sm font-medium text-ink">{post.author}</p>
             <p className="text-[11px] text-ink-soft">
-              Skin &amp; body therapist @The Body Calibrationist
+              Skin &amp; body therapist @Body Calibrationist
             </p>
           </div>
           {/* <span className="ml-auto text-[10px] uppercase tracking-[0.18em] text-ink-soft">

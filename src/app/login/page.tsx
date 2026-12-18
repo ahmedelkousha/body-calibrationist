@@ -32,7 +32,7 @@ export default async function LoginPage({
           <span className="relative h-11 w-11 overflow-hidden rounded-full ring-1 ring-cream/25">
             <Image
               src="/logo.jpg"
-              alt="Shelley's"
+              alt="body calibrationist logo"
               fill
               sizes="44px"
               className="object-cover"
@@ -40,7 +40,7 @@ export default async function LoginPage({
           </span>
           <span>
             <span className="block font-display text-2xl leading-none">
-              The Body Calibrationist
+              Body Calibrationist
             </span>
             {/* <span className="mt-1 block text-[8px] uppercase tracking-[0.3em] text-cream/50">
               Skin &amp; Body Studio
@@ -76,7 +76,7 @@ export default async function LoginPage({
             <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-sand">
               <Image
                 src="/logo.jpg"
-                alt="Shelley's"
+                alt="body calibrationist logo"
                 fill
                 sizes="40px"
                 className="object-cover"
@@ -84,7 +84,7 @@ export default async function LoginPage({
             </span>
             <span>
               <span className="block font-display text-xl leading-none text-ink">
-                The Body Calibrationist
+                Body Calibrationist
               </span>
               <span className="mt-1 block text-[8px] uppercase tracking-[0.28em] text-ink-soft">
                 Studio manager

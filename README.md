@@ -1,6 +1,6 @@
-# Shelley's — Skin & Body Studio
+# Body Calibrationist — Skin & Body Studio
 
-A complete, dynamic marketing and commerce site for Shelley's studio, plus a management dashboard for the content the studio updates day to day.
+A complete, dynamic marketing and commerce site for Body Calibrationist studio, plus a management dashboard for the content the studio updates day to day.
 
 Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4 and React 19.
 

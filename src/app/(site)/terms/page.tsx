@@ -5,7 +5,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description:
-    'Terms of service, appointment policies, health disclaimers, and Australian Consumer Law store terms for The Body Calibrationist.',
+    'Terms of service, appointment policies, health disclaimers, and Australian Consumer Law store terms for Body Calibrationist.',
 };
 
 const sections = [
@@ -13,7 +13,7 @@ const sections = [
     id: 'general',
     title: '1. About these terms',
     paragraphs: [
-      'By accessing this website, booking a treatment or workshop, or purchasing a product from The Body Calibrationist ("we", "us", "our"), you agree to these Terms & Conditions. If anything is unclear, please contact us at info@bodycalibrationist.com before booking or ordering.',
+      'By accessing this website, booking a treatment or workshop, or purchasing a product from Body Calibrationist ("we", "us", "our"), you agree to these Terms & Conditions. If anything is unclear, please contact us at info@bodycalibrationist.com before booking or ordering.',
     ],
   },
   {
@@ -60,7 +60,7 @@ const sections = [
     id: 'ip-law',
     title: '7. Intellectual property & governing law',
     paragraphs: [
-      'All text, photography, and branding on this site belong to The Body Calibrationist or are used with permission and may not be reproduced commercially without consent.',
+      'All text, photography, and branding on this site belong to Body Calibrationist or are used with permission and may not be reproduced commercially without consent.',
       'These terms are governed by the laws of Queensland, Australia.',
     ],
   },

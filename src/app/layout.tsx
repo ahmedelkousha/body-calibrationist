@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://body-calibrationist.vercel.app'),
   title: {
     default:
-      'The Body Calibrationist | Transforming Tension Into Liberated Movement',
-    template: '%s | The Body Calibrationist',
+      'Body Calibrationist | Transforming Tension Into Liberated Movement',
+    template: '%s | Body Calibrationist',
   },
   description:
     'Reconnect with your body and rediscover freedom of movement. Experience personalised fascia release, bodywork, facial fascia treatments and transformational breathwork with Shelley on the Gold Coast and in Ipswich, Queensland.',
   keywords: [
-    'The Body Calibrationist',
+    'Body Calibrationist',
     'Shelley Studio',
     'fascia release',
     'fascia bodywork',
@@ -52,12 +52,12 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title:
-      'The Body Calibrationist | Transforming Tension Into Liberated Movement',
+      'Body Calibrationist | Transforming Tension Into Liberated Movement',
 
     description:
       'Personalised fascia-focused bodywork, transformational breathwork and integrated wellness experiences. Reconnect with your body, release restrictions and rediscover ease in movement with Shelley.',
     type: 'website',
-    siteName: 'The Body Calibrationist',
+    siteName: 'Body Calibrationist',
   },
 };
 

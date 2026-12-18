@@ -4,7 +4,7 @@ import CheckoutForm from '../../../components/store/CheckoutForm';
 export const metadata: Metadata = {
   title: 'Checkout',
   description:
-    "Securely complete your order from The Body Calibrationist Studio.",
+    "Securely complete your order from Body Calibrationist Studio.",
   robots: { index: false, follow: false },
 };
 

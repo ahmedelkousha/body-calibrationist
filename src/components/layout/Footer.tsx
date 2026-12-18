@@ -35,7 +35,7 @@ export default function Footer() {
                 <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-sand/80">
                   <Image
                     src="/logo.jpg"
-                    alt="the body calibrationist logo"
+                    alt="body calibrationist logo"
                     fill
                     sizes="48px"
                     className="object-cover"
@@ -105,7 +105,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-cream/15 pt-6 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} The Body Calibrationist. All rights
+            © {new Date().getFullYear()} Body Calibrationist. All rights
             reserved.
           </p>
           <div className="flex flex-wrap items-center gap-5">

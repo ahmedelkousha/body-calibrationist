@@ -1,5 +1,4 @@
 import Stripe from "stripe";
-import type { NextRequest } from "next/server";
 import { HttpError } from "@/lib/auth/server";
 
 export { HttpError };

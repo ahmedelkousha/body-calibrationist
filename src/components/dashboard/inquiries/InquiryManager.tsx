@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Inquiry, InquiryStatus } from '@/lib/types';
 import { cn, formatRelative, initials } from '@/lib/utils';
 import {
@@ -8,6 +8,7 @@ import {
   readCollection,
   updateInquiry,
 } from '@/lib/firebase/data';
+import { useStudioData } from '@/components/dashboard/StudioDataProvider';
 import { StatusBadge } from '../ui';
 import { RefreshIcon } from '@/components/ui/icons';
 
@@ -20,31 +21,51 @@ const tabs: { key: InquiryStatus | 'all'; label: string }[] = [
 ];
 
 export default function InquiryManager() {
-  const [items, setItems] = useState<Inquiry[] | null>(null);
-  const [loadError, setLoadError] = useState('');
+  const { data, setData, error, refresh } = useStudioData();
+  const [refreshError, setRefreshError] = useState('');
   const [tab, setTab] = useState<InquiryStatus | 'all'>('all');
   const [query, setQuery] = useState('');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [notes, setNotes] = useState('');
+  // undefined = nothing chosen yet, null = nothing selected
+  const [selectedId, setSelectedId] = useState<string | null | undefined>(
+    undefined
+  );
+  const [draft, setDraft] = useState<{ id: string; text: string } | null>(null);
   const [savingNotes, setSavingNotes] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [toast, setToast] = useState('');
 
+  // null means "still loading"
+  const items: Inquiry[] | null = data?.inquiries ?? (error ? [] : null);
+  const loadError = refreshError || (!data ? error : '');
+
+  function setItems(change: (current: Inquiry[]) => Inquiry[]) {
+    setData(
+      (current) =>
+        current && { ...current, inquiries: change(current.inquiries) }
+    );
+  }
+
+  function showToast(message: string) {
+    setToast(message);
+    window.setTimeout(() => setToast(''), 2400);
+  }
+
   async function refreshData() {
     setIsRefreshing(true);
     try {
+      // The first load failed, so fetch everything again
+      if (!data) {
+        await refresh();
+        return;
+      }
       const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
       const [rows] = await Promise.all([readCollection('inquiries'), minDelay]);
-      setItems(rows);
-      setLoadError('');
-      setToast('Inquiries refreshed');
-      window.setTimeout(() => setToast(''), 2400);
-      if (!selectedId && rows.length > 0) {
-        setSelectedId(rows[0].id);
-        setNotes(rows[0].notes ?? '');
-      }
+      setItems(() => rows);
+      setRefreshError('');
+      if (!selectedId) setSelectedId(undefined);
+      showToast('Inquiries refreshed');
     } catch {
-      setLoadError(
+      setRefreshError(
         'Could not load inquiries. Check that you are signed in and that firestore.rules is deployed.'
       );
     } finally {
@@ -52,31 +73,8 @@ export default function InquiryManager() {
     }
   }
 
-  useEffect(() => {
-    let cancelled = false;
-
-    readCollection('inquiries')
-      .then((rows) => {
-        if (cancelled) return;
-        setItems(rows);
-        setSelectedId(rows[0]?.id ?? null);
-        setNotes(rows[0]?.notes ?? '');
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setItems([]);
-        setLoadError(
-          'Could not load inquiries. Check that you are signed in and that firestore.rules is deployed.'
-        );
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const counts = useMemo(() => {
-    const list = items ?? [];
+    const list = data?.inquiries ?? [];
     return {
       all: list.length,
       new: list.filter((item) => item.status === 'new').length,
@@ -84,13 +82,13 @@ export default function InquiryManager() {
       replied: list.filter((item) => item.status === 'replied').length,
       archived: list.filter((item) => item.status === 'archived').length,
     };
-  }, [items]);
+  }, [data?.inquiries]);
 
   const filtered = useMemo(() => {
-    let list: Inquiry[] = items ?? [];
+    let list: Inquiry[] = data?.inquiries ?? [];
     if (tab !== 'all') list = list.filter((item) => item.status === tab);
     if (query.trim()) {
-      const q = query.toLowerCase();
+      const q = query.trim().toLowerCase();
       list = list.filter(
         (item) =>
           item.name.toLowerCase().includes(q) ||
@@ -100,47 +98,50 @@ export default function InquiryManager() {
       );
     }
     return list;
-  }, [items, tab, query]);
+  }, [data?.inquiries, tab, query]);
 
-  const selected = (items ?? []).find((item) => item.id === selectedId) ?? null;
+  const selected =
+    selectedId === undefined
+      ? (items?.[0] ?? null)
+      : (items?.find((item) => item.id === selectedId) ?? null);
+
+  // Show what is being typed, otherwise the saved note
+  const notes =
+    draft && draft.id === selected?.id ? draft.text : (selected?.notes ?? '');
 
   function select(inquiry: Inquiry) {
     setSelectedId(inquiry.id);
-    setNotes(inquiry.notes);
+    setDraft(null);
   }
 
   async function updateStatus(inquiry: Inquiry, status: InquiryStatus) {
     try {
       await updateInquiry(inquiry.id, { status });
       setItems((current) =>
-        (current ?? []).map((item) =>
+        current.map((item) =>
           item.id === inquiry.id ? { ...item, status } : item
         )
       );
-      setToast(`Marked as ${status}`);
+      showToast(`Marked as ${status}`);
     } catch {
-      setToast('Could not update');
-    } finally {
-      window.setTimeout(() => setToast(''), 2400);
+      showToast('Could not update');
     }
   }
 
   async function saveNotes() {
     if (!selected) return;
+    const { id } = selected;
     setSavingNotes(true);
     try {
-      await updateInquiry(selected.id, { notes });
+      await updateInquiry(id, { notes });
       setItems((current) =>
-        (current ?? []).map((item) =>
-          item.id === selected.id ? { ...item, notes } : item
-        )
+        current.map((item) => (item.id === id ? { ...item, notes } : item))
       );
-      setToast('Notes saved');
+      showToast('Notes saved');
     } catch {
-      setToast('Could not save notes');
+      showToast('Could not save notes');
     } finally {
       setSavingNotes(false);
-      window.setTimeout(() => setToast(''), 2400);
     }
   }
 
@@ -153,15 +154,11 @@ export default function InquiryManager() {
       return;
     try {
       await deleteInquiry(inquiry.id);
-      setItems((current) =>
-        (current ?? []).filter((item) => item.id !== inquiry.id)
-      );
-      if (selectedId === inquiry.id) setSelectedId(null);
-      setToast('Message deleted');
-      window.setTimeout(() => setToast(''), 2400);
+      setItems((current) => current.filter((item) => item.id !== inquiry.id));
+      if (selected?.id === inquiry.id) setSelectedId(null);
+      showToast('Message deleted');
     } catch {
-      setToast('Could not delete this message');
-      window.setTimeout(() => setToast(''), 2400);
+      showToast('Could not delete this message');
     }
   }
 
@@ -280,7 +277,7 @@ export default function InquiryManager() {
                     onClick={() => select(inquiry)}
                     className={cn(
                       'flex w-full gap-3 px-4 py-4 text-left transition',
-                      selectedId === inquiry.id
+                      selected?.id === inquiry.id
                         ? 'bg-cream'
                         : 'hover:bg-cream/50'
                     )}
@@ -425,7 +422,11 @@ export default function InquiryManager() {
                   </p>
                   <textarea
                     value={notes}
-                    onChange={(event) => setNotes(event.target.value)}
+                    onChange={(event) => {
+                      // Pin the selection so a refresh can't switch messages mid-typing
+                      setSelectedId(selected.id);
+                      setDraft({ id: selected.id, text: event.target.value });
+                    }}
                     rows={3}
                     placeholder="Anything to remember before replying…"
                     className="mt-2 w-full rounded-xl border border-sand bg-cream/60 px-3.5 py-2.5 text-sm outline-none focus:border-teal"

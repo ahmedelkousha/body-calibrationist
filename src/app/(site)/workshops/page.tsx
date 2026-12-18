@@ -8,7 +8,7 @@ import { PlusIcon } from '@/components/ui/icons';
 export const metadata: Metadata = {
   title: 'Workshops & Events',
   description:
-    "Small-group workshops and open studio mornings at Shelley's — breathwork, skin literacy and seasonal resets.",
+    "Small-group workshops and open studio mornings at body calibrationist — breathwork, skin literacy and seasonal resets.",
 };
 
 export default async function WorkshopsPage() {

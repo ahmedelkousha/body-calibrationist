@@ -1,7 +1,9 @@
+import { AuthProvider } from '@/components/dashboard/AuthProvider';
 import DashboardShell from '@/components/dashboard/DashboardShell';
+import { StudioDataProvider } from '@/components/dashboard/StudioDataProvider';
 
 export const metadata = {
-  title: 'The Body Calibrationist studio dashboard',
+  title: 'Body Calibrationist studio dashboard',
   description: 'Manage blogs, products and client inquiries.',
   robots: { index: false, follow: false },
 };
@@ -16,5 +18,11 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <DashboardShell>{children}</DashboardShell>;
+  return (
+    <AuthProvider>
+      <StudioDataProvider>
+        <DashboardShell>{children}</DashboardShell>
+      </StudioDataProvider>
+    </AuthProvider>
+  );
 }

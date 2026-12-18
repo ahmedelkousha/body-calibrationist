@@ -5,7 +5,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'How The Body Calibrationist collects, uses, stores, and protects personal information under the Australian Privacy Act 1988 (Cth), including APP 1.7–1.9 Automated Decision-Making and AI disclosures.',
+    'How Body Calibrationist collects, uses, stores, and protects personal information under the Australian Privacy Act 1988 (Cth), including APP 1.7–1.9 Automated Decision-Making and AI disclosures.',
 };
 
 const sections = [
@@ -13,7 +13,7 @@ const sections = [
     id: 'overview',
     title: '1. Who we are & our commitment',
     paragraphs: [
-      'The Body Calibrationist ("we", "us", "our") operates wellness studios at Shop 7, 5 Lavelle Street, Nerang QLD 4211 and 192 Cascade Street, Raceview QLD 4305, Australia, and this website.',
+      'Body Calibrationist ("we", "us", "our") operates wellness studios at Shop 7, 5 Lavelle Street, Nerang QLD 4211 and 192 Cascade Street, Raceview QLD 4305, Australia, and this website.',
       'We are committed to protecting your privacy in accordance with the Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs), including the automated decision-making transparency requirements under APP 1.7 to 1.9 (introduced by the Privacy and Other Legislation Amendment Act 2024, commencing 10 December 2026).',
     ],
   },
@@ -47,7 +47,7 @@ const sections = [
     title: '4. Automated Decision-Making & AI Transparency (APP 1.7–1.9)',
     paragraphs: [
       'Under Australian Privacy Principles 1.7 to 1.9, we are required to explain when computer programs, algorithms, or artificial intelligence (AI) systems are used to make — or substantially and directly assist in making — decisions that could reasonably be expected to significantly affect your rights or interests.',
-      'Human-led care and studio decisions: All treatment recommendations, contraindication checks, booking confirmations, consultation notes, and client enquiry responses at The Body Calibrationist are made personally by Shelley or our studio team. We do not use AI or automated systems to make clinical, booking, or eligibility decisions about you.',
+      'Human-led care and studio decisions: All treatment recommendations, contraindication checks, booking confirmations, consultation notes, and client enquiry responses at Body Calibrationist are made personally by Shelley or our studio team. We do not use AI or automated systems to make clinical, booking, or eligibility decisions about you.',
       'Third-party automated fraud & payment screening: When you pay online through our checkout, our payment processor (Stripe) uses automated fraud-prevention and risk-scoring systems that substantially and directly assist in deciding whether to approve, flag, or decline a card transaction. The kinds of personal information used in that automated process include your name, email address, billing/shipping details, IP/device signals, and transaction metadata.',
       'No AI model training on client records: We do not sell your personal or health information, and we do not submit private client consultation notes, health disclosures, or booking records to public generative AI models for training.',
       'Right to human review: If an automated payment or security check ever blocks or flags your order or booking, please contact us at info@bodycalibrationist.com so we can review and assist you personally.',

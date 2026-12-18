@@ -9,7 +9,7 @@ import { PlusIcon } from '@/components/ui/icons';
 export const metadata: Metadata = {
   title: 'Treatments & Services',
   description:
-    "Holistic massage, bespoke facials, advanced skin therapy and seasonal rituals at Shelley's studio by the sea.",
+    "Holistic massage, bespoke facials, advanced skin therapy and seasonal rituals at body calibrationist studio.",
 };
 
 const steps = [

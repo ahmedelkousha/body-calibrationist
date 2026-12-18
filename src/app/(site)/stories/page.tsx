@@ -9,7 +9,7 @@ import { safeImage } from '@/lib/utils';
 export const metadata: Metadata = {
   title: 'Transformation Stories',
   description:
-    "Real client stories from Shelley's studio — skin, sleep, stress and the small changes that held.",
+    "Real client stories from body calibrationist studio — skin, sleep, stress and the small changes that held.",
 };
 
 export default async function StoriesPage() {

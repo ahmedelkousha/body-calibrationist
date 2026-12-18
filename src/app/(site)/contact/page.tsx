@@ -8,7 +8,7 @@ import { Suspense } from 'react';
 export const metadata: Metadata = {
   title: 'Reach Us',
   description:
-    'Contact Shelley at The Body Calibrationist, ask about treatments, products, workshops or a private event.',
+    'Contact Shelley at Body Calibrationist, ask about treatments, products, workshops or a private event.',
 };
 
 const details = [

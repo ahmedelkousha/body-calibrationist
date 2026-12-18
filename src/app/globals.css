@@ -66,6 +66,21 @@ select::picker(select) {
     /* display 250ms allow-discrete, */ overlay 250ms allow-discrete;
 }
 
+@keyframes page-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.page-fade-dashboard {
+  animation: page-fade 250ms ease-in;
+}
+.page-fade-site {
+  animation: page-fade 150ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade { animation: none; }
+}
 /* open state */
 select:open::picker(select) {
   opacity: 1;

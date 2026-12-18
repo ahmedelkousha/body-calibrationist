@@ -185,7 +185,7 @@ export async function POST(request: NextRequest) {
         metadata,
         payment_intent_data: {
           metadata,
-          description: "Shelley's store order",
+          description: "Body calibrationist store order",
         },
       });
 

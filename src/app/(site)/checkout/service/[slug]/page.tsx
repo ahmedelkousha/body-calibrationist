@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: service ? `Book ${service.name}` : 'Book a treatment',
     description:
       service?.description ??
-      "Reserve a treatment at Shelley's Skin & Body Studio.",
+      "Reserve a treatment at body calibrationist Skin & Body Studio.",
     robots: { index: false, follow: false },
   };
 }

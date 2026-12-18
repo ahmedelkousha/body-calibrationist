@@ -15,7 +15,7 @@ function HoldingScreen({ label }: { label: string }) {
         <span className="relative h-12 w-12 overflow-hidden rounded-full ring-1 ring-sand">
           <Image
             src="/logo.jpg"
-            alt="The body calibrationist logo"
+            alt="body calibrationist logo"
             fill
             sizes="48px"
             className="object-cover"

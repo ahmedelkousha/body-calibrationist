@@ -10,7 +10,7 @@ import { ArrowRightIcon } from '@/components/ui/icons';
 export const metadata: Metadata = {
   title: 'The Journal',
   description:
-    "Practical notes on skin, rest and slow care from the treatment room at Shelley's studio.",
+    "Practical notes on skin, rest and care from the treatment room at body calibrationist studio.",
 };
 
 export default async function BlogPage() {
