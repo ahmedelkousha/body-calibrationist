@@ -12,7 +12,7 @@ type RefundBody = {
 };
 
 const PAYMENT_INTENT_PATTERN = /^pi_[A-Za-z0-9_]+$/;
-const REASONS = new Set(["duplicate", "fraudulent", "requested_by_customer"]);
+const REASONS = ["duplicate", "fraudulent", "requested_by_customer"];
 
 export async function POST(request: NextRequest) {
   try {
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     }
 
     const reason =
-      typeof body.reason === "string" && REASONS.has(body.reason)
+      typeof body.reason === "string" && REASONS.includes(body.reason)
         ? (body.reason as "duplicate" | "fraudulent" | "requested_by_customer")
         : "requested_by_customer";
 

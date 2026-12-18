@@ -2,8 +2,7 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextRequest } from 'next/server';
 import { HttpError, requireStudioUser } from '@/lib/auth/server';
 
-const ALLOWED_COLLECTIONS_STR = process.env.ALLOWED_COLLECTIONS;
-const ALLOWED_COLLECTIONS: string[] = ALLOWED_COLLECTIONS_STR?.split(',') || [];
+const ALLOWED_COLLECTIONS = ["stories","services","products","events","blogs"];
 
 export async function POST(request: NextRequest) {
   try {

@@ -1,21 +1,14 @@
 import type { NextRequest } from "next/server";
-import { HttpError, requireStudioUser } from "@/lib/auth/server";
+import { requireStudioUser } from "@/lib/auth/server";
 import {
   errorResponse,
   getStripe,
   toStudioOrder,
 } from "@/lib/stripe/server";
 
-const FILTERS = new Set(["all", "product", "service"]);
-
 export async function GET(request: NextRequest) {
   try {
     await requireStudioUser(request);
-
-    const filter = request.nextUrl.searchParams.get("kind") ?? "all";
-    if (!FILTERS.has(filter)) {
-      throw new HttpError(400, "Unknown order type.");
-    }
 
     const stripe = getStripe();
     const sessions = await stripe.checkout.sessions.list({
@@ -25,8 +18,6 @@ export async function GET(request: NextRequest) {
 
     const orders = sessions.data
       .filter((session) => session.status === "complete" && session.payment_status === "paid")
-      .filter((session) => Boolean(session.metadata?.kind))
-      .filter((session) => filter === "all" || session.metadata?.kind === filter)
       .map(toStudioOrder);
 
     return Response.json({ orders });
